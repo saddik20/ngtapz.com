@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
 <title>Activate Your NFC Card | NGTAPZ</title>
 <!--
   GOOGLE PLACES SETUP REQUIRED:
@@ -14,12 +15,12 @@
 -->
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVxRJPP30A4Z7FhZ9XockOuuG5YaGC-1c&libraries=places&callback=ngzInitGooglePlaces" defer></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 .activation-wrapper {
   min-height: 100vh;
   background: #12121f;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 18px;
   overflow: hidden;
 }
@@ -79,7 +80,7 @@
 }
 
 .hero-title {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 3.6rem;
   font-weight: 800;
   line-height: 1.08;
@@ -130,7 +131,7 @@
 }
 
 .stat-value {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 1.85rem;
   font-weight: 700;
   color: #fff;
@@ -159,7 +160,7 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #7c5cff, #f0abfc, #7dd3fc);
+  background: linear-gradient(90deg, #2E9D52, #f0abfc, #7dd3fc);
 }
 
 .form-header {
@@ -170,7 +171,7 @@
 }
 
 .form-header h2 {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 2rem;
   font-weight: 700;
   color: #111;
@@ -179,8 +180,8 @@
 .step-indicator {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #7c5cff;
-  background: #f2effe;
+  color: #2E9D52;
+  background: #EAF6EE;
   padding: 5px 12px;
   border-radius: 20px;
 }
@@ -204,7 +205,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #7c5cff;
+  color: #2E9D52;
   margin: 26px 0 16px;
 }
 .field-section-label:first-child { margin-top: 0; }
@@ -221,14 +222,14 @@
   display: block;
   font-weight: 600;
   font-size: 1.05rem;
-  color: #1e293b;
+  color: #1D1D1F;
   margin-bottom: 8px;
 }
 
 .form-input, .form-select {
   width: 100%;
   padding: 15px 18px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #E3E3E8;
   border-radius: 10px;
   font-size: 1.15rem;
   font-family: inherit;
@@ -238,8 +239,8 @@
 
 .form-input:focus, .form-select:focus {
   outline: none;
-  border-color: #7c5cff;
-  box-shadow: 0 0 0 3px rgba(124,92,255,0.12);
+  border-color: #2E9D52;
+  box-shadow: 0 0 0 3px rgba(46,157,82,0.12);
 }
 
 .form-select {
@@ -260,20 +261,20 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #E3E3E8;
   border-radius: 10px;
   background: #fff;
   font-family: inherit;
   font-size: 1.15rem;
-  color: #1e293b;
+  color: #1D1D1F;
   cursor: pointer;
   text-align: left;
 }
 .icon-select-trigger:focus,
 .icon-select.open .icon-select-trigger {
   outline: none;
-  border-color: #7c5cff;
-  box-shadow: 0 0 0 3px rgba(124,92,255,0.12);
+  border-color: #2E9D52;
+  box-shadow: 0 0 0 3px rgba(46,157,82,0.12);
 }
 
 .icon-select-icon {
@@ -298,7 +299,7 @@
   left: 0;
   right: 0;
   background: #fff;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #E3E3E8;
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(15,23,42,0.15);
   padding: 6px;
@@ -315,19 +316,19 @@
   border-radius: 8px;
   cursor: pointer;
   font-size: 1.05rem;
-  color: #1e293b;
+  color: #1D1D1F;
 }
-.icon-select-option:hover { background: #f8f7ff; }
-.icon-select-option.selected { background: #f2effe; font-weight: 600; color: #7c5cff; }
+.icon-select-option:hover { background: #F5F5F7; }
+.icon-select-option.selected { background: #EAF6EE; font-weight: 600; color: #2E9D52; }
 .icon-select-option .icon-select-icon { width: 24px; height: 24px; }
 
 .form-hint {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #8E8E93;
   margin-top: 6px;
 }
 
-.form-hint.checking { color: #94a3b8; }
+.form-hint.checking { color: #8E8E93; }
 .form-hint.valid { color: #16a34a; font-weight: 600; }
 .form-hint.invalid { color: #dc2626; font-weight: 600; }
 
@@ -363,20 +364,20 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #f8f7ff;
-  border: 1px solid #e9e5ff;
+  background: #F5F5F7;
+  border: 1px solid #E3E3E8;
   border-radius: 10px;
   padding: 16px 18px;
   margin-bottom: 20px;
   font-size: 1rem;
-  color: #5b4bc4;
+  color: #3A3A3C;
   line-height: 1.5;
 }
 
 .submit-btn {
   width: 100%;
   padding: 19px 24px;
-  background: linear-gradient(135deg, #7c5cff 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #2E9D52 0%, #268A47 100%);
   color: #fff;
   border: none;
   border-radius: 12px;
@@ -393,7 +394,7 @@
 
 .submit-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(124,92,255,0.35);
+  box-shadow: 0 12px 30px rgba(46,157,82,0.35);
 }
 
 .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
@@ -402,9 +403,9 @@
   text-align: center;
   margin-top: 20px;
   font-size: 1.05rem;
-  color: #94a3b8;
+  color: #8E8E93;
 }
-.login-link a { color: #7c5cff; font-weight: 600; text-decoration: none; }
+.login-link a { color: #2E9D52; font-weight: 600; text-decoration: none; }
 
 /* Success */
 .success-container { display: none; text-align: center; padding: 12px 0; }
@@ -422,12 +423,12 @@
 }
 
 .success-container h2 {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 1.5rem;
   color: #111;
   margin-bottom: 6px;
 }
-.success-container > p { color: #64748b; margin-bottom: 22px; }
+.success-container > p { color: #6E6E73; margin-bottom: 22px; }
 
 .success-details {
   background: #f8fafc;
@@ -435,15 +436,15 @@
   padding: 16px 20px;
   margin-bottom: 22px;
   text-align: left;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E3E3E8;
 }
 .success-detail-row {
   display: flex; justify-content: space-between;
-  padding: 10px 0; border-bottom: 1px solid #e2e8f0;
+  padding: 10px 0; border-bottom: 1px solid #E3E3E8;
   font-size: 0.9rem;
 }
 .success-detail-row:last-child { border-bottom: none; }
-.success-detail-label { color: #94a3b8; }
+.success-detail-label { color: #8E8E93; }
 .success-detail-value { font-weight: 700; color: #111; }
 
 .success-buttons { display: flex; gap: 12px; }
@@ -453,8 +454,8 @@
   text-decoration: none; text-align: center; border: none;
   font-family: inherit;
 }
-.success-btn-primary { background: linear-gradient(135deg, #7c5cff, #a855f7); color: #fff; }
-.success-btn-secondary { background: #f1f5f9; color: #64748b; border: 1.5px solid #e2e8f0; }
+.success-btn-primary { background: linear-gradient(135deg, #2E9D52, #268A47); color: #fff; }
+.success-btn-secondary { background: #f1f5f9; color: #6E6E73; border: 1.5px solid #E3E3E8; }
 
 .hidden { display: none !important; }
 
@@ -505,6 +506,71 @@
   .success-buttons { flex-direction: column; }
 }
 </style>
+<style>
+/* ===== NGTAPZ theme layer: visual only, matches ngtapz.com homepage ===== */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F5F5F7}
+.activation-wrapper *,.activation-wrapper *::before,.activation-wrapper *::after{box-sizing:border-box}
+.activation-wrapper{background:radial-gradient(70% 50% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#F7F7F9 0%,#ECECF0 100%);color:#1D1D1F;font-size:17px;min-height:100vh;min-height:100dvh;overflow:visible;position:relative}
+.bg-gradient{background:radial-gradient(40% 40% at 20% 20%,rgba(46,157,82,.10),transparent 70%),radial-gradient(35% 35% at 85% 80%,rgba(245,179,1,.10),transparent 70%)}
+.grid-pattern{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
+.ng-top{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;max-width:1360px;margin:0 auto;padding:18px 48px 0}
+.ng-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1D1D1F}
+.ng-brand .mark{width:30px;height:30px;border-radius:9px;background:#2E9D52;display:grid;place-items:center}
+.ng-brand .mark svg{width:18px;height:18px;color:#fff}
+.ng-brand b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-0.04em}
+.ng-top-link{font-weight:600;font-size:.95rem;color:#1D1D1F;text-decoration:none;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.activation-container{min-height:calc(100vh - 70px);padding-top:32px}
+.hero-section{color:#1D1D1F}
+.hero-badge{background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.07);color:#1D1D1F;font-size:.88rem}
+.hero-badge .pulse-dot{background:#2E9D52;box-shadow:0 0 0 4px rgba(46,157,82,.15)}
+.hero-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-0.04em;line-height:1.02;color:#1D1D1F}
+.hero-subtitle{color:#6E6E73;font-size:1.15rem}
+.feature-pill{background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#1D1D1F;border-radius:999px;padding:10px 16px}
+.form-card{border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 40px 80px -40px rgba(0,0,0,.3);padding:40px 44px}
+.form-card::before{display:none}
+.form-header h2{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em;color:#1D1D1F}
+.field-section-label{text-transform:none;letter-spacing:0;font-size:1rem;color:#1D1D1F}
+.form-input,.form-select,.icon-select-trigger{border-radius:14px;border:1.5px solid #E3E3E8;background:#fff;font-size:17px;min-height:54px}
+.form-input:focus,.form-select:focus{border-color:#2E9D52;box-shadow:0 0 0 4px rgba(46,157,82,.14)}
+.form-input.valid{border-color:#2E9D52}
+.icon-select-menu{border-radius:16px}
+.mini-note{border:0;background:#F5F5F7;color:#3A3A3C;border-radius:14px}
+.submit-btn{background:#2E9D52;border-radius:999px;min-height:58px;font-weight:700;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,box-shadow .25s ease}
+.submit-btn:hover{transform:none;background:#268A47;box-shadow:0 12px 28px -12px rgba(46,157,82,.6)}
+.submit-btn:active{transform:scale(.97)}
+.submit-btn .arrow{display:none}
+.login-link a{color:#237A40}
+.success-icon{background:#2E9D52;box-shadow:0 10px 30px -8px rgba(46,157,82,.5)}
+.success-container h2{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em}
+.success-details{background:#F5F5F7;border:0}
+.success-btn{border-radius:999px;min-height:50px;display:flex;align-items:center;justify-content:center}
+.success-btn-primary{background:#2E9D52}
+.success-btn-secondary{background:#F5F5F7;border:0;color:#1D1D1F}
+@media (max-width:1100px){
+  .ng-top{padding:14px 24px 0}
+  .activation-container{min-height:0;padding-top:20px}
+}
+/* phones: form first, nothing in the way */
+@media (max-width:560px){
+  .activation-wrapper{font-size:16px}
+  .ng-top{padding:12px 16px 0}
+  .ng-brand b{font-size:1.2rem}
+  .activation-container{padding:14px 12px 28px;gap:14px}
+  .hero-section{text-align:left}
+  .hero-badge{display:none}
+  .hero-title{font-size:2rem;margin-bottom:6px}
+  .hero-subtitle{font-size:.98rem;margin:0}
+  .form-card{padding:22px 16px 20px;border-radius:24px}
+  .form-header{margin-bottom:10px}
+  .form-header h2{font-size:1.4rem}
+  .form-input,.form-select,.icon-select-trigger{font-size:16px;min-height:52px;padding:12px 14px}
+  .form-label{font-size:.95rem}
+  .submit-btn{position:sticky;bottom:12px;z-index:5;font-size:1.05rem;box-shadow:0 12px 30px -10px rgba(46,157,82,.55)}
+  .icon-select-menu{max-height:55vh}
+}
+@media (prefers-reduced-motion:reduce){.submit-btn{transition:none}}
+</style>
 </head>
 <body>
 
@@ -512,6 +578,10 @@
 <div class="activation-wrapper">
   <div class="bg-gradient"></div>
   <div class="grid-pattern"></div>
+  <header class="ng-top">
+    <a href="/" class="ng-brand" aria-label="NGTAPZ home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><b>NGTAPZ</b></a>
+    <a href="/dashboard.html" class="ng-top-link">Log in</a>
+  </header>
 
   <div class="activation-container">
 
@@ -519,36 +589,21 @@
     <div class="hero-section">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
-        Free setup · No credit card required
+        Setup takes about a minute
       </div>
 
       <h1 class="hero-title">
-        Activate your <span class="gradient-text">card</span>
+        Activate your card
       </h1>
 
       <p class="hero-subtitle">
-        Set your card's destination and unlock real-time scan analytics — location, device, and traffic, all free.
+        Choose where your card sends people. Then see every tap and scan in your dashboard.
       </p>
 
       <div class="feature-row">
-        <div class="feature-pill">📊 Free dashboard</div>
-        <div class="feature-pill">🌍 Location tracking</div>
-        <div class="feature-pill">🔄 Update link anytime</div>
-      </div>
-
-      <div class="stats-row">
-        <div>
-          <div class="stat-value">10K+</div>
-          <div class="stat-label">Cards activated</div>
-        </div>
-        <div>
-          <div class="stat-value">50K+</div>
-          <div class="stat-label">Scans tracked</div>
-        </div>
-        <div>
-          <div class="stat-value">99.9%</div>
-          <div class="stat-label">Uptime</div>
-        </div>
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#2E9D52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Dashboard included</div>
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#2E9D52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Location and device stats</div>
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#2E9D52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Change the link anytime</div>
       </div>
     </div>
 
@@ -571,7 +626,7 @@
 
         <div class="form-group">
           <label class="form-label">Card code</label>
-          <input type="text" id="cardId" class="form-input" placeholder="e.g. A1B2C3" style="text-transform: uppercase;">
+          <input type="text" id="cardId" class="form-input" placeholder="e.g. A1B2C3" style="text-transform: uppercase;" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
           <p class="form-hint" id="cardIdHint">Printed on the back of your card</p>
         </div>
 
@@ -650,7 +705,7 @@
 
         <div class="form-group">
           <label class="form-label">Destination URL</label>
-          <input type="url" id="destinationUrl" class="form-input" placeholder="https://your-link.com">
+          <input type="url" id="destinationUrl" class="form-input" placeholder="https://your-link.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
           <p class="form-hint">Where should this card send people?</p>
         </div>
 
@@ -717,7 +772,7 @@
         </div>
 
         <div class="success-buttons">
-          <a href="/dashboard.html" class="success-btn success-btn-primary">View dashboard →</a>
+          <a href="/dashboard.html" class="success-btn success-btn-primary">View dashboard</a>
           <button onclick="location.reload()" class="success-btn success-btn-secondary">Activate another</button>
         </div>
       </div>
