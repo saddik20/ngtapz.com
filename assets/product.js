@@ -51,7 +51,7 @@
     var r = CAT.pick(kind, state);
     buys.forEach(function (b) { b.href = CAT.url(r.asin); });
     if (label) label.textContent = r.p;
-    if (barPick) barPick.textContent = root.dataset.name + ' · ' + r.p;
+    if (barPick) barPick.textContent = root.dataset.name + ' · ' + (state.finish ? r.p.replace(/^[^,]+, /, '') : r.p);
     // the other color keeps the pack they picked
     colors.forEach(function (a) { a.href = a.dataset.color + (state.pack ? '?pack=' + state.pack : ''); });
     segs.forEach(function (seg) {
