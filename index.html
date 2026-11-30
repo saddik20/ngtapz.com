@@ -851,7 +851,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="panel panel-sand">
       <h2>Need cards?</h2>
       <p>Review, social media and menu cards and review stands, shipped by Amazon.</p>
-      <a class="btn btn-ink" id="storeLink" href="#" target="_blank" rel="noopener">Shop on Amazon</a>
+      <a class="btn btn-ink" id="storeLink" href="https://www.amazon.com/dp/B0HT32VP9Q" target="_blank" rel="noopener">Shop on Amazon</a>
       <img src="assets/card-tiktok.webp" alt="" width="405" height="653" loading="lazy">
     </div>
   </div>
@@ -884,7 +884,8 @@ const CAT = window.NG_CATALOG;
 const STORE = CAT.STORE;
 const url = asin => CAT.url(asin);
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('storeLink').href = STORE;
+/* Need cards? goes to the social media 6-pack until the Amazon store page is ready */
+document.getElementById('storeLink').href = url(CAT.AMAZON.social[6]);
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---------- logged-in state ---------- */
