@@ -92,7 +92,7 @@ p{color:var(--ink-2)}
 .feats .ico{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .feats svg{width:19px;height:19px;color:var(--green)}
 .feats strong{display:block;font-size:.94rem;line-height:1.25}
-.feats span{font-size:.82rem;color:var(--ink-2);line-height:1.35}
+.feats span{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.35}
 
 /* learn sections */
 .learn{padding:72px 0;border-top:1px solid var(--line)}
