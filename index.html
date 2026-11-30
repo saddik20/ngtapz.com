@@ -397,6 +397,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   #hc-standb{left:3%;top:22px;width:96px}
   #hc-ig{left:calc(50% - 52px);top:2px;width:104px}
   #hc-menuw{left:auto;right:3%;top:30px;width:108px}
+  /* first screen: cards, phone, pills and buttons fill it; the facts row waits below until they scroll */
+  .hero-top{min-height:calc(100vh - var(--head-h,110px) - 4px);min-height:calc(100svh - var(--head-h,110px) - 4px);display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
+  .scene-tabs{margin-top:18px}
   .scene-tabs button{padding:0 14px;font-size:.84rem}
   .hero-cta{padding:28px 16px 32px}
   .hero-cta .btn{height:48px;padding:0 20px}
@@ -513,10 +516,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         <button type="button" aria-expanded="false" aria-controls="prodMenu">Products
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="drop-menu" id="prodMenu">
-          <a href="/products/google-review-cards/"><img src="assets/card-google-black.png" alt=""><span><strong>Google Review Cards</strong><small>White or black, packs of 2, 3 or 10</small></span></a>
+          <a href="/products/google-review-cards-black/"><img src="assets/card-google-black.png" alt=""><span><strong>Google Review Cards</strong><small>White or black, packs of 2, 3 or 10</small></span></a>
           <a href="/products/social-media-cards/"><img src="assets/card-instagram.png" alt=""><span><strong>Social Media Cards</strong><small>Instagram, Facebook, TikTok, Snapchat</small></span></a>
-          <a href="/products/menu-cards/"><img src="assets/menu-white.png" alt=""><span><strong>Menu Cards</strong><small>Your menu on every table</small></span></a>
-          <a href="/products/google-review-stands/"><img src="assets/stand-black.png" alt=""><span><strong>Google Review Stands</strong><small>For the counter, black or white</small></span></a>
+          <a href="/products/menu-cards-white/"><img src="assets/menu-white.png" alt=""><span><strong>Menu Cards</strong><small>Your menu on every table</small></span></a>
+          <a href="/products/google-review-stands-black/"><img src="assets/stand-black.png" alt=""><span><strong>Google Review Stands</strong><small>For the counter, black or white</small></span></a>
         </div>
       </div>
       <a class="m-only" href="#products">Products</a>
@@ -535,6 +538,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="glow g-review"></div><div class="glow g-social"></div><div class="glow g-menu"></div>
     <h1 class="sr">NFC and QR tap cards for Google reviews, social media and menus</h1>
 
+    <div class="hero-top">
     <div class="stage" id="stage" aria-label="Animation: a card taps a phone and the phone opens a page">
       <div class="phone" id="phone">
         <div class="screen">
@@ -598,6 +602,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         <a class="btn btn-ghost" href="#products">Shop the cards</a>
       </div>
     </div>
+    </div>
 
     <div class="facts">
       <ul>
@@ -619,9 +624,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="shop-grid">
 
       <article class="tile" id="google" data-product="google" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-cards/" data-page aria-label="Google Review Cards, see details"><img data-img src="assets/google-black-pack.png" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="assets/google-black-pack.png" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/google-review-cards/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/google-review-cards-black/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
           <div class="opts">
             <div class="seg swatches" data-opt="finish" role="group" aria-label="Finish">
@@ -654,10 +659,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="menu" data-product="menu" data-auto="finish">
-        <a class="tile-media" href="/products/menu-cards/" data-page aria-label="Menu Cards, see details"><img data-img src="assets/menu-white.png" alt="NGOODIEZ NFC menu card" loading="lazy">
+        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="assets/menu-white.png" alt="NGOODIEZ NFC menu card" loading="lazy">
           <span class="inset"><img src="assets/menu-3m.png" alt="" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
-          <h3><a href="/products/menu-cards/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/menu-cards-white/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
           <div class="opts">
             <div class="seg swatches" data-opt="finish" role="group" aria-label="Finish">
@@ -675,9 +680,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="stands" data-product="stands" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-stands/" data-page aria-label="Google Review Stands, see details"><img data-img src="assets/stand-black.png" alt="NGOODIEZ Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="assets/stand-black.png" alt="NGOODIEZ Google review stand" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/google-review-stands/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/google-review-stands-black/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
           <div class="opts">
             <div class="seg swatches" data-opt="finish" role="group" aria-label="Finish">
@@ -936,15 +941,13 @@ document.querySelectorAll('[data-product]').forEach(prod => {
   const buy = prod.querySelector('[data-buy]');
   const price = prod.querySelector('[data-price]');
   const pages = prod.querySelectorAll('[data-page]');
-  const pageBase = pages[0].getAttribute('href').split('?')[0];
   // a tap anywhere on the tile (except the options and Buy) opens the product page
   prod.addEventListener('click', e => { if (!e.target.closest('a,button')) location.href = pages[0].href; });
   const pick = () => CAT.pick(kind, state);
   function render(animate) {
     const r = pick();
     buy.href = url(r.asin);
-    const q = new URLSearchParams(state).toString();
-    pages.forEach(a => a.href = pageBase + (q ? '?' + q : ''));
+    pages.forEach(a => a.href = CAT.page(kind, state));
     if (price && r.p && price.textContent !== r.p) {
       price.textContent = r.p;
       if (animate && price.animate) price.animate(

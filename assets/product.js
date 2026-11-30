@@ -40,7 +40,10 @@
   /* options */
   var params = new URLSearchParams(location.search);
   var state = {};
-  var segs = [].slice.call(document.querySelectorAll('.seg'));
+  if (root.dataset.finish) state.finish = root.dataset.finish;
+  var segs = [].slice.call(document.querySelectorAll('.seg[data-opt]'));
+  var colors = [].slice.call(document.querySelectorAll('[data-color]'));
+  var ups = [].slice.call(document.querySelectorAll('[data-up]'));
   var label = document.querySelector('[data-pick]');
   var barPick = document.querySelector('[data-bar-pick]');
   var buys = [].slice.call(document.querySelectorAll('[data-buy]'));
@@ -49,6 +52,8 @@
     buys.forEach(function (b) { b.href = CAT.url(r.asin); });
     if (label) label.textContent = r.p;
     if (barPick) barPick.textContent = root.dataset.name + ' · ' + r.p;
+    // the other color keeps the pack they picked
+    colors.forEach(function (a) { a.href = a.dataset.color + (state.pack ? '?pack=' + state.pack : ''); });
     segs.forEach(function (seg) {
       var out = document.querySelector('[data-val-of="' + seg.dataset.opt + '"]');
       var on = seg.querySelector('[aria-pressed="true"]');
@@ -73,6 +78,13 @@
     });
   });
   render(false);
+  ups.forEach(function (a) {
+    var d = a.dataset, s = {};
+    if (d.finish) s.finish = d.finish;
+    if (d.pack) s.pack = d.pack;
+    if (d.set) s.set = d.set;
+    a.href = CAT.url(CAT.pick(d.kind, s).asin);
+  });
   // open on the picture of the finish they chose on the home page
   var first = CAT.pick(kind, state).src;
   var fi = slideEls.findIndex(function (s) { return s.dataset.src === first; });

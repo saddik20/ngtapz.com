@@ -33,6 +33,19 @@
       if (kind === 'menu')   return { asin: A.menu[s.finish][s.pack], src: I.menu[s.finish], p: F[s.finish] + ', ' + s.pack + (s.pack === '1' ? ' card' : ' cards') };
       return { asin: A.stands[s.finish][s.pack], src: I.stands[s.finish], p: F[s.finish] + ', ' + s.pack + (s.pack === '1' ? ' stand' : ' stands') };
     },
+    /* each color has its own product page; pack or set size rides along in the address */
+    SLUGS: {
+      google: { black: 'google-review-cards-black', white: 'google-review-cards-white' },
+      social: 'social-media-cards',
+      menu:   { white: 'menu-cards-white', black: 'menu-cards-black' },
+      stands: { black: 'google-review-stands-black', white: 'google-review-stands-white' }
+    },
+    page: function (kind, s) {
+      var slug = this.SLUGS[kind];
+      if (typeof slug !== 'string') slug = slug[s.finish];
+      var q = kind === 'social' ? (s.set ? '?set=' + s.set : '') : (s.pack ? '?pack=' + s.pack : '');
+      return '/products/' + slug + '/' + q;
+    },
     url: function (asin) { return asin ? 'https://www.amazon.com/dp/' + asin : this.STORE; }
   };
 })();
