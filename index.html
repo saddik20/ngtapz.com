@@ -104,6 +104,26 @@ p{color:var(--ink-2)}
 .scene-screen.on{opacity:1;visibility:visible}
 .scene-screen.shot{padding:54px 0 0}
 .scene-screen.shot img{display:block;width:100%;height:auto}
+.scene-screen.shot{overflow:hidden}
+.shotbox{position:relative;container-type:inline-size}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ov>*{position:absolute}
+.rv-star{width:8.6%;aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;display:grid;place-items:center}
+.rv-star svg{width:86%;height:86%}
+.rv-word{left:37%;top:7.6%;width:26%;height:3.4%;background:#fff}
+.rv-text{left:4.1%;top:38.2%;width:91.8%;height:13%;background:#fff;padding:3.1cqw 3.3cqw;font:400 3.45cqw/1.45 "Google Sans",Roboto,Arial,sans-serif;color:#202124;letter-spacing:.01em}
+.rv-caret{display:inline-block;width:.35cqw;height:1.1em;background:#1a73e8;vertical-align:-.2em;margin-left:.2cqw;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.ig-follow{left:3.67%;top:35.85%;width:27.2%;height:3.53%;border-radius:1.8cqw;background:#4A5DF6;color:#fff;display:grid;place-items:center;font:600 3.05cqw/1 -apple-system,"SF Pro Text",Roboto,Arial,sans-serif;transition:background-color .25s,color .25s,box-shadow .35s}
+.ig-follow.on{background:#EFF1F3;color:#000;box-shadow:0 0 0 1.2cqw rgba(74,93,246,.28)}
+.ig-follow svg{width:3cqw;height:3cqw;margin-right:1cqw}
+.ig-follow.on{display:flex;align-items:center;justify-content:center}
+.tap-dot{width:9cqw;aspect-ratio:1;margin:-4.5cqw 0 0 -4.5cqw;border-radius:50%;background:rgba(40,40,40,.28);box-shadow:0 0 0 .6cqw rgba(255,255,255,.7);transform:scale(0);opacity:0}
+.ig-dot{left:17%;top:37.6%}
+.mn-add{left:78%;top:52.5%;width:17.2%;height:2.79%;border-radius:1.4cqw;background:#7A2833;color:#fff;display:grid;place-items:center;font:500 3.7cqw/1 Arial,sans-serif;opacity:0;transition:background-color .2s}
+.mn-add.on{background:#2E7D32;box-shadow:0 0 0 1cqw rgba(46,125,50,.25)}
+.mn-dot{left:86.7%;top:53.9%}
+.mn-head{position:absolute;left:0;top:54px;width:100%;height:auto;display:block}
 .idle{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;color:var(--ink-2);font-size:.82rem;font-weight:500}
 .idle .tapme{width:70px;height:70px;border-radius:50%;background:var(--stone);display:grid;place-items:center}
 .idle svg{width:28px;height:28px;color:var(--green)}
@@ -186,9 +206,9 @@ a.tile-media{display:block}
 .tile h3 .go{width:16px;height:16px;color:var(--ink-2);flex:none;transition:transform .2s var(--ease-out)}
 .tile{cursor:pointer}
 .tile-media{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:radial-gradient(75% 70% at 50% 40%,#FFFFFF 0%,#F9F9FB 55%,#EFEFF2 100%)}
-.tile-media::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.20),rgba(0,0,0,0));pointer-events:none;transition:transform .45s var(--ease-out),opacity .45s var(--ease-out)}
-.tile-media img{position:absolute;left:12%;top:8%;width:76%;height:76%;object-fit:contain;z-index:1;filter:drop-shadow(0 10px 12px rgba(0,0,0,.14));transition:opacity .25s var(--ease-out),transform .45s var(--ease-out),filter .25s var(--ease-out)}
-.tile-media img.swap-out{opacity:0;transform:scale(.96);filter:drop-shadow(0 10px 12px rgba(0,0,0,.14)) blur(4px)}
+.tile-media::after{display:none;content:"";position:absolute;left:18%;right:18%;bottom:7%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.20),rgba(0,0,0,0));pointer-events:none;transition:transform .45s var(--ease-out),opacity .45s var(--ease-out)}
+.tile-media img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;z-index:1;mix-blend-mode:multiply;transition:opacity .25s var(--ease-out),transform .45s var(--ease-out),filter .25s var(--ease-out)}
+.tile-media img.swap-out{opacity:0;transform:scale(.96);filter:blur(4px)}
 .tile-body{display:flex;flex-direction:column;flex:1;padding:18px 10px 8px}
 .tile h3{margin-bottom:6px}
 .tile p{font-size:.88rem;line-height:1.45;margin-bottom:16px}
@@ -383,6 +403,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .sbar{height:42px;padding:4px 18px 0;font-size:.6rem}
   .scene-screen{padding:44px 11px 11px}
   .scene-screen.shot{padding:42px 0 0}
+  .mn-head{top:42px}
   .idle{font-size:.7rem}.idle .tapme{width:54px;height:54px}
   .rv-biz{gap:8px;margin-bottom:12px}.avatar{width:32px;height:32px;font-size:.72rem}
   .rv-biz strong{font-size:.78rem}.rv-biz small{font-size:.62rem}
@@ -553,11 +574,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
             Hold near a card
           </div>
 
-          <div class="scene-screen shot" data-screen="review"><img src="assets/screen-review.webp" alt="Google review form with five stars" width="600" height="1026" decoding="async"></div>
+          <div class="scene-screen shot" data-screen="review"><div class="shotbox"><img src="assets/screen-review.webp" alt="Google review form being filled in with five stars" width="600" height="1026" decoding="async"><div class="ov" aria-hidden="true"><i class="rv-star" style="left:28.00%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:39.00%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:49.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:60.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:71.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-word"></i><div class="rv-text"><span class="rv-typed"></span><b class="rv-caret"></b></div></div></div></div>
 
-          <div class="scene-screen shot" data-screen="social"><img src="assets/screen-social.webp" alt="Instagram business profile with a Follow button" width="600" height="1219" decoding="async"></div>
+          <div class="scene-screen shot" data-screen="social"><div class="shotbox"><img src="assets/screen-social.webp" alt="Instagram business profile, the Follow button gets tapped" width="600" height="1219" decoding="async"><div class="ov" aria-hidden="true"><span class="ig-follow">Follow</span><i class="tap-dot ig-dot"></i></div></div></div>
 
-          <div class="scene-screen shot" data-screen="menu"><img src="assets/screen-menu.webp" alt="Restaurant menu page on a phone" width="600" height="1154" decoding="async"></div>
+          <div class="scene-screen shot" data-screen="menu"><div class="shotbox mn-box"><img src="assets/screen-menu-long.webp" alt="Restaurant menu page scrolling on a phone" width="600" height="1758" decoding="async"><div class="ov" aria-hidden="true"><span class="mn-add">ADD</span><i class="tap-dot mn-dot"></i></div></div><img class="mn-head" src="assets/screen-menu-head.webp" alt="" width="600" height="174" decoding="async"></div>
         </div>
       </div>
 
@@ -601,7 +622,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="shop-grid">
 
       <article class="tile" id="google" data-product="google" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="assets/google-black-pack.webp" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-cards-black/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
@@ -621,7 +642,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="social" data-product="social">
-        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="assets/social-set.webp" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-4-800.webp" srcset="/assets/t/social-4-480.webp 480w, /assets/t/social-4-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
@@ -636,7 +657,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="menu" data-product="menu" data-auto="finish">
-        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="assets/menu-white.webp" alt="NGOODIEZ NFC menu card" loading="lazy">
+        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ NFC menu card" loading="lazy">
           <span class="inset"><img src="assets/menu-3m.webp" alt="" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-white/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
@@ -657,7 +678,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="stands" data-product="stands" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="assets/stand-black.webp" alt="NGOODIEZ Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ Google review stand" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-stands-black/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
@@ -711,7 +732,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         <a class="btn btn-ink" href="/dashboard.html">Open your dashboard</a>
       </div>
       <div class="dash" id="dash" aria-label="Example of the NGTAPZ dashboard">
-        <div class="win-bar"><i></i><i></i><i></i><span>ngtapz.com/dashboard</span></div>
+        <div class="win-bar"><i></i><i></i><i></i></div>
         <div class="dash-body">
           <div class="d-head">
             <div><strong>Analytics</strong><small>Track your card performance</small></div>
@@ -855,7 +876,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/assets/catalog.js?v=3"></script>
+<script src="/assets/catalog.js?v=4"></script>
 <script>
 /* ---------- Amazon links and images live in /assets/catalog.js ---------- */
 const CAT = window.NG_CATALOG;
@@ -932,10 +953,12 @@ document.querySelectorAll('[data-product]').forEach(prod => {
         { duration: 220, easing: 'cubic-bezier(0.23,1,0.32,1)' });
     }
     if (img.getAttribute('src') === r.src) return;
-    if (!animate) { img.src = r.src; return; }
+    const set = () => { img.srcset = r.src.replace('-800.', '-480.') + ' 480w, ' + r.src + ' 800w'; img.src = r.src; };
+    if (!animate) { set(); return; }
     img.classList.add('swap-out');
-    const next = new Image(); next.src = r.src;
-    next.onload = () => setTimeout(() => { img.src = r.src; img.classList.remove('swap-out'); }, 160);
+    const next = new Image(); next.sizes = img.sizes; next.srcset = r.src.replace('-800.', '-480.') + ' 480w, ' + r.src + ' 800w'; next.src = r.src;
+    const done = () => setTimeout(() => { set(); img.classList.remove('swap-out'); }, 160);
+    next.decode ? next.decode().then(done, done) : (next.onload = next.onerror = done);
   }
   render(false);
 });
@@ -993,14 +1016,25 @@ const rotOf = c => +(innerWidth <= 620 && c.dataset.rotM ? c.dataset.rotM : c.da
 const cardFor = name => allCards.find(c => c.dataset.card === name && c.offsetParent !== null);
 const tabs = document.querySelectorAll('.scene-tabs button');
 const order = ['review', 'social', 'menu'];
-const stars = document.querySelectorAll('#stars svg');
-const follow = document.getElementById('followBtn');
-const fcount = document.getElementById('fcount');
 let tl = null;
+// what happens on each phone screen after the tap
+const rvStars = screens.review.querySelectorAll('.rv-star');
+const rvWord = screens.review.querySelector('.rv-word');
+const rvTyped = screens.review.querySelector('.rv-typed');
+const REVIEW = 'Great customer service and best chicken sandwich!';
+const igBtn = screens.social.querySelector('.ig-follow');
+const igDot = screens.social.querySelector('.ig-dot');
+const mnBox = screens.menu.querySelector('.mn-box');
+const mnAdd = screens.menu.querySelector('.mn-add');
+const mnDot = screens.menu.querySelector('.mn-dot');
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const following = on => { igBtn.classList.toggle('on', on); igBtn.innerHTML = on ? CHECK + 'Following' : 'Follow'; };
+const added = on => { mnAdd.classList.toggle('on', on); mnAdd.textContent = on ? 'ADDED' : 'ADD'; mnAdd.style.opacity = on ? 1 : 0; };
 
 function resetScreens() {
-  stars.forEach(s => s.classList.remove('lit'));
-  if (follow) { follow.classList.remove('done'); follow.textContent = 'Follow'; fcount.textContent = '4,870'; }
+  rvStars.forEach(s => s.style.opacity = 1); rvWord.style.opacity = 1; rvTyped.textContent = '';
+  following(false); added(false);
+  if (window.gsap) { gsap.set([igBtn, mnAdd], { clearProps: 'transform' }); gsap.set(mnBox, { y: 0 }); gsap.set([igDot, mnDot], { scale: 0, opacity: 0 }); }
 }
 const show = name => Object.values(screens).forEach(s => s.classList.toggle('on', s.dataset.screen === name));
 const heroPanel = document.getElementById('heroPanel');
@@ -1016,8 +1050,8 @@ function deltaTo(card, t) {
 
 function staticScene(name) {
   markTab(name); resetScreens(); show(name);
-  if (name === 'review') stars.forEach(s => s.classList.add('lit'));
-  if (name === 'social' && follow) { follow.classList.add('done'); follow.textContent = 'Following'; fcount.textContent = '4,871'; }
+  if (name === 'review') { rvStars.forEach(s => s.style.opacity = 0); rvWord.style.opacity = 0; rvTyped.textContent = REVIEW; }
+  if (name === 'social') following(true);
 }
 
 function playScene(name) {
@@ -1037,9 +1071,35 @@ function playScene(name) {
     .call(() => show(name), null, 1.25)
     .fromTo(screens[name].children, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .05, ease: 'power3.out' }, 1.25)
     .to(card, { x: 0, y: 0, rotate: rotOf(card), scale: 1, duration: 1, ease: 'power3.inOut' }, 2.4);
-  if (name === 'review') tl.add(() => stars.forEach((s, i) => setTimeout(() => s.classList.add('lit'), i * 110)), 1.8);
-  if (name === 'social' && follow) tl.add(() => { follow.classList.add('done'); follow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Following'; fcount.textContent = '4,871'; }, 2.2);
-  tl.to({}, { duration: 2.2 });
+  if (name === 'review') {
+    // stars fill one by one, then the short review types out
+    const typed = { n: 0 };
+    tl.to([...rvStars].slice(0, 5), { opacity: 0, duration: .16, stagger: .12, ease: 'power1.out' }, 1.75)
+      .to(rvWord, { opacity: 0, duration: .25 }, 2.35)
+      .to([...rvStars].slice(5), { opacity: 0, duration: .14, stagger: .06, ease: 'power1.out' }, 2.45)
+      .to(typed, { n: REVIEW.length, duration: REVIEW.length * .045, ease: 'none',
+        onUpdate: () => rvTyped.textContent = REVIEW.slice(0, Math.round(typed.n)) }, 3.45)
+      .to({}, { duration: 1.6 });
+  }
+  if (name === 'social') {
+    // the Follow button gets pressed and lights up
+    tl.fromTo(igDot, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .25, ease: 'power2.out' }, 2.3)
+      .to(igBtn, { scale: .9, duration: .14, ease: 'power2.out' }, 2.4)
+      .call(() => following(true), null, 2.55)
+      .to(igBtn, { scale: 1, duration: .5, ease: 'back.out(3)' }, 2.55)
+      .to(igDot, { scale: 1.8, opacity: 0, duration: .45, ease: 'power2.out' }, 2.6)
+      .to({}, { duration: 2.4 });
+  }
+  if (name === 'menu') {
+    // the menu scrolls down a little, then a dish gets added
+    tl.to(mnBox, { y: () => -mnBox.offsetHeight * .215, duration: 1.3, ease: 'power2.inOut' }, 1.9)
+      .call(() => added(false), null, 1.9)
+      .fromTo(mnDot, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .25, ease: 'power2.out' }, 3.45)
+      .call(() => added(true), null, 3.6)
+      .fromTo(mnAdd, { scale: .9 }, { scale: 1, duration: .45, ease: 'back.out(3)' }, 3.6)
+      .to(mnDot, { scale: 1.8, opacity: 0, duration: .45, ease: 'power2.out' }, 3.65)
+      .to({}, { duration: 2 });
+  }
 }
 
 tabs.forEach(t => t.addEventListener('click', () => {

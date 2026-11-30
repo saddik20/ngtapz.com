@@ -19,19 +19,19 @@
         black: { 1: 'B0HSFWLGN3', 3: 'B0HSFR5ZHR' }
       }
     },
-    IMAGES: {
-      google: { black: P + 'google-black-pack.webp', white: P + 'google-white-pack.webp' },
-      social: { 4: P + 'social-set.webp', 6: P + 'social-set.webp' },
-      menu:   { white: P + 'menu-white.webp', black: P + 'menu-black.webp' },
-      stands: { black: P + 'stand-black.webp', white: P + 'stand-white.webp' }
+    /* homepage tile photo for each option: trimmed product shots, one per pack */
+    tile: function (kind, s) {
+      var key = kind === 'social' ? 'social-' + s.set
+        : (kind === 'stands' ? 'stand' : kind) + '-' + s.finish + '-' + s.pack;
+      return P + 't/' + key + '-800.webp';
     },
     /* what each option set is called, and the Amazon link for it */
     pick: function (kind, s) {
-      var A = this.AMAZON, I = this.IMAGES, F = { black: 'Black', white: 'White' };
-      if (kind === 'google') return { asin: A.google[s.finish][s.pack], src: I.google[s.finish], p: (s.finish === 'black' ? 'Black and gold' : 'White') + ', ' + s.pack + ' cards' };
-      if (kind === 'social') return { asin: A.social[s.set], src: I.social[s.set], p: s.set === '6' ? '6 cards, incl. 2 Google' : '4 cards' };
-      if (kind === 'menu')   return { asin: A.menu[s.finish][s.pack], src: I.menu[s.finish], p: F[s.finish] + ', ' + s.pack + (s.pack === '1' ? ' card' : ' cards') };
-      return { asin: A.stands[s.finish][s.pack], src: I.stands[s.finish], p: F[s.finish] + ', ' + s.pack + (s.pack === '1' ? ' stand' : ' stands') };
+      var A = this.AMAZON, T = this.tile(kind, s), F = { black: 'Black', white: 'White' };
+      if (kind === 'google') return { asin: A.google[s.finish][s.pack], src: T, p: (s.finish === 'black' ? 'Black and gold' : 'White') + ', ' + s.pack + ' cards' };
+      if (kind === 'social') return { asin: A.social[s.set], src: T, p: s.set === '6' ? '6 cards, incl. 2 Google' : '4 cards' };
+      if (kind === 'menu')   return { asin: A.menu[s.finish][s.pack], src: T, p: F[s.finish] + ', ' + s.pack + (s.pack === '1' ? ' card' : ' cards') };
+      return { asin: A.stands[s.finish][s.pack], src: T, p: F[s.finish] + ', ' + s.pack + (s.pack === '1' ? ' stand' : ' stands') };
     },
     /* each color has its own product page; pack or set size rides along in the address */
     SLUGS: {
