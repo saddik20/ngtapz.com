@@ -394,11 +394,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .mn-title{font-size:1rem}.mn-sub{font-size:.62rem;margin-bottom:10px}
   .mn-tabs{gap:4px;margin-bottom:8px}.mn-tabs span{font-size:.58rem;padding:4px 8px}
   .mn-item{padding:7px 0;font-size:.68rem}.mn-item small{font-size:.58rem}
-  #hc-standb{left:3%;top:22px;width:96px}
-  #hc-ig{left:calc(50% - 52px);top:2px;width:104px}
-  #hc-menuw{left:auto;right:3%;top:30px;width:108px}
+  /* phone in the middle: Instagram card above it, menu card on the left and stand on the right, both at the phone's middle */
+  #hc-ig{left:calc(50% - 50px);top:0;width:100px}
+  #hc-menuw{left:max(0px,calc(50% - 196px));right:auto;top:232px;width:122px}
+  #hc-standb{left:min(calc(100% - 100px),calc(50% + 94px));top:218px;width:100px}
   /* first screen: cards, phone, pills and buttons fill it; the facts row waits below until they scroll */
-  .hero-top{min-height:calc(100vh - var(--head-h,110px) - 4px);min-height:calc(100svh - var(--head-h,110px) - 4px);display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
+  .hero-top{min-height:calc(100vh - var(--head-h,110px) - 4px);min-height:calc(100lvh - var(--head-h,110px) - 4px);display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
   .scene-tabs{margin-top:18px}
   .scene-tabs button{padding:0 14px;font-size:.84rem}
   .hero-cta{padding:28px 16px 32px}
@@ -516,10 +517,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         <button type="button" aria-expanded="false" aria-controls="prodMenu">Products
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="drop-menu" id="prodMenu">
-          <a href="/products/google-review-cards-black/"><img src="assets/card-google-black.png" alt=""><span><strong>Google Review Cards</strong><small>White or black, packs of 2, 3 or 10</small></span></a>
-          <a href="/products/social-media-cards/"><img src="assets/card-instagram.png" alt=""><span><strong>Social Media Cards</strong><small>Instagram, Facebook, TikTok, Snapchat</small></span></a>
-          <a href="/products/menu-cards-white/"><img src="assets/menu-white.png" alt=""><span><strong>Menu Cards</strong><small>Your menu on every table</small></span></a>
-          <a href="/products/google-review-stands-black/"><img src="assets/stand-black.png" alt=""><span><strong>Google Review Stands</strong><small>For the counter, black or white</small></span></a>
+          <a href="/products/google-review-cards-black/"><img src="assets/card-google-black.webp" alt="" loading="lazy"><span><strong>Google Review Cards</strong><small>White or black, packs of 2, 3 or 10</small></span></a>
+          <a href="/products/social-media-cards/"><img src="assets/card-instagram.webp" alt="" loading="lazy"><span><strong>Social Media Cards</strong><small>Instagram, Facebook, TikTok, Snapchat</small></span></a>
+          <a href="/products/menu-cards-white/"><img src="assets/menu-white.webp" alt="" loading="lazy"><span><strong>Menu Cards</strong><small>Your menu on every table</small></span></a>
+          <a href="/products/google-review-stands-black/"><img src="assets/stand-black.webp" alt="" loading="lazy"><span><strong>Google Review Stands</strong><small>For the counter, black or white</small></span></a>
         </div>
       </div>
       <a class="m-only" href="#products">Products</a>
@@ -585,9 +586,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </div>
 
       <div class="rings" id="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hcard" id="hc-standb" data-card="review" data-rot="-6"><div class="par"><div class="float"><img src="assets/stand-black.png" alt="NGOODIEZ black Google review stand"></div></div></div>
-      <div class="hcard" id="hc-ig" data-card="social" data-rot="9"><div class="par"><div class="float"><img src="assets/card-instagram.png" alt="NGOODIEZ Instagram card"></div></div></div>
-      <div class="hcard" id="hc-menuw" data-card="menu" data-rot="7"><div class="par"><div class="float"><img src="assets/menu-white.png" alt="NGOODIEZ white menu card"></div></div></div>
+      <div class="hcard" id="hc-standb" data-card="review" data-rot="-6" data-rot-m="7"><div class="par"><div class="float"><img src="assets/stand-black.webp" alt="NGOODIEZ black Google review stand"></div></div></div>
+      <div class="hcard" id="hc-ig" data-card="social" data-rot="9" data-rot-m="-5"><div class="par"><div class="float"><img src="assets/card-instagram.webp" alt="NGOODIEZ Instagram card"></div></div></div>
+      <div class="hcard" id="hc-menuw" data-card="menu" data-rot="7" data-rot-m="-8"><div class="par"><div class="float"><img src="assets/menu-white.webp" alt="NGOODIEZ white menu card"></div></div></div>
     </div>
 
     <div class="scene-tabs" role="group" aria-label="Choose a card">
@@ -624,7 +625,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="shop-grid">
 
       <article class="tile" id="google" data-product="google" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="assets/google-black-pack.png" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="assets/google-black-pack.webp" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-cards-black/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
@@ -644,7 +645,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="social" data-product="social">
-        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="assets/social-set.png" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="assets/social-set.webp" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
@@ -659,8 +660,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="menu" data-product="menu" data-auto="finish">
-        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="assets/menu-white.png" alt="NGOODIEZ NFC menu card" loading="lazy">
-          <span class="inset"><img src="assets/menu-3m.png" alt="" loading="lazy">3M adhesive back</span></a>
+        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="assets/menu-white.webp" alt="NGOODIEZ NFC menu card" loading="lazy">
+          <span class="inset"><img src="assets/menu-3m.webp" alt="" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-white/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
@@ -680,7 +681,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="stands" data-product="stands" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="assets/stand-black.png" alt="NGOODIEZ Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="assets/stand-black.webp" alt="NGOODIEZ Google review stand" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-stands-black/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
@@ -847,13 +848,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       <h2>Holding a card?</h2>
       <p>Set it up in about a minute. Tap or scan it, choose your page, and it's live.</p>
       <a class="btn btn-mint" href="/activation.html">Activate your card</a>
-      <img src="assets/card-google-black.png" alt="" loading="lazy">
+      <img src="assets/card-google-black.webp" alt="" loading="lazy">
     </div>
     <div class="panel panel-sand">
       <h2>Need cards?</h2>
       <p>Review, social media and menu cards and review stands, shipped by Amazon.</p>
       <a class="btn btn-ink" id="storeLink" href="#" target="_blank" rel="noopener">Shop on Amazon</a>
-      <img src="assets/card-instagram.png" alt="" loading="lazy">
+      <img src="assets/card-instagram.webp" alt="" loading="lazy">
     </div>
   </div>
 </section>
@@ -878,7 +879,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/assets/catalog.js?v=2"></script>
+<script src="/assets/catalog.js?v=3"></script>
 <script>
 /* ---------- Amazon links and images live in /assets/catalog.js ---------- */
 const CAT = window.NG_CATALOG;
@@ -1012,6 +1013,7 @@ const ringsBox = document.getElementById('rings');
 const rings = ringsBox.querySelectorAll('i');
 const screens = {}; document.querySelectorAll('[data-screen]').forEach(s => screens[s.dataset.screen] = s);
 const allCards = [...document.querySelectorAll('.hcard')];
+const rotOf = c => +(innerWidth <= 620 && c.dataset.rotM ? c.dataset.rotM : c.dataset.rot);
 const cardFor = name => allCards.find(c => c.dataset.card === name && c.offsetParent !== null);
 const tabs = document.querySelectorAll('.scene-tabs button');
 const order = ['review', 'social', 'menu'];
@@ -1052,13 +1054,13 @@ function playScene(name) {
   const d = deltaTo(card, t);
   const small = innerWidth <= 620;
   tl = gsap.timeline({ onComplete: () => playScene(order[(order.indexOf(name) + 1) % order.length]) });
-  tl.to(others, { x: 0, y: 0, rotate: i => +others[i].dataset.rot, scale: 1, duration: .7, ease: 'power3.out' }, 0)
+  tl.to(others, { x: 0, y: 0, rotate: i => rotOf(others[i]), scale: 1, duration: .7, ease: 'power3.out' }, 0)
     .call(() => { others.forEach(c => c.classList.remove('active')); card.classList.add('active'); resetScreens(); show('idle'); }, null, 0)
     .to(card, { x: d.x, y: d.y, rotate: -18, scale: small ? 1.15 : 1.05, duration: 1, ease: 'power3.inOut' }, .25)
     .fromTo(rings, { scale: .3, opacity: .9 }, { scale: 1.9, opacity: 0, duration: 1.1, stagger: .16, ease: 'power2.out' }, 1.1)
     .call(() => show(name), null, 1.25)
     .fromTo(screens[name].children, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .05, ease: 'power3.out' }, 1.25)
-    .to(card, { x: 0, y: 0, rotate: +card.dataset.rot, scale: 1, duration: 1, ease: 'power3.inOut' }, 2.4);
+    .to(card, { x: 0, y: 0, rotate: rotOf(card), scale: 1, duration: 1, ease: 'power3.inOut' }, 2.4);
   if (name === 'review') tl.add(() => stars.forEach((s, i) => setTimeout(() => s.classList.add('lit'), i * 110)), 1.8);
   if (name === 'social') tl.add(() => { follow.classList.add('done'); follow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Following'; fcount.textContent = '4,871'; }, 2.2);
   tl.to({}, { duration: 2.2 });
@@ -1069,7 +1071,7 @@ tabs.forEach(t => t.addEventListener('click', () => {
 }));
 
 if (hasGsap && !reduce) {
-  allCards.forEach(c => gsap.set(c, { rotate: +c.dataset.rot }));
+  allCards.forEach(c => gsap.set(c, { rotate: rotOf(c) }));
   let started = false;
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { if (!started) { started = true; setTimeout(() => playScene('review'), 600); } else if (tl) tl.resume(); }
@@ -1078,7 +1080,7 @@ if (hasGsap && !reduce) {
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!tl) return;
     const cur = document.querySelector('.scene-tabs [aria-pressed="true"]').dataset.go;
-    allCards.forEach(c => gsap.set(c, { x: 0, y: 0, scale: 1, rotate: +c.dataset.rot }));
+    allCards.forEach(c => gsap.set(c, { x: 0, y: 0, scale: 1, rotate: rotOf(c) }));
     playScene(cur); }, 200); });
 
   // subtle depth: floating cards drift with the pointer (fine pointers only)

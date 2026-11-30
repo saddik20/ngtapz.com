@@ -20,10 +20,10 @@
       }
     },
     IMAGES: {
-      google: { black: P + 'google-black-pack.png', white: P + 'google-white-pack.png' },
-      social: { 4: P + 'social-set.png', 6: P + 'social-set.png' },
-      menu:   { white: P + 'menu-white.png', black: P + 'menu-black.png' },
-      stands: { black: P + 'stand-black.png', white: P + 'stand-white.png' }
+      google: { black: P + 'google-black-pack.webp', white: P + 'google-white-pack.webp' },
+      social: { 4: P + 'social-set.webp', 6: P + 'social-set.webp' },
+      menu:   { white: P + 'menu-white.webp', black: P + 'menu-black.webp' },
+      stands: { black: P + 'stand-black.webp', white: P + 'stand-white.webp' }
     },
     /* what each option set is called, and the Amazon link for it */
     pick: function (kind, s) {
