@@ -47,6 +47,11 @@
   var label = document.querySelector('[data-pick]');
   var barPick = document.querySelector('[data-bar-pick]');
   var buys = [].slice.call(document.querySelectorAll('[data-buy]'));
+  // picking a pack or set shows its picture
+  function pickIndex() {
+    var want = state.pack || state.set;
+    return slideEls.findIndex(function (s) { return s.dataset.shows === want; });
+  }
   function render(fromUser) {
     var r = CAT.pick(kind, state);
     buys.forEach(function (b) { b.href = CAT.url(r.asin); });
@@ -60,7 +65,7 @@
       if (out && on) out.textContent = on.getAttribute('title') || on.textContent;
     });
     if (fromUser) {
-      var i = slideEls.findIndex(function (s) { return s.dataset.src === r.src; });
+      var i = pickIndex();
       if (i > -1 && i !== current) goTo(i, true);
     }
   }
@@ -85,9 +90,8 @@
     if (d.set) s.set = d.set;
     a.href = CAT.url(CAT.pick(d.kind, s).asin);
   });
-  // open on the picture of the finish they chose on the home page
-  var first = CAT.pick(kind, state).src;
-  var fi = slideEls.findIndex(function (s) { return s.dataset.src === first; });
+  // open on the pack or set they chose on the home page
+  var fi = pickIndex();
   if (fi > 0) requestAnimationFrame(function () { goTo(fi, false); });
 
   /* sticky buy bar: shows once the main Buy button scrolls away */
