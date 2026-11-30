@@ -627,7 +627,7 @@ body{margin:0;background:#F5F5F7}
         <div class="form-group">
           <label class="form-label">Card code</label>
           <input type="text" id="cardId" class="form-input" placeholder="e.g. A1B2C3" style="text-transform: uppercase;" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
-          <p class="form-hint" id="cardIdHint">Printed on the back of your card</p>
+          <p class="form-hint" id="cardIdHint">Fills in when you tap or scan your card, or type the code printed under the QR</p>
         </div>
 
         <div class="form-group">
@@ -937,7 +937,7 @@ document.addEventListener('DOMContentLoaded', function() {
     cardCodeIsValid = null;
     cardIdInput.classList.remove('valid', 'invalid');
     cardIdHint.className = 'form-hint';
-    cardIdHint.textContent = 'Printed on the back of your card';
+    cardIdHint.textContent = 'Fills in when you tap or scan your card, or type the code printed under the QR';
 
     var value = cardIdInput.value.trim().toUpperCase();
     clearTimeout(checkTimer);
@@ -959,7 +959,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!data.success) {
           cardCodeIsValid = null;
           cardIdHint.className = 'form-hint';
-          cardIdHint.textContent = 'Printed on the back of your card';
+          cardIdHint.textContent = 'Fills in when you tap or scan your card, or type the code printed under the QR';
           return;
         }
 
@@ -984,7 +984,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Network hiccup: don't block the user, just fall back to no live-check
         cardCodeIsValid = null;
         cardIdHint.className = 'form-hint';
-        cardIdHint.textContent = 'Printed on the back of your card';
+        cardIdHint.textContent = 'Fills in when you tap or scan your card, or type the code printed under the QR';
       });
   }
 
