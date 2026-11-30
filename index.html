@@ -143,13 +143,10 @@ p{color:var(--ink-2)}
 .hcard .float{animation:bob 6s ease-in-out infinite}
 .hcard:nth-of-type(2n) .float{animation-delay:-2s}
 .hcard:nth-of-type(3n) .float{animation-delay:-4s}
-.mob-only{display:none}
 .hcard img{width:100%;filter:drop-shadow(0 26px 24px rgba(0,0,0,.22)) drop-shadow(0 4px 6px rgba(0,0,0,.12))}
-#hc-standw{left:calc(50% - 640px);top:150px;width:170px}
-#hc-google{left:calc(50% - 430px);top:40px;width:196px}
-#hc-menuw{left:calc(50% - 440px);top:370px;width:216px}
-#hc-ig{left:calc(50% + 200px);top:50px;width:216px}
-#hc-menub{left:calc(50% + 240px);top:372px;width:216px}
+#hc-standb{left:calc(50% - 470px);top:70px;width:250px}
+#hc-ig{left:calc(50% + 210px);top:36px;width:214px}
+#hc-menuw{left:calc(50% + 190px);top:330px;width:290px}
 .hcard.active{z-index:2}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .rings{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4}
@@ -182,6 +179,10 @@ p{color:var(--ink-2)}
 .shop{padding:88px 0 96px}
 .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .tile{background:var(--stone);border-radius:28px;padding:10px;display:flex;flex-direction:column;transition:background-color .3s ease}
+a.tile-media{display:block}
+.tile h3 a{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.tile h3 .go{width:16px;height:16px;color:var(--ink-2);flex:none;transition:transform .2s var(--ease-out)}
+.tile{cursor:pointer}
 .tile-media{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:radial-gradient(75% 70% at 50% 40%,#FFFFFF 0%,#F9F9FB 55%,#EFEFF2 100%)}
 .tile-media::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.20),rgba(0,0,0,0));pointer-events:none;transition:transform .45s var(--ease-out),opacity .45s var(--ease-out)}
 .tile-media img{position:absolute;left:12%;top:8%;width:76%;height:76%;object-fit:contain;z-index:1;filter:drop-shadow(0 10px 12px rgba(0,0,0,.14));transition:opacity .25s var(--ease-out),transform .45s var(--ease-out),filter .25s var(--ease-out)}
@@ -207,6 +208,7 @@ p{color:var(--ink-2)}
   .tile:hover{background:var(--stone-2)}
   .tile:hover .tile-media img{transform:translateY(-8px)}
   .tile:hover .tile-media::after{transform:scaleX(.86);opacity:.7}
+  .tile:hover h3 .go{transform:translateX(3px);color:var(--ink)}
 }
 
 /* ---------- steps ---------- */
@@ -223,7 +225,10 @@ p{color:var(--ink-2)}
 .dash-band{padding:0 16px}
 .dash-panel{max-width:1440px;margin:0 auto;border-radius:36px;color:var(--ink);padding:96px 0;
   background:radial-gradient(40% 60% at 78% 45%,rgba(46,157,82,.10) 0%,rgba(46,157,82,0) 100%),linear-gradient(180deg,#F7F7F9,#ECECF0)}
-.dash-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:56px;align-items:center}
+.dash-grid{display:grid;grid-template-columns:.72fr 1.28fr;grid-template-areas:"intro dash" "more dash";column-gap:56px;row-gap:0;align-items:center}
+.dash-intro{grid-area:intro;align-self:end}
+.dash-more{grid-area:more;align-self:start}
+.dash{grid-area:dash}
 .dash-panel h2{color:var(--ink)}
 .dash-panel .lede{color:var(--ink-2);font-size:1.08rem;margin-top:20px;max-width:28em}
 .dash-points{list-style:none;margin-top:30px;display:grid;gap:16px}
@@ -231,7 +236,7 @@ p{color:var(--ink-2)}
 .dash-points svg{width:22px;height:22px;color:var(--green);flex:none;margin-top:2px}
 .dash-points strong{display:block;font-weight:700}
 .dash-points span{font-size:.9rem;color:var(--ink-2)}
-.dash-panel .btn{margin-top:34px}
+.dash-more .btn{margin-top:34px}
 .dash{background:var(--white);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 50px 90px -40px rgba(0,0,0,.3)}
 .win-bar{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;background:#F2F2F4;border-bottom:1px solid var(--line)}
 .win-bar i{width:10px;height:10px;border-radius:50%;background:#D9D9DE}
@@ -340,15 +345,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .shop-grid{grid-template-columns:repeat(2,1fr)}
-  .dash-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
+  .faq-grid{grid-template-columns:1fr;gap:48px}
+  .dash-grid{grid-template-columns:1fr;grid-template-areas:"intro" "dash" "more";row-gap:32px}
   .facts ul{grid-template-columns:1fr 1fr}
   .facts li:nth-child(3){border-left:0}
   .facts li:nth-child(n+3){border-top:1px solid rgba(0,0,0,.06)}
-  #hc-google{left:calc(50% - 350px);width:170px}
-  #hc-menuw{left:calc(50% - 370px);width:180px}
-  #hc-ig{left:calc(50% + 170px);width:170px}
-  #hc-menub{left:calc(50% + 180px);width:170px}
-  #hc-standw{display:none}
+  #hc-standb{left:calc(50% - 370px);width:200px}
+  #hc-ig{left:calc(50% + 165px);width:180px}
+  #hc-menuw{left:calc(50% + 160px);top:340px;width:230px}
 }
 @media (max-width:860px){
   .head-row{flex-wrap:wrap;height:auto;padding-top:12px;gap:10px 16px}
@@ -370,19 +374,29 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 }
 @media (max-width:620px){
   .hero{padding:4px 8px 0}
-  .stage{height:580px}
-  .phone{width:206px;height:424px;margin-left:-103px;top:150px;border-radius:38px;padding:9px}
-  .phone::before{top:18px;width:70px;height:21px;margin-left:-35px}
-  .screen{border-radius:32px}
-  .scene-screen{padding:56px 13px 13px}
-  .stars svg{width:27px;height:27px}
-  .so-head{gap:10px}.so-head .avatar{width:48px;height:48px}
-  .so-stats{gap:8px;font-size:.6rem}
-  .desk-only{display:none}
-  .mob-only{display:block}
-  #hc-standb{left:4%;top:18px;width:100px}
-  #hc-ig{left:calc(50% - 56px);top:4px;width:112px}
-  #hc-menuw{left:auto;right:3%;top:30px;width:112px}
+  .stage{height:468px}
+  .phone{width:168px;height:346px;margin-left:-84px;top:122px;border-radius:32px;padding:7px}
+  .phone::before{top:14px;width:56px;height:17px;margin-left:-28px}
+  .screen{border-radius:26px}
+  .sbar{height:42px;padding:4px 18px 0;font-size:.6rem}
+  .scene-screen{padding:44px 11px 11px}
+  .idle{font-size:.7rem}.idle .tapme{width:54px;height:54px}
+  .rv-biz{gap:8px;margin-bottom:12px}.avatar{width:32px;height:32px;font-size:.72rem}
+  .rv-biz strong{font-size:.78rem}.rv-biz small{font-size:.62rem}
+  .rv-title{font-size:.84rem;margin-bottom:8px}
+  .stars{gap:4px;margin-bottom:12px}.stars svg{width:22px;height:22px}
+  .fake-input{font-size:.66rem;min-height:58px;padding:8px 10px;border-radius:11px;margin-bottom:10px}
+  .fake-btn{height:34px;font-size:.72rem}
+  .so-head{gap:8px;margin-bottom:8px}.so-head .avatar{width:40px;height:40px;font-size:.84rem}
+  .so-stats{gap:6px;font-size:.52rem}.so-stats b{font-size:.72rem}
+  .so-name{font-size:.76rem}.so-bio{font-size:.62rem;margin-bottom:8px}
+  .follow{height:30px;font-size:.7rem;margin-bottom:8px}
+  .mn-title{font-size:1rem}.mn-sub{font-size:.62rem;margin-bottom:10px}
+  .mn-tabs{gap:4px;margin-bottom:8px}.mn-tabs span{font-size:.58rem;padding:4px 8px}
+  .mn-item{padding:7px 0;font-size:.68rem}.mn-item small{font-size:.58rem}
+  #hc-standb{left:3%;top:22px;width:96px}
+  #hc-ig{left:calc(50% - 52px);top:2px;width:104px}
+  #hc-menuw{left:auto;right:3%;top:30px;width:108px}
   .scene-tabs button{padding:0 14px;font-size:.84rem}
   .hero-cta{padding:28px 16px 32px}
   .hero-cta .btn{height:48px;padding:0 20px}
@@ -391,16 +405,85 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .facts .ico{width:30px;height:30px;border-radius:9px}
   .facts span{display:none}
   .facts strong{font-size:.84rem}
-  .shop{padding:64px 0 72px}
-  .shop-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:0 -24px;padding:4px 24px 14px;scrollbar-width:none;gap:12px}
-  .shop-grid::-webkit-scrollbar{display:none}
-  .tile{scroll-snap-align:start}
+  .shop{padding:48px 0 56px}
+  .shop .wrap{padding:0 14px}
+  .shop-head{margin-bottom:18px;padding:0 6px}
+  .shop-head h2{font-size:2rem}
+  .shop-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{border-radius:22px;padding:6px}
+  .tile-media{border-radius:16px}
+  .tile-body{padding:12px 6px 6px}
+  .tile h3{font-size:.98rem;margin-bottom:4px}
+  .tile h3 .go{width:14px;height:14px}
+  .tile p{font-size:.74rem;line-height:1.4;margin-bottom:10px}
+  .opts{gap:6px;margin-bottom:12px}
+  .seg{gap:4px;flex-wrap:wrap}
+  .seg button{height:28px;min-width:28px;padding:0 9px;font-size:.72rem}
+  .seg.swatches button{width:28px}
+  .sw{width:16px;height:16px}
+  .tile .buy-row{flex-direction:column;align-items:stretch;gap:8px}
+  .pick{font-size:.72rem}
+  .tile .btn{height:38px;padding:0 10px;font-size:.78rem;width:100%}
+  .inset{left:6px;bottom:6px;padding:3px 8px 3px 3px;font-size:.6rem;gap:5px}
+  .tile-media .inset img{width:22px;height:22px}
+  /* set up once: one compact card, numbers joined by a line that fills on scroll */
+  #how{padding-bottom:52px}
+  #how .sec-head{margin-bottom:16px}
+  #how h2,#dashboard h2{font-size:2rem}
+  .steps{background:var(--stone);border-radius:22px;padding:6px 16px;gap:0}
+  .step{background:none;border-radius:0;padding:14px 0 14px 50px}
+  .step .num{position:absolute;left:0;top:13px;width:36px;height:36px;font-size:.95rem;margin:0;border-width:2px}
+  .step h3{font-size:1.04rem;margin-bottom:3px}
+  .step p{font-size:.84rem;line-height:1.45}
+  .track{display:block;left:33px;right:auto;width:2px;top:var(--t0,38px);height:var(--th,0px)}
+  .track i{transform-origin:top;transform:scaleY(0)}
+  /* see every tap: whole dashboard in one screen */
   .dash-band{padding:0 8px}
-  .dash-body{padding:12px}
-  .d-stats{grid-template-columns:1fr 1fr}
-  .d-row{grid-template-columns:1fr}
-  .d-card-h{flex-wrap:wrap}
-  .ci{margin-left:0}
+  .dash-panel{padding:36px 0 30px}
+  .dash-grid{row-gap:16px}
+  .dash-panel .lede{font-size:.9rem;margin-top:8px}
+  .dash-points{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+  .dash-points li{flex-direction:column;gap:6px;background:rgba(255,255,255,.7);border-radius:14px;padding:10px}
+  .dash-points svg{width:18px;height:18px;margin:0}
+  .dash-points strong{font-size:.76rem;line-height:1.25}
+  .dash-points span{display:none}
+  .dash-more .btn{margin-top:14px;width:100%;height:46px}
+  .win-bar{height:28px;padding:0 10px;gap:5px}
+  .win-bar i{width:8px;height:8px}
+  .win-bar span{font-size:.6rem;padding:2px 10px}
+  .dash-body{padding:10px;gap:8px}
+  .d-head strong{font-size:1rem}
+  .d-head small{font-size:.62rem}
+  .who{font-size:.6rem;gap:5px;padding:3px 9px 3px 3px}
+  .who b{width:18px;height:18px;font-size:.6rem}
+  .d-stats{gap:5px}
+  .d-stat{padding:6px 7px;border-radius:10px}
+  .d-stat span{font-size:.54rem;white-space:normal;line-height:1.2}
+  .d-stat b{font-size:1.1rem}
+  .d-card{padding:8px 10px;border-radius:12px}
+  .d-card-h{margin-bottom:4px}
+  .d-card-h strong{font-size:.74rem}
+  .d-period{padding:2px}
+  .d-period button{font-size:.56rem;padding:3px 6px}
+  .chart{height:62px}
+  .d-row{gap:8px}
+  .donut{gap:8px}
+  .donut svg{width:44px;height:44px}
+  .donut ul,.bars{font-size:.6rem;gap:3px}
+  .bars li{gap:2px 6px}
+  .bars li i{height:4px}
+  .add{font-size:.62rem}
+  .grp-h{padding:5px 0;gap:8px}
+  .gi{width:24px;height:24px;border-radius:7px}
+  .gi svg{width:13px;height:13px}
+  .gt{font-size:.7rem}
+  .gt small{font-size:.58rem}
+  .badge{font-size:.58rem;padding:2px 7px}
+  .chev{width:14px;height:14px}
+  .ci{margin:0 0 4px 0;padding:4px 8px;font-size:.64rem;gap:8px}
+  .cid small{font-size:.56rem}
+  .ci b small{font-size:.52rem}
+  .cb{font-size:.58rem;padding:3px 8px}
   .ci .cb:not(.dark){display:none}
   .ans p{padding-right:22px}
   .panel-forest img,.panel-sand img{width:120px;right:12px}
@@ -430,10 +513,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         <button type="button" aria-expanded="false" aria-controls="prodMenu">Products
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="drop-menu" id="prodMenu">
-          <a href="#google"><img src="assets/card-google-black.png" alt=""><span><strong>Google Review Cards</strong><small>White or black, packs of 2, 3 or 10</small></span></a>
-          <a href="#social"><img src="assets/card-instagram.png" alt=""><span><strong>Social Media Cards</strong><small>Instagram, Facebook, TikTok, Snapchat</small></span></a>
-          <a href="#menu"><img src="assets/menu-white.png" alt=""><span><strong>Menu Cards</strong><small>Your menu on every table</small></span></a>
-          <a href="#stands"><img src="assets/stand-black.png" alt=""><span><strong>Google Review Stands</strong><small>For the counter, black or white</small></span></a>
+          <a href="/products/google-review-cards/"><img src="assets/card-google-black.png" alt=""><span><strong>Google Review Cards</strong><small>White or black, packs of 2, 3 or 10</small></span></a>
+          <a href="/products/social-media-cards/"><img src="assets/card-instagram.png" alt=""><span><strong>Social Media Cards</strong><small>Instagram, Facebook, TikTok, Snapchat</small></span></a>
+          <a href="/products/menu-cards/"><img src="assets/menu-white.png" alt=""><span><strong>Menu Cards</strong><small>Your menu on every table</small></span></a>
+          <a href="/products/google-review-stands/"><img src="assets/stand-black.png" alt=""><span><strong>Google Review Stands</strong><small>For the counter, black or white</small></span></a>
         </div>
       </div>
       <a class="m-only" href="#products">Products</a>
@@ -498,10 +581,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </div>
 
       <div class="rings" id="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hcard desk-only" id="hc-standw" data-card="deco" data-rot="4"><div class="par"><div class="float"><img src="assets/stand-white.png" alt="NGOODIEZ white Google review stand"></div></div></div>
-      <div class="hcard desk-only" id="hc-menub" data-card="deco" data-rot="-6"><div class="par"><div class="float"><img src="assets/menu-black.png" alt="NGOODIEZ black menu card"></div></div></div>
-      <div class="hcard desk-only" id="hc-google" data-card="review" data-rot="-10"><div class="par"><div class="float"><img src="assets/card-google-black.png" alt="NGOODIEZ black and gold Google review card"></div></div></div>
-      <div class="hcard mob-only" id="hc-standb" data-card="review" data-rot="-6"><div class="par"><div class="float"><img src="assets/stand-black.png" alt="NGOODIEZ black Google review stand"></div></div></div>
+      <div class="hcard" id="hc-standb" data-card="review" data-rot="-6"><div class="par"><div class="float"><img src="assets/stand-black.png" alt="NGOODIEZ black Google review stand"></div></div></div>
       <div class="hcard" id="hc-ig" data-card="social" data-rot="9"><div class="par"><div class="float"><img src="assets/card-instagram.png" alt="NGOODIEZ Instagram card"></div></div></div>
       <div class="hcard" id="hc-menuw" data-card="menu" data-rot="7"><div class="par"><div class="float"><img src="assets/menu-white.png" alt="NGOODIEZ white menu card"></div></div></div>
     </div>
@@ -539,9 +619,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="shop-grid">
 
       <article class="tile" id="google" data-product="google" data-auto="finish">
-        <div class="tile-media"><img data-img src="assets/google-black-pack.png" alt="NGOODIEZ Google review tap cards" loading="lazy"></div>
+        <a class="tile-media" href="/products/google-review-cards/" data-page aria-label="Google Review Cards, see details"><img data-img src="assets/google-black-pack.png" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
-          <h3>Google Review Cards</h3>
+          <h3><a href="/products/google-review-cards/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
           <div class="opts">
             <div class="seg swatches" data-opt="finish" role="group" aria-label="Finish">
@@ -559,9 +639,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="social" data-product="social">
-        <div class="tile-media"><img data-img src="assets/social-set.png" alt="NGOODIEZ social media tap cards" loading="lazy"></div>
+        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="assets/social-set.png" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
-          <h3>Social Media Cards</h3>
+          <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
           <div class="opts">
             <div class="seg" data-opt="set" role="group" aria-label="Set">
@@ -574,10 +654,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="menu" data-product="menu" data-auto="finish">
-        <div class="tile-media"><img data-img src="assets/menu-white.png" alt="NGOODIEZ NFC menu card" loading="lazy">
-          <span class="inset"><img src="assets/menu-3m.png" alt="" loading="lazy">3M adhesive back</span></div>
+        <a class="tile-media" href="/products/menu-cards/" data-page aria-label="Menu Cards, see details"><img data-img src="assets/menu-white.png" alt="NGOODIEZ NFC menu card" loading="lazy">
+          <span class="inset"><img src="assets/menu-3m.png" alt="" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
-          <h3>Menu Cards</h3>
+          <h3><a href="/products/menu-cards/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
           <div class="opts">
             <div class="seg swatches" data-opt="finish" role="group" aria-label="Finish">
@@ -595,9 +675,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="stands" data-product="stands" data-auto="finish">
-        <div class="tile-media"><img data-img src="assets/stand-black.png" alt="NGOODIEZ Google review stand" loading="lazy"></div>
+        <a class="tile-media" href="/products/google-review-stands/" data-page aria-label="Google Review Stands, see details"><img data-img src="assets/stand-black.png" alt="NGOODIEZ Google review stand" loading="lazy"></a>
         <div class="tile-body">
-          <h3>Google Review Stands</h3>
+          <h3><a href="/products/google-review-stands/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
           <div class="opts">
             <div class="seg swatches" data-opt="finish" role="group" aria-label="Finish">
@@ -636,9 +716,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <section class="dash-band" id="dashboard">
   <div class="dash-panel">
     <div class="wrap dash-grid">
-      <div>
+      <div class="dash-intro">
         <h2>See every tap.</h2>
         <p class="lede">Your dashboard comes with your cards. See scans over time, the devices and countries they come from, and every card grouped by type.</p>
+      </div>
+      <div class="dash-more">
         <ul class="dash-points">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><strong>No subscription</strong><span>No monthly fee, no scan limit.</span></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Every card in one place</strong><span>Review, social and menu cards side by side.</span></div></li>
@@ -791,33 +873,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/assets/catalog.js"></script>
 <script>
-/* ---------- Amazon links: replace the null entries with real ASINs ---------- */
-const STORE = 'https://www.amazon.com/s?k=NGOODIEZ+NFC';
-const AMAZON = {
-  google: {
-    black: { 2: 'B0HSTBN3FM', 3: 'B0HSSTXC36', 10: 'B0HSSKK8YY' },
-    white: { 2: 'B0HSSV88GJ', 3: 'B0HSSQWL9L', 10: 'B0HST5DZHZ' }
-  },
-  social: { 4: 'B0HT2QV2NT', 6: 'B0HT32VP9Q' },
-  menu: {
-    white: { 1: 'B0HS8Z92MB', 3: 'B0HS936TGW', 10: 'B0HS8XLGDM' },
-    black: { 1: 'B0HS8QJDP1', 3: 'B0HS8V3KSC', 10: 'B0HS8MBD28' }
-  },
-  stands: {
-    white: { 1: 'B0HSF6NRH2', 3: 'B0HSFK9ZMK' },
-    black: { 1: 'B0HSFWLGN3', 3: 'B0HSFR5ZHR' }
-  }
-};
-const P = 'assets/';
-const IMAGES = {
-  google: { black: P + 'google-black-pack.png', white: P + 'google-white-pack.png' },
-  social: { 4: P + 'social-set.png', 6: P + 'social-set.png' },
-  menu:   { white: P + 'menu-white.png', black: P + 'menu-black.png' },
-  stands: { black: P + 'stand-black.png', white: P + 'stand-white.png' }
-};
-const FINISH = { black: 'Black', white: 'White' };
-const url = asin => asin ? 'https://www.amazon.com/dp/' + asin : STORE;
+/* ---------- Amazon links and images live in /assets/catalog.js ---------- */
+const CAT = window.NG_CATALOG;
+const STORE = CAT.STORE;
+const url = asin => CAT.url(asin);
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('storeLink').href = STORE;
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -874,15 +935,16 @@ document.querySelectorAll('[data-product]').forEach(prod => {
   const img = prod.querySelector('[data-img]');
   const buy = prod.querySelector('[data-buy]');
   const price = prod.querySelector('[data-price]');
-  function pick() {
-    if (kind === 'google') return { asin: AMAZON.google[state.finish][state.pack], src: IMAGES.google[state.finish], p: (state.finish === 'black' ? 'Black and gold' : 'White') + ', ' + state.pack + ' cards' };
-    if (kind === 'social') return { asin: AMAZON.social[state.set], src: IMAGES.social[state.set], p: state.set === '6' ? '6 cards, incl. 2 Google' : '4 cards' };
-    if (kind === 'menu')   return { asin: AMAZON.menu[state.finish][state.pack], src: IMAGES.menu[state.finish], p: FINISH[state.finish] + ', ' + state.pack + (state.pack === '1' ? ' card' : ' cards') };
-    return { asin: AMAZON.stands[state.finish][state.pack], src: IMAGES.stands[state.finish], p: FINISH[state.finish] + ', ' + state.pack + (state.pack === '1' ? ' stand' : ' stands') };
-  }
+  const pages = prod.querySelectorAll('[data-page]');
+  const pageBase = pages[0].getAttribute('href').split('?')[0];
+  // a tap anywhere on the tile (except the options and Buy) opens the product page
+  prod.addEventListener('click', e => { if (!e.target.closest('a,button')) location.href = pages[0].href; });
+  const pick = () => CAT.pick(kind, state);
   function render(animate) {
     const r = pick();
     buy.href = url(r.asin);
+    const q = new URLSearchParams(state).toString();
+    pages.forEach(a => a.href = pageBase + (q ? '?' + q : ''));
     if (price && r.p && price.textContent !== r.p) {
       price.textContent = r.p;
       if (animate && price.animate) price.animate(
@@ -1039,7 +1101,22 @@ if (hasGsap && !reduce) {
 
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    if (innerWidth > 860) {
+    const stepEls = document.querySelectorAll('.step');
+    if (innerWidth <= 620) {
+      const stepsBox = document.getElementById('steps');
+      const placeTrack = () => {
+        const nums = stepsBox.querySelectorAll('.num');
+        const box = stepsBox.getBoundingClientRect();
+        const a = nums[0].getBoundingClientRect(), b = nums[nums.length - 1].getBoundingClientRect();
+        stepsBox.style.setProperty('--t0', (a.top - box.top + a.height / 2) + 'px');
+        stepsBox.style.setProperty('--th', (b.top - a.top) + 'px');
+      };
+      placeTrack(); addEventListener('resize', placeTrack);
+      if (document.fonts) document.fonts.ready.then(placeTrack);
+      gsap.to('#trackFill', { scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: '#steps', start: 'top 70%', end: 'bottom 55%', scrub: .6,
+          onUpdate: self => stepEls.forEach((s, i) => s.classList.toggle('reached', self.progress >= i / 2 - .02)) } });
+    } else if (innerWidth > 860) {
       gsap.to('#trackFill', { scaleX: 1, ease: 'none',
         scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 65%', scrub: .6,
           onUpdate: self => document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('reached', self.progress >= i / 2 - .02)) } });
