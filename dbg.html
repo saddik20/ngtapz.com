@@ -1,0 +1,7 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>dbg</title>
+<body style="margin:0"><iframe id="f" src="/?dbg=1" style="width:500px;height:900px;border:0"></iframe><pre id="o">wait</pre>
+<script>
+setTimeout(function(){var d=document.getElementById('f').contentWindow.document, st=d.getElementById('stage').getBoundingClientRect(), out=['stage '+Math.round(st.left)+','+Math.round(st.top)+' '+Math.round(st.width)];
+['hc-standb','hc-ig','hc-menuw','phone'].forEach(function(id){var e=d.getElementById(id),r=e.getBoundingClientRect(),cs=d.defaultView.getComputedStyle(e);out.push(id+' rect '+Math.round(r.left-st.left)+','+Math.round(r.top-st.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' left='+cs.left+' tf='+cs.transform+' off='+e.offsetLeft+','+e.offsetTop);});
+document.getElementById('o').textContent=out.join('\n');},4000);
+</script>
