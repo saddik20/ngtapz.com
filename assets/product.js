@@ -39,6 +39,7 @@
 
   /* options */
   var params = new URLSearchParams(location.search);
+  var chosen = false; // a pack or set other than the default came in the link
   var state = {};
   if (root.dataset.finish) state.finish = root.dataset.finish;
   var segs = [].slice.call(document.querySelectorAll('.seg[data-opt]'));
@@ -73,6 +74,7 @@
     var want = params.get(seg.dataset.opt);
     var btns = [].slice.call(seg.querySelectorAll('button'));
     var pre = btns.find(function (b) { return b.dataset.val === want; });
+    if (pre && pre.getAttribute('aria-pressed') !== 'true') chosen = true;
     if (pre) btns.forEach(function (b) { b.setAttribute('aria-pressed', b === pre); });
     state[seg.dataset.opt] = seg.querySelector('[aria-pressed="true"]').dataset.val;
     seg.addEventListener('click', function (e) {
@@ -90,8 +92,8 @@
     if (d.set) s.set = d.set;
     a.href = CAT.url(CAT.pick(d.kind, s).asin);
   });
-  // open on the pack or set they chose on the home page
-  var fi = pickIndex();
+  // the main picture comes first, unless the link picked another pack or set
+  var fi = chosen ? pickIndex() : -1;
   if (fi > 0) requestAnimationFrame(function () { goTo(fi, false); });
 
   /* sticky buy bar: shows once the main Buy button scrolls away */
