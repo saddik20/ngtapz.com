@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | NGTAPZ by NGOODIEZ</title>
+<meta name="description" content="Questions about NGTAPZ review, social or menu cards? Send us a message and we'll reply by email.">
+<link rel="canonical" href="https://ngtapz.com/contact/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-head.css?v=2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#fff;color:#1D1D1F;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.c-wrap{max-width:640px;margin:0 auto;padding:48px 24px 72px}
+h1{font-family:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05;font-size:clamp(2rem,5vw,2.8rem);margin-bottom:12px}
+.lede{color:#6E6E73;margin-bottom:28px}
+form{display:grid;gap:18px}
+label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;color:inherit;border:1.5px solid #E3E3E8;border-radius:14px;padding:12px 14px;background:#fff}
+textarea{min-height:160px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #2E9D52;outline-offset:1px;border-color:#2E9D52}
+.err{color:#B42318;font-size:.86rem;margin-top:6px;min-height:0}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;height:52px;padding:0 28px;border-radius:999px;background:#1D1D1F;color:#fff;font-weight:600;justify-self:start}
+button[disabled]{opacity:.6;cursor:default}
+.status{border-radius:14px;padding:14px 16px;font-size:.95rem}
+.status.ok{background:#EAF6EE;color:#1E6B39}
+.status.bad{background:#FDECEA;color:#912018}
+.status:empty{display:none}
+.alt{margin-top:28px;color:#6E6E73;font-size:.95rem}
+.alt a{color:#237A40}
+footer{border-top:1px solid #E3E3E8;padding:24px;text-align:center;font-size:.86rem;color:#6E6E73}
+footer a{color:#6E6E73;margin:0 8px}
+</style>
+</head>
+<body>
+<header class="ngh" id="ngh">
+  <div class="ngh-row">
+    <a class="ngh-brand" href="/" aria-label="NGTAPZ by NGOODIEZ, home"><span class="ngh-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><b>NGTAPZ</b><span class="ngh-by">by NGOODIEZ</span></a>
+    <nav class="ngh-nav" aria-label="Main">
+      <a href="/#products">Products</a>
+      <a href="/#how">How it works</a>
+      <a href="/tools.html">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/dashboard.html" id="authLink">Log in</a>
+    </nav>
+    <a class="ngh-cta" href="/activation.html">Activate a card</a>
+  </div>
+</header>
+<script>
+(function(){var h=document.getElementById("ngh");var f=function(){h.classList.toggle("scrolled",scrollY>8)};addEventListener("scroll",f,{passive:true});f();
+try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").textContent="Dashboard"}catch(e){}})();
+</script>
+<main class="c-wrap">
+  <h1>Contact us</h1>
+  <p class="lede">Questions about our review, social or menu cards? Send a message and we'll reply by email.</p>
+  <div id="unavail" class="status bad" role="status" hidden>The form isn't available right now. Please email us at <a href="mailto:support@ngoodiez.com">support@ngoodiez.com</a>.</div>
+  <form id="cf" novalidate>
+    <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required><p class="err" id="name-err"></p></div>
+    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required><p class="err" id="email-err"></p></div>
+    <div><label for="message">Message</label><textarea id="message" name="message" maxlength="5000" required></textarea><p class="err" id="message-err"></p></div>
+    <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+    <div id="ts"></div>
+    <button id="send" type="submit">Send</button>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </form>
+  <p class="alt">Prefer email? Write to <a href="mailto:support@ngoodiez.com">support@ngoodiez.com</a>.</p>
+</main>
+<footer>NGTAPZ by NGOODIEZ · &copy; 2026 NGOODIEZ LLC · <a href="/">Home</a><a href="/blog/">Blog</a></footer>
+<script>
+(function(){
+  var form=document.getElementById('cf'),btn=document.getElementById('send'),st=document.getElementById('status');
+  var siteKey=null,widget=null,token='';
+  function off(){form.hidden=true;document.getElementById('unavail').hidden=false;}
+  fetch('/api/contact-config').then(function(r){return r.json()}).then(function(c){
+    if(!c.ready){off();return;}
+    siteKey=c.siteKey;
+    window.onTsLoad=function(){widget=turnstile.render('#ts',{sitekey:siteKey,callback:function(t){token=t},'expired-callback':function(){token=''},'error-callback':function(){token=''}});};
+    var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTsLoad&render=explicit';s.async=true;document.head.appendChild(s);
+  }).catch(off);
+  function setErr(f,m){document.getElementById(f+'-err').textContent=m||'';var el=document.getElementById(f);if(m)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();st.className='status';st.textContent='';
+    var d={name:form.name.value.trim(),email:form.email.value.trim(),message:form.message.value.trim(),company:form.company.value,token:token};
+    var bad=false;
+    setErr('name',d.name?'':'Please enter your name.');bad=bad||!d.name;
+    var em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email);setErr('email',em?'':'Please enter a valid email address.');bad=bad||!em;
+    var ml=d.message.length>=10;setErr('message',ml?'':'Please write a message of at least 10 characters.');bad=bad||!ml;
+    if(bad)return;
+    if(!token){st.className='status bad';st.textContent='Please complete the check above the Send button.';return;}
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j.ok){form.reset();st.className='status ok';st.textContent='Thanks, your message was sent. We\'ll reply to the email you gave us.';}
+        else if(x.j.error==='invalid'&&x.j.fields){Object.keys(x.j.fields).forEach(function(k){setErr(k,x.j.fields[k])});}
+        else if(x.j.error==='captcha'){st.className='status bad';st.textContent='The spam check didn\'t pass. Please try it again.';}
+        else{throw new Error(x.j.error||'failed');}
+      })
+      .catch(function(){st.className='status bad';st.innerHTML='We couldn\'t send your message. Please email us at <a href="mailto:support@ngoodiez.com">support@ngoodiez.com</a>.';})
+      .finally(function(){btn.disabled=false;btn.textContent='Send';token='';if(widget!==null&&window.turnstile)turnstile.reset(widget);});
+  });
+})();
+</script>
+</body>
+</html>
