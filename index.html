@@ -6,10 +6,18 @@
 <title>NGTAPZ by NGOODIEZ | NFC and QR cards for reviews, social media and menus</title>
 <meta name="description" content="NFC and QR tap cards for Google reviews, social media and menus. Customers tap or scan and your page opens. Activate your NGOODIEZ card, track every tap, change it anytime.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://ngtapz.com/">
+<link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* self-hosted fonts (SIL Open Font License), same files Google Fonts serves */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(/assets/fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(/assets/fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/jakarta-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/jakarta-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* metric-matched fallbacks so text keeps its size while the fonts load */
+@font-face{font-family:'Jakarta Fallback';src:local('Arial'),local('Helvetica'),local('Roboto');size-adjust:103.9%;ascent-override:99.9%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:'Bricolage Fallback';src:local('Arial'),local('Helvetica'),local('Roboto');size-adjust:99.8%;ascent-override:93.2%;descent-override:27.1%;line-gap-override:0%}
 :root{
   --paper:#FFFFFF;
   --stone:#F5F5F7;
@@ -23,8 +31,9 @@
   --mint:#9BEBBB;
   --gold:#E3B64F;
   --white:#FFFFFF;
-  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
-  --body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --display:'Bricolage Grotesque','Bricolage Fallback',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans','Jakarta Fallback',system-ui,-apple-system,sans-serif;
+  --head-h:74px;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
   --ease-in-out:cubic-bezier(0.77,0,0.175,1);
   --wrap:1200px;
@@ -377,13 +386,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   #hc-menuw{left:calc(50% + 160px);top:340px;width:230px}
 }
 @media (max-width:860px){
-  .head-row{flex-wrap:wrap;height:auto;padding-top:12px;gap:10px 16px}
+  :root{--head-h:110px}
+  .head-row{flex-wrap:wrap;height:110px;padding-top:12px;gap:10px 16px;align-content:flex-start}
+  .brand{height:40px}
   .head-cta{height:40px;padding:0 16px;font-size:.86rem}
-  .nav{order:3;width:calc(100% + 48px);margin:0 -24px;padding:0 18px 8px;overflow-x:auto;scrollbar-width:none;gap:2px}
+  .nav{order:3;width:calc(100% + 48px);height:48px;margin:0 -24px;padding:0 18px 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:2px}
   .nav::-webkit-scrollbar{display:none}
   .nav .drop{display:none}
   .nav .m-only{display:inline-flex}
-  .nav>a{white-space:nowrap;padding:8px 12px;font-size:.9rem}
+  .nav>a{white-space:nowrap;padding:8px 12px;font-size:.9rem;line-height:24px;height:40px}
   .sec{padding:80px 0}
   .sec-head,.shop-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:28px}
   .steps{grid-template-columns:1fr;gap:12px}
@@ -550,7 +561,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </div>
       <a class="m-only" href="#products">Products</a>
       <a href="#how">How it works</a>
-      <a href="/tools.html">Tools</a>
+      <a href="/tools">Tools</a>
       <a href="/blog/">Blog</a>
       <a href="/dashboard.html" id="authLink">Log in</a>
     </nav>
@@ -576,18 +587,18 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
             Hold near a card
           </div>
 
-          <div class="scene-screen shot" data-screen="review"><div class="shotbox"><img src="assets/screen-review.webp" alt="Google review form being filled in with five stars" width="600" height="1026" decoding="async"><div class="ov" aria-hidden="true"><i class="rv-star" style="left:28.00%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:39.00%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:49.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:60.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:71.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-word"></i><div class="rv-text"><span class="rv-typed"></span><b class="rv-caret"></b></div></div></div></div>
+          <div class="scene-screen shot" data-screen="review"><div class="shotbox"><img src="/assets/screen-review.webp" srcset="/assets/r/screen-review-320.webp 320w, /assets/screen-review.webp 600w" sizes="(max-width:620px) 154px, 260px" alt="Google review form being filled in with five stars" width="600" height="1026" decoding="async"><div class="ov" aria-hidden="true"><i class="rv-star" style="left:28.00%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:39.00%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:49.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:60.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:71.83%;top:4.09%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:17.06%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:24.17%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:48.83%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:59.67%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:70.67%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:81.50%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-star" style="left:92.33%;top:31.29%"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-linejoin="round"/></svg></i><i class="rv-word"></i><div class="rv-text"><span class="rv-typed"></span><b class="rv-caret"></b></div></div></div></div>
 
-          <div class="scene-screen shot" data-screen="social"><div class="shotbox"><img src="assets/screen-social.webp" alt="Instagram business profile, the Follow button gets tapped" width="600" height="1219" decoding="async"><div class="ov" aria-hidden="true"><span class="ig-follow">Follow</span><i class="tap-dot ig-dot"></i></div></div></div>
+          <div class="scene-screen shot" data-screen="social"><div class="shotbox"><img src="/assets/screen-social.webp" srcset="/assets/r/screen-social-320.webp 320w, /assets/screen-social.webp 600w" sizes="(max-width:620px) 154px, 260px" alt="Instagram business profile, the Follow button gets tapped" width="600" height="1219" decoding="async"><div class="ov" aria-hidden="true"><span class="ig-follow">Follow</span><i class="tap-dot ig-dot"></i></div></div></div>
 
-          <div class="scene-screen shot" data-screen="menu"><div class="shotbox mn-box"><img src="assets/screen-menu-long.webp" alt="Restaurant menu page scrolling on a phone" width="600" height="1758" decoding="async"><div class="ov" aria-hidden="true"><span class="mn-add">ADD</span><i class="tap-dot mn-dot"></i></div></div><img class="mn-head" src="assets/screen-menu-head.webp" alt="" width="600" height="174" decoding="async"></div>
+          <div class="scene-screen shot" data-screen="menu"><div class="shotbox mn-box"><img src="/assets/screen-menu-long.webp" srcset="/assets/r/screen-menu-long-320.webp 320w, /assets/screen-menu-long.webp 600w" sizes="(max-width:620px) 154px, 260px" alt="Restaurant menu page scrolling on a phone" width="600" height="1758" decoding="async"><div class="ov" aria-hidden="true"><span class="mn-add">ADD</span><i class="tap-dot mn-dot"></i></div></div><img class="mn-head" src="assets/screen-menu-head.webp" alt="" width="600" height="174" decoding="async"></div>
         </div>
       </div>
 
       <div class="rings" id="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hcard" id="hc-standb" data-card="review" data-rot="-6" data-rot-m="7"><div class="par"><div class="float"><img src="assets/stand-black.webp" alt="NGOODIEZ black Google review stand"></div></div></div>
-      <div class="hcard" id="hc-ig" data-card="social" data-rot="9" data-rot-m="-5"><div class="par"><div class="float"><img src="assets/card-instagram.webp" alt="NGOODIEZ Instagram card"></div></div></div>
-      <div class="hcard" id="hc-menuw" data-card="menu" data-rot="7" data-rot-m="-8"><div class="par"><div class="float"><img src="assets/menu-white.webp" alt="NGOODIEZ white menu card"></div></div></div>
+      <div class="hcard" id="hc-standb" data-card="review" data-rot="-6" data-rot-m="7"><div class="par"><div class="float"><img src="/assets/stand-black.webp" srcset="/assets/r/stand-black-300.webp 300w, /assets/stand-black.webp 607w" sizes="(max-width:620px) 100px, (max-width:1100px) 200px, 250px" width="607" height="900" alt="NGOODIEZ black Google review stand"></div></div></div>
+      <div class="hcard" id="hc-ig" data-card="social" data-rot="9" data-rot-m="-5"><div class="par"><div class="float"><img src="/assets/card-instagram.webp" srcset="/assets/r/card-instagram-300.webp 300w, /assets/card-instagram.webp 536w" sizes="(max-width:620px) 100px, (max-width:1100px) 180px, 214px" width="536" height="900" fetchpriority="high" alt="NGOODIEZ Instagram card"></div></div></div>
+      <div class="hcard" id="hc-menuw" data-card="menu" data-rot="7" data-rot-m="-8"><div class="par"><div class="float"><img src="/assets/menu-white.webp" srcset="/assets/r/menu-white-300.webp 300w, /assets/menu-white.webp 894w" sizes="(max-width:620px) 122px, (max-width:1100px) 230px, 290px" width="894" height="900" alt="NGOODIEZ white menu card"></div></div></div>
     </div>
 
     <div class="scene-tabs" role="group" aria-label="Choose a card">
@@ -624,7 +635,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="shop-grid">
 
       <article class="tile" id="google" data-product="google" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-300.webp 300w, /assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-cards-black/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
@@ -644,7 +655,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="social" data-product="social">
-        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
@@ -659,8 +670,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="menu" data-product="menu" data-auto="finish">
-        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ NFC menu card" loading="lazy">
-          <span class="inset"><img src="assets/menu-3m.webp" alt="" loading="lazy">3M adhesive back</span></a>
+        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ NFC menu card" loading="lazy">
+          <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-white/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
@@ -680,7 +691,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="stands" data-product="stands" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width: 700px) 45vw, 300px" width="800" height="800" alt="NGOODIEZ Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ Google review stand" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-stands-black/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
@@ -868,7 +879,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <nav aria-label="Footer">
       <a href="/activation.html">Activate a card</a>
       <a href="/dashboard.html">Dashboard</a>
-      <a href="/tools.html">Tools</a>
+      <a href="/tools">Tools</a>
       <a href="/blog/">Blog</a>
       <a href="#products">Products</a>
       <a href="/contact/">Contact</a>
@@ -957,10 +968,10 @@ document.querySelectorAll('[data-product]').forEach(prod => {
         { duration: 220, easing: 'cubic-bezier(0.23,1,0.32,1)' });
     }
     if (img.getAttribute('src') === r.src) return;
-    const set = () => { img.srcset = r.src.replace('-800.', '-480.') + ' 480w, ' + r.src + ' 800w'; img.src = r.src; };
+    const set = () => { img.srcset = r.src.replace('-800.', '-300.') + ' 300w, ' + r.src.replace('-800.', '-480.') + ' 480w, ' + r.src + ' 800w'; img.src = r.src; };
     if (!animate) { set(); return; }
     img.classList.add('swap-out');
-    const next = new Image(); next.sizes = img.sizes; next.srcset = r.src.replace('-800.', '-480.') + ' 480w, ' + r.src + ' 800w'; next.src = r.src;
+    const next = new Image(); next.sizes = img.sizes; next.srcset = r.src.replace('-800.', '-300.') + ' 300w, ' + r.src.replace('-800.', '-480.') + ' 480w, ' + r.src + ' 800w'; next.src = r.src;
     const done = () => setTimeout(() => { set(); img.classList.remove('swap-out'); }, 160);
     next.decode ? next.decode().then(done, done) : (next.onload = next.onerror = done);
   }
