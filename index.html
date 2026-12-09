@@ -403,6 +403,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .dash-panel{padding:64px 0;border-radius:28px}
   .hero-panel{border-radius:28px}
 }
+@media (max-width:440px){
+  /* keep the logo and the Activate button on one row on small phones, so the header is always 110px tall */
+  .brand span{display:none}
+  .head-row{padding-left:16px;padding-right:16px}
+  .nav{width:calc(100% + 32px);margin:0 -16px;padding:0 10px 8px}
+}
 @media (max-width:620px){
   .hero{padding:4px 8px 0}
   .stage{height:468px}
