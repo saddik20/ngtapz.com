@@ -21,9 +21,6 @@ export async function onRequestPost({ request, env }) {
   let data;
   try { data = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
 
-  // Honeypot: real visitors never fill this hidden field.
-  if (data.company) return json({ ok: true });
-
   const name = String(data.name || '').replace(/[\r\n]+/g, ' ').trim();
   const email = String(data.email || '').replace(/[\r\n]+/g, '').trim();
   const message = String(data.message || '').trim();
@@ -61,11 +58,13 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'send_failed' }, 502);
   }
   const r = result.result || {};
-  if (!(r.delivered || []).length && !(r.queued || []).length) {
+  const accepted = [...(r.delivered || []), ...(r.queued || [])].map((a) => String(a).toLowerCase());
+  if (!accepted.includes(TO)) {
     console.error('Email Sending accepted nothing', JSON.stringify(r));
     return json({ ok: false, error: 'send_failed' }, 502);
   }
-  return json({ ok: true });
+  // Only report success once Cloudflare has delivered or queued a real email.
+  return json({ ok: true, queued: true });
 }
 
 export async function onRequest() {

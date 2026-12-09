@@ -23,7 +23,6 @@ input,textarea{width:100%;font:inherit;color:inherit;border:1.5px solid #E3E3E8;
 textarea{min-height:160px;resize:vertical}
 input:focus,textarea:focus{outline:3px solid #2E9D52;outline-offset:1px;border-color:#2E9D52}
 .err{color:#B42318;font-size:.86rem;margin-top:6px;min-height:0}
-.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;height:52px;padding:0 28px;border-radius:999px;background:#1D1D1F;color:#fff;font-weight:600;justify-self:start}
 button[disabled]{opacity:.6;cursor:default}
 .status{border-radius:14px;padding:14px 16px;font-size:.95rem}
@@ -62,7 +61,6 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
     <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required><p class="err" id="name-err"></p></div>
     <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required><p class="err" id="email-err"></p></div>
     <div><label for="message">Message</label><textarea id="message" name="message" maxlength="5000" required></textarea><p class="err" id="message-err"></p></div>
-    <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
     <div id="ts"></div>
     <button id="send" type="submit">Send</button>
     <div id="status" class="status" role="status" aria-live="polite"></div>
@@ -84,7 +82,7 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
   function setErr(f,m){document.getElementById(f+'-err').textContent=m||'';var el=document.getElementById(f);if(m)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}
   form.addEventListener('submit',function(e){
     e.preventDefault();st.className='status';st.textContent='';
-    var d={name:form.name.value.trim(),email:form.email.value.trim(),message:form.message.value.trim(),company:form.company.value,token:token};
+    var d={name:form.name.value.trim(),email:form.email.value.trim(),message:form.message.value.trim(),token:token};
     var bad=false;
     setErr('name',d.name?'':'Please enter your name.');bad=bad||!d.name;
     var em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email);setErr('email',em?'':'Please enter a valid email address.');bad=bad||!em;
@@ -95,7 +93,7 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
     fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
       .then(function(x){
-        if(x.ok&&x.j.ok){form.reset();st.className='status ok';st.textContent='Thanks, your message was sent. We\'ll reply to the email you gave us.';}
+        if(x.ok&&x.j.ok===true&&x.j.queued===true){form.reset();st.className='status ok';st.textContent='Thanks, your message was sent. We\'ll reply to the email you gave us.';}
         else if(x.j.error==='invalid'&&x.j.fields){Object.keys(x.j.fields).forEach(function(k){setErr(k,x.j.fields[k])});}
         else if(x.j.error==='captcha'){st.className='status bad';st.textContent='The spam check didn\'t pass. Please try it again.';}
         else{throw new Error(x.j.error||'failed');}
