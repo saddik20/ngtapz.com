@@ -100,6 +100,6 @@ footer a{color:var(--ink2)}
 .pc p{font-size:14px;color:var(--ink2);margin:0}
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr);padding:14px}}
 
-.pc .ph,.feat .ph{aspect-ratio:1;background:#F5F5F7;border-radius:12px;display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
-.pc .ph img,.feat .ph img{width:100%;height:100%;object-fit:contain;border-radius:0;margin:0}
+.pc .ph,.feat .ph{position:relative;aspect-ratio:1;background:#F5F5F7;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.pc .ph img,.feat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0;margin:0}
 .feat .ph{margin:0}
