@@ -109,15 +109,28 @@
     .calc-card { padding: 26px; }
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-head.css?v=1">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="logo"><a href="/">NGTAPZ<span class="dot">.</span></a></div>
-    <a href="/tools.html" class="back-link">← All tools</a>
+<header class="ngh" id="ngh">
+  <div class="ngh-row">
+    <a class="ngh-brand" href="/" aria-label="NGTAPZ by NGOODIEZ, home"><span class="ngh-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><b>NGTAPZ</b><span class="ngh-by">by NGOODIEZ</span></a>
+    <nav class="ngh-nav" aria-label="Main">
+      <a href="/#products">Products</a>
+      <a href="/#how">How it works</a>
+      <a href="/tools.html" aria-current="page">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/dashboard.html" id="authLink">Log in</a>
+    </nav>
+    <a class="ngh-cta" href="/activation.html">Activate a card</a>
   </div>
-</nav>
+</header>
+<script>
+(function(){var h=document.getElementById("ngh");var f=function(){h.classList.toggle("scrolled",scrollY>8)};addEventListener("scroll",f,{passive:true});f();
+try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").textContent="Dashboard"}catch(e){}})();
+</script>
 
 <header class="hero wrap">
   <div class="eyebrow">📈 Free calculator</div>

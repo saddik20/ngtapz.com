@@ -1,0 +1,28 @@
+/* NGTAPZ shared site header for Tools and Blog pages. Same look as the home page header. */
+.ngh{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);transition:box-shadow .3s ease;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;color:#1D1D1F}
+.ngh.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 30px -20px rgba(0,0,0,.25)}
+.ngh *{box-sizing:border-box}
+.ngh-row{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:74px;gap:24px}
+.ngh-brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:#1D1D1F}
+.ngh-mark{width:30px;height:30px;border-radius:9px;background:#2E9D52;display:grid;place-items:center;flex:none}
+.ngh-mark svg{width:18px;height:18px;color:#fff}
+.ngh-brand b{font-family:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-0.04em;line-height:1.6}
+.ngh-by{font-size:.78rem;color:#6E6E73;font-weight:500;margin-top:3px}
+.ngh-nav{display:flex;align-items:center;gap:4px}
+.ngh-nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:.94rem;font-weight:600;color:#1D1D1F;transition:background-color .2s ease}
+.ngh-nav a:hover,.ngh-nav a[aria-current=page]{background:#F5F5F7}
+.ngh-nav a:focus-visible,.ngh-cta:focus-visible,.ngh-brand:focus-visible{outline:3px solid #2E9D52;outline-offset:3px;border-radius:8px}
+.ngh-cta{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;background:#1D1D1F;color:#fff;font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:background-color .2s ease}
+.ngh-cta:hover{background:#000}
+@media (max-width:860px){
+  .ngh-row{flex-wrap:wrap;height:auto;padding-top:12px;gap:10px 16px}
+  .ngh-cta{height:40px;padding:0 16px;font-size:.86rem}
+  .ngh-nav{order:3;width:calc(100% + 48px);margin:0 -24px;padding:0 18px 8px;overflow-x:auto;scrollbar-width:none;gap:2px}
+  .ngh-nav::-webkit-scrollbar{display:none}
+  .ngh-nav a{white-space:nowrap;padding:8px 12px;font-size:.9rem}
+}
+@media (max-width:620px){
+  .ngh-row{padding-left:16px;padding-right:16px}
+  .ngh-nav{width:calc(100% + 32px);margin:0 -16px}
+}
+@media (prefers-reduced-transparency:reduce){.ngh{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}

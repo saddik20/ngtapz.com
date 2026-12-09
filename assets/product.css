@@ -39,7 +39,7 @@ p{color:var(--ink-2)}
 .brand span{font-size:.78rem;color:var(--ink-2);font-weight:500;margin-top:3px}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:.94rem;font-weight:600;transition:background-color .2s ease}
-.nav a:hover{background:var(--stone)}
+.nav a:hover,.nav a[aria-current=page]{background:var(--stone)}
 .head-cta{height:44px;padding:0 20px;font-size:.92rem}
 
 /* breadcrumb */

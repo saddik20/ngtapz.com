@@ -15,22 +15,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="stylesheet" href="/assets/site-head.css?v=1">
+<link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
-<header class="site-head">
-  <div class="head-row">
-    <a class="logo" href="/" aria-label="NGTAPZ by NGOODIEZ, home">NGTAPZ<span>by NGOODIEZ</span></a>
-    <nav class="snav" aria-label="Main">
+<header class="ngh" id="ngh">
+  <div class="ngh-row">
+    <a class="ngh-brand" href="/" aria-label="NGTAPZ by NGOODIEZ, home"><span class="ngh-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><b>NGTAPZ</b><span class="ngh-by">by NGOODIEZ</span></a>
+    <nav class="ngh-nav" aria-label="Main">
       <a href="/#products">Products</a>
       <a href="/#how">How it works</a>
       <a href="/tools.html">Tools</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a href="/dashboard.html">Log in</a>
+      <a href="/dashboard.html" id="authLink">Log in</a>
     </nav>
-    <a class="head-cta" href="/activation.html">Activate a card</a>
+    <a class="ngh-cta" href="/activation.html">Activate a card</a>
   </div>
 </header>
+<script>
+(function(){var h=document.getElementById("ngh");var f=function(){h.classList.toggle("scrolled",scrollY>8)};addEventListener("scroll",f,{passive:true});f();
+try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").textContent="Dashboard"}catch(e){}})();
+</script>
+
 <main>
 <section class="hub-hero">
   <div class="hub-in">
@@ -39,7 +45,7 @@
     <p class="lede">Practical advice on where to place review stands, how to hand over tap cards, and how to set up menus and social cards. Useful whether or not you buy from us.</p>
   </div>
   <a class="feat" href="/blog/google-review-stand/">
-    <img src="/assets/p/stand-black-5-900.webp" width="900" height="900" alt="Black NGTAPZ Google review stand on a café counter beside a card payment terminal" fetchpriority="high">
+    <div class="ph"><img src="/assets/p/stand-black-5-900.webp" width="900" height="900" alt="Black NGTAPZ Google review stand on a café checkout counter beside a card payment terminal" fetchpriority="high"></div>
     <div><span class="kicker">Start here</span><h2>How to Choose a Google Review Stand for Your Checkout Counter</h2><p>What a Google review stand does, where it works best, and how it compares with a tap card or wall plate. A practical guide for cafés, salons and front desks.</p><span class="go">Read the guide</span></div>
   </a>
 </section>
@@ -47,27 +53,27 @@
   <h2 id="all-h">All guides</h2>
   <ul class="grid">
     <li class="pc"><a href="/blog/google-review-stand/">
-      <img src="/assets/p/stand-black-5-900.webp" width="900" height="900" alt="Black NGTAPZ Google review stand on a café counter beside a card payment terminal" loading="lazy" decoding="async">
+      <div class="ph"><img src="/assets/p/stand-black-2-900.webp" width="900" height="900" alt="A hand holding a phone near a black NGTAPZ Google review stand, with the phone showing a Google review page" loading="lazy" decoding="async"></div>
       <h3>How to Choose a Google Review Stand for Your Checkout Counter</h3>
       <p>What a Google review stand does, where it works best, and how it compares with a tap card or wall plate. A practical guide for cafés, salons and front desks.</p>
     </a></li>
     <li class="pc"><a href="/blog/google-review-tap-card/">
-      <img src="/assets/p/google-black-4-900.webp" width="900" height="900" alt="A black and gold NGTAPZ Google review card held out across a restaurant counter" loading="lazy" decoding="async">
+      <div class="ph"><img src="/assets/p/google-black-4-900.webp" width="900" height="900" alt="A black and gold NGTAPZ Google review card held out across a restaurant counter" loading="lazy" decoding="async"></div>
       <h3>How to Use a Google Review Tap Card When Your Team Moves Around</h3>
       <p>How a Google review tap card works, how staff can hand it over without pressure, what opens after a tap, and when a flat card beats a counter stand.</p>
     </a></li>
     <li class="pc"><a href="/blog/instagram-nfc-tap-card/">
-      <img src="/assets/p/social-3-900.webp" width="900" height="900" alt="NGTAPZ social and review cards at a restaurant, a checkout, a barbershop and a store" loading="lazy" decoding="async">
+      <div class="ph"><img src="/assets/card-instagram.webp" width="536" height="900" alt="NGTAPZ Instagram card printed with Follow us on Instagram, a tap area and a QR code" loading="lazy" decoding="async"></div>
       <h3>How to Share Your Instagram Profile With an NFC Tap Card</h3>
       <p>Set up an Instagram NFC tap card: copy your profile link, test the tap and QR backup, and see what customers get. Nothing is followed automatically.</p>
     </a></li>
     <li class="pc"><a href="/blog/qr-code-menu/">
-      <img src="/assets/p/menu-white-2-900.webp" width="900" height="900" alt="A white NGTAPZ menu card on a café table beside a latte and a phone showing a menu" loading="lazy" decoding="async">
+      <div class="ph"><img src="/assets/p/menu-white-2-900.webp" width="900" height="900" alt="A white NGTAPZ menu card on a café table beside a latte and a phone showing a menu" loading="lazy" decoding="async"></div>
       <h3>How to Make a Restaurant Menu Guests Can Tap or Scan</h3>
       <p>Make a mobile-friendly restaurant menu, create a free QR code, test it at the table, and see when an NFC menu card is worth adding.</p>
     </a></li>
     <li class="pc"><a href="/blog/white-google-review-stand-reception/">
-      <img src="/assets/p/stand-white-1-900.webp" width="900" height="900" alt="White NGTAPZ Google review stand" loading="lazy" decoding="async">
+      <div class="ph"><img src="/assets/p/stand-white-1-900.webp" width="900" height="900" alt="White NGTAPZ Google review stand with a tap area and a QR code" loading="lazy" decoding="async"></div>
       <h3>Where to Put a White Google Review Stand at a Salon or Reception Desk</h3>
       <p>Where to place a white Google review stand at a salon or reception desk: line of sight, contrast, glare and the moment clients pay or book.</p>
     </a></li>
