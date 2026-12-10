@@ -24,8 +24,8 @@ b,strong{color:inherit}
 .t-hub .wrap{max-width:1200px}
 
 /* hero */
-.hero{padding:64px 0 8px}
-.t-hub .hero{padding:72px 0 44px}
+.hero{padding-top:64px;padding-bottom:8px}
+.t-hub .hero{padding-top:72px;padding-bottom:44px}
 .hero p{font-size:1.1rem;max-width:34em}
 .eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);margin-bottom:14px}
 .hero h1{max-width:15em}
@@ -134,8 +134,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
   .tools-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .hero{padding:40px 0 0}
-  .t-hub .hero{padding:44px 0 28px}
+  .hero{padding-top:40px;padding-bottom:0}
+  .t-hub .hero{padding-top:44px;padding-bottom:28px}
   .calc-card,.search-card,.wrap>.tool-card{padding:22px 18px;border-radius:24px;margin-top:28px}
   .input-row,.target-grid,.row-3{grid-template-columns:1fr}
   .target-grid{grid-template-columns:repeat(3,1fr);gap:8px}
