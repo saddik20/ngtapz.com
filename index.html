@@ -207,6 +207,7 @@ p{color:var(--ink-2)}
 /* ---------- shop ---------- */
 .shop{padding:88px 0 96px}
 .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (min-width:1081px){.shop .wrap{max-width:1536px;padding:0 clamp(24px,3.34vw,48px)}}
 .tile{background:var(--stone);border-radius:28px;padding:10px;display:flex;flex-direction:column;transition:background-color .3s ease}
 a.tile-media{display:block}
 .tile h3 a{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
@@ -639,7 +640,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     <div class="shop-grid">
 
       <article class="tile" id="google" data-product="google" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-300.webp 300w, /assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-300.webp 300w, /assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-cards-black/" data-page>Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
@@ -659,7 +660,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="social" data-product="social">
-        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
@@ -674,7 +675,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="menu" data-product="menu" data-auto="finish">
-        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ NFC menu card" loading="lazy">
+        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-white/" data-page>Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
@@ -695,7 +696,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
       </article>
 
       <article class="tile" id="stands" data-product="stands" data-auto="finish">
-        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, 300px" width="800" height="800" alt="NGOODIEZ Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ Google review stand" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-stands-black/" data-page>Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
