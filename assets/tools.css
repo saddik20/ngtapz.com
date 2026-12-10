@@ -54,7 +54,7 @@ input[type="text"],input[type="number"],select,textarea{width:100%;border:1.5px 
 textarea{min-height:140px;resize:vertical;line-height:1.55}
 select{appearance:none;-webkit-appearance:none;padding-right:40px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-offset:1px;border-color:var(--green)}
-.search-card input{font-size:1.05rem;padding:15px 18px}
+.search-card input{font-size:1.05rem;padding:15px 18px;background-repeat:no-repeat;background-position:right 14px center}
 .char-count{text-align:right;font-size:.8rem;color:var(--ink-2);margin-top:6px}
 
 /* buttons */
