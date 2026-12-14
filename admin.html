@@ -433,36 +433,63 @@
     btn.disabled = true;
     btn.textContent = 'Loading...';
 
+    // Load every page one after another (the server sends cards in pages),
+    // updating the table as each page arrives. Each request gives up after
+    // 60 seconds so the button can never stay on "Loading..." forever.
     try {
-      let url = workerUrl + '/api/admin/list-codes';
-      if (nextCursor) url += '?cursor=' + encodeURIComponent(nextCursor);
+      do {
+        let url = workerUrl + '/api/admin/list-codes';
+        if (nextCursor) url += '?cursor=' + encodeURIComponent(nextCursor);
 
-      const res = await fetch(url, {
-        headers: { 'Authorization': 'Bearer ' + adminKey }
-      });
-      const data = await res.json();
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 60000);
+        let data;
+        try {
+          const res = await fetch(url, {
+            headers: { 'Authorization': 'Bearer ' + adminKey },
+            signal: controller.signal
+          });
+          data = await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
 
-      if (!data.success) {
-        alert('Failed to load: ' + (data.error || 'Unknown error'));
-        return;
-      }
+        if (!data.success) {
+          alert('Failed to load: ' + (data.error || 'Unknown error'));
+          break;
+        }
 
-      allCards = allCards.concat(data.cards);
-      nextCursor = data.cursor;
+        allCards = allCards.concat(data.cards);
+        nextCursor = data.cursor;
 
-      document.getElementById('filtersCard').style.display = 'block';
-      document.getElementById('resultsCard').style.display = 'block';
-      document.getElementById('loadMoreRow').style.display = nextCursor ? 'block' : 'none';
+        // Newest / most recently touched first across all loaded pages
+        allCards.sort((a, b) => {
+          const aDate = a.lastUpdated || a.setupDate || '';
+          const bDate = b.lastUpdated || b.setupDate || '';
+          return bDate.localeCompare(aDate);
+        });
 
-      populateTypeFilter();
-      renderTable();
+        document.getElementById('filtersCard').style.display = 'block';
+        document.getElementById('resultsCard').style.display = 'block';
+
+        populateTypeFilter();
+        renderTable();
+
+        if (nextCursor) btn.textContent = 'Loading... ' + allCards.length + ' cards';
+      } while (nextCursor);
 
     } catch (err) {
-      alert('Request failed: ' + err.message);
+      if (err.name === 'AbortError') {
+        alert('The server took too long to answer. The cards loaded so far are shown; press "Load More Codes" to try the rest.');
+      } else {
+        alert('Request failed: ' + err.message);
+      }
     } finally {
       btn.disabled = false;
       loadBtn.textContent = 'Load Codes';
       loadMoreBtn.textContent = 'Load More Codes';
+      // Only shown if a page failed and more cards are still waiting
+      document.getElementById('loadMoreRow').style.display = nextCursor ? 'block' : 'none';
     }
   }
 
