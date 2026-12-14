@@ -247,7 +247,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:.9rem}
 @media (min-width:1081px){
   :root{--gutter:clamp(24px,2.5vw,40px)}
   .wrap{max-width:calc(1680px + 2*var(--gutter));padding:0 var(--gutter)}
-  .pd{grid-template-columns:minmax(0,min(820px,54%)) minmax(0,1fr);gap:clamp(48px,5vw,96px)}
+  .pd{grid-template-columns:minmax(0,min(820px,50%,calc(100vh - 190px))) minmax(0,1fr);gap:clamp(48px,5vw,96px)}
   .buy{max-width:680px}
   .slide img{max-height:min(560px,60vh)}
   .learn .lede{max-width:40em}
