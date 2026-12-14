@@ -111,3 +111,42 @@ a.imglink:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .ours>a.imglink{justify-self:center;width:120px}
 @media(max-width:600px){.ours>a.imglink{justify-self:start;width:96px}}
 .ours p.ng-link{margin:14px 0 0;font-size:14.5px}
+
+/* ---------- Desktop layout (1081px and wider). Phones and tablets keep the rules above. ---------- */
+@media(min-width:1081px){
+:root{--page-max:1680px;--gutter:clamp(24px,2.5vw,40px);--col-gap:clamp(40px,4vw,80px)}
+html{scroll-padding-top:98px}
+/* Blog hub: full page width, more cards per row */
+.hub-hero,.hub-list{max-width:calc(var(--page-max) + 2*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+.hub-hero{padding-top:56px}
+.hub-hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;column-gap:var(--col-gap)}
+.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,2.6vw,48px);padding:20px}
+.feat h2{font-size:clamp(28px,2.4vw,40px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+/* Guides: wide hero, table of contents beside a readable main column, wide tables and figures */
+article{display:grid;max-width:calc(var(--page-max) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter);
+  grid-template-columns:[toc-start] minmax(200px,1fr) [toc-end] var(--col-gap) [main-start] minmax(0,720px) [main-end] var(--col-gap) [rail-start] minmax(0,1fr) [rail-end];align-items:start}
+article>.wrap,article>.wide{display:contents}
+article>.wrap>*,article>.wide>*{grid-column:main;margin-top:0}
+article>.wrap>h2{margin-top:40px}
+article>.wrap>h3{margin-top:8px}
+article>.wrap>.g-hero{grid-column:toc-start/rail-end;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--col-gap);align-items:center;padding:40px 0 48px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.g-hero-copy>:first-child{margin-top:0}
+.g-hero-copy h1{font-size:clamp(40px,3.4vw,58px)}
+.g-hero-copy .by{margin-bottom:0}
+.g-hero .cover,.g-hero .ng-guide-cover{margin:0}
+.g-hero .cover img,.g-hero .ng-guide-cover img{border-radius:18px}
+article>.wrap>.toc{grid-column:toc;grid-row:span 400;align-self:start;position:sticky;top:98px;max-height:calc(100vh - 120px);overflow:auto;margin:6px 0 0;padding:0 4px 16px 0;max-width:300px}
+.toc .jump{flex-direction:column;flex-wrap:nowrap;gap:2px;border-left:2px solid var(--line)}
+.toc .jump a{display:block;border:0;border-radius:0 10px 10px 0;background:none;min-height:0;padding:7px 12px 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);line-height:1.4}
+.toc .jump a:hover{color:var(--ink);border-left-color:var(--acc);background:var(--card)}
+.toc-h{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* wide blocks run into the right-hand column */
+article>.wrap>:is(.tbl,.ng-guide-viz,.ng-guide-data,.ng-guide-product,.ours,.demo,.two),article>.wide>figure{grid-column:main-start/rail-end;margin-top:16px}
+article>.wrap>:is(figure,.say,.note,.quick){margin-top:16px}
+article>.wrap>.quick{margin-top:8px}
+article>.wrap>.ours{margin-top:32px}
+.ng-guide-viz ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ng-guide-product{grid-template-columns:minmax(120px,180px) minmax(0,1fr)}
+footer{padding-left:var(--gutter);padding-right:var(--gutter)}
+}

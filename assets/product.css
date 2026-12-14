@@ -242,3 +242,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:.9rem}
 }
 .guide-link{margin-top:16px;font-size:.95rem;color:var(--ink-2)}
 .guide-link a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+
+/* Desktop width (1081px and wider). Phones and tablets keep the rules above. */
+@media (min-width:1081px){
+  :root{--gutter:clamp(24px,2.5vw,40px)}
+  .wrap{max-width:calc(1680px + 2*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+  .pd{grid-template-columns:minmax(0,min(820px,50%,calc(100vh - 190px))) minmax(0,1fr);gap:clamp(48px,5vw,96px)}
+  .buy{max-width:680px}
+  .slide img{max-height:min(560px,60vh)}
+  .learn .lede{max-width:40em}
+  .steps3,.ups,.phones,.more{gap:20px}
+  .tips{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .faq{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .u-img{height:260px}
+  .u-img img{max-height:220px}
+}
