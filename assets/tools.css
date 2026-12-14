@@ -152,7 +152,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
 /* Desktop width (1081px and wider). Phones and tablets keep the rules above. */
 @media (min-width:1081px){
   :root{--gutter:clamp(24px,2.5vw,40px)}
-  .wrap,.t-calc .wrap,.t-hub .wrap{max-width:calc(1680px + 2*var(--gutter));padding:0 var(--gutter)}
+  .wrap,.t-calc .wrap,.t-hub .wrap{max-width:calc(1680px + 2*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
   .tools-grid{gap:20px}
   .tools-grid .tool-card{padding:40px}
   .hero h1{max-width:18em}
