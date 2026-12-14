@@ -148,3 +148,20 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
   .row-3{gap:0}
   .row-3 .field[style]{margin-bottom:0}
 }
+
+/* Desktop width (1081px and wider). Phones and tablets keep the rules above. */
+@media (min-width:1081px){
+  :root{--gutter:clamp(24px,2.5vw,40px)}
+  .wrap,.t-calc .wrap,.t-hub .wrap{max-width:calc(1680px + 2*var(--gutter));padding:0 var(--gutter)}
+  .tools-grid{gap:20px}
+  .tools-grid .tool-card{padding:40px}
+  .hero h1{max-width:18em}
+  .hero p{max-width:40em}
+  /* tool pages: the tool on the left, the explainer and next step on the right */
+  .hero+.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);column-gap:clamp(40px,4vw,72px);align-items:start}
+  .hero+.wrap>*{grid-column:1}
+  .hero+.wrap>.cta-strip{grid-column:2;grid-row:1/span 6;align-self:start;position:sticky;top:98px;margin-top:40px;padding:44px}
+  .t-calc .hero+.wrap>.calc-card{grid-row:1/span 2}
+  .t-calc .hero+.wrap>.explainer{grid-column:2;grid-row:1;padding:40px 0 8px}
+  .t-calc .hero+.wrap>.cta-strip{grid-row:2;position:static;margin-top:16px}
+}
