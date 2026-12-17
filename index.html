@@ -555,7 +555,191 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .steps{gap:20px}
   .faq-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(64px,6vw,120px)}
 }
+
+/* ================= keeps-style refresh (preview) ================= */
+:root{
+  --rev:#FF6A1A;--rev-2:#FFB21A;--rev-ink:#D9480F;
+  --soc:#E1306C;--soc-2:#8A3FFC;--soc-ink:#C2185B;
+  --men:#0E9F55;--men-2:#14B8A6;--men-ink:#0B7A41;
+}
+.w-rev{color:var(--rev-ink)}.w-soc{color:var(--soc-ink)}.w-men{color:var(--men-ink)}
+
+/* first screen: headline left, proof points right */
+.intro{padding:28px 0 22px}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.intro h1{font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:1;letter-spacing:-.045em}
+.intro .lede{margin-top:16px;font-size:1.08rem;max-width:30em}
+.proof{list-style:none;display:grid;gap:12px}
+.proof li{display:flex;align-items:center;gap:12px;font-size:.98rem;color:var(--ink)}
+.proof .ico{width:34px;height:34px;border-radius:11px;background:var(--stone);display:grid;place-items:center;flex:none}
+.proof svg{width:18px;height:18px;color:var(--ink)}
+.proof strong{font-weight:700}
+.proof span{color:var(--ink-2)}
+
+/* bento grid, one bold color per tile */
+.bento{padding:20px 16px 0}
+.bento-grid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.bt{position:relative;border-radius:32px;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff;isolation:isolate;transition:transform .35s var(--ease-out)}
+.bt h3{font-size:clamp(1.6rem,2.4vw,2.3rem);letter-spacing:-.035em;line-height:1.02;max-width:9em;position:relative;z-index:2}
+.bt h3 em{font-style:normal;color:#FFF1C2}
+.bt .pill{position:relative;z-index:2;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:rgba(18,18,20,.82);color:#fff;font-weight:600;font-size:.92rem}
+.bt .pill svg{width:16px;height:16px}
+.bt img{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.28));transition:transform .6s var(--ease-out)}
+.bt-rev{grid-row:1 / span 2;background:linear-gradient(150deg,var(--rev) 0%,var(--rev-2) 100%)}
+.bt-rev img{right:-4%;bottom:-6%;width:62%;transform:rotate(-7deg)}
+.bt-soc{background:linear-gradient(140deg,var(--soc) 0%,var(--soc-2) 100%)}
+.bt-soc img{right:-6%;bottom:-24%;width:46%;transform:rotate(10deg)}
+.bt-men{background:linear-gradient(140deg,var(--men) 0%,var(--men-2) 100%)}
+.bt-men img{right:-8%;bottom:-18%;width:58%;transform:rotate(-8deg)}
+.bt-dash{grid-column:2 / span 2;background:#141416}
+.bt-dash h3 em{color:#9BEBBB}
+.bt-dash .pill{background:#fff;color:var(--ink)}
+.bt-dash .mini{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,auto);gap:12px;z-index:1}
+.bt-dash .mini div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px;min-width:120px}
+.bt-dash .mini b{display:block;font-family:var(--display);font-size:1.5rem;letter-spacing:-.03em}
+.bt-dash .mini span{font-size:.76rem;color:rgba(255,255,255,.6)}
+@media (hover:hover) and (pointer:fine){
+  .bt:hover{transform:translateY(-4px)}
+  .bt-rev:hover img{transform:rotate(-3deg) translateY(-10px) scale(1.03)}
+  .bt-soc:hover img{transform:rotate(4deg) translateY(-12px)}
+  .bt-men:hover img{transform:rotate(-2deg) translateY(-12px)}
+}
+
+/* spotlight bands */
+.spot{padding:16px 16px 0}
+.spot-band{position:relative;max-width:1440px;margin:0 auto;border-radius:40px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:560px;isolation:isolate}
+.spot-rev .spot-band{background:radial-gradient(60% 80% at 75% 50%,rgba(255,255,255,.22),transparent 70%),linear-gradient(120deg,#F2551A 0%,#FF8A1A 55%,#FFC23D 100%)}
+.spot-soc .spot-band{background:radial-gradient(60% 80% at 75% 50%,rgba(255,255,255,.18),transparent 70%),linear-gradient(120deg,#C2185B 0%,#E1306C 45%,#8A3FFC 100%)}
+.spot-men .spot-band{background:radial-gradient(60% 80% at 75% 50%,rgba(255,255,255,.18),transparent 70%),linear-gradient(120deg,#0A7A43 0%,#0E9F55 50%,#14B8A6 100%)}
+.spot-copy{padding:64px 0 64px clamp(32px,6vw,96px);position:relative;z-index:2}
+.spot-copy .tag{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;opacity:.9;margin-bottom:18px}
+.spot-copy .tag svg{width:16px;height:16px}
+.spot-copy h2{font-size:clamp(2.4rem,5vw,4.4rem);color:#fff;letter-spacing:-.045em}
+.spot-copy h2 em{font-style:normal;color:#FFF1C2}
+.spot-copy p{color:rgba(255,255,255,.9);font-size:1.08rem;max-width:26em;margin:18px 0 28px}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.spot-art{position:relative;height:100%;min-height:440px;perspective:1100px;display:grid;place-items:center}
+.spot-art .rings{position:absolute;left:50%;top:50%;width:0;height:0}
+.spot-art .rings i{position:absolute;left:-180px;top:-180px;width:360px;height:360px;border-radius:50%;border:2px solid rgba(255,255,255,.35);opacity:0}
+.spot.in .spot-art .rings i{animation:ring 3.6s var(--ease-out) infinite}
+.spot.in .spot-art .rings i:nth-child(2){animation-delay:1.2s}
+.spot.in .spot-art .rings i:nth-child(3){animation-delay:2.4s}
+@keyframes ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.turn{position:relative;z-index:2;width:min(70%,420px);transform-style:preserve-3d;animation:turn 8s ease-in-out infinite alternate;animation-play-state:paused}
+.spot.in .turn{animation-play-state:running}
+.turn img{width:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}
+@keyframes turn{0%{transform:rotateY(-22deg) rotateX(6deg) translateY(6px)}50%{transform:rotateY(0deg) rotateX(0deg) translateY(-16px)}100%{transform:rotateY(22deg) rotateX(-6deg) translateY(6px)}}
+
+/* product row: sliding, with tags */
+.shop-head .h-row{display:flex;align-items:center;gap:10px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff;transition:border-color .2s ease,transform .16s var(--ease-out)}
+.arrows button:hover{border-color:var(--ink)}
+.arrows button:active{transform:scale(.94)}
+.arrows svg{width:18px;height:18px}
+.shop-grid.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 18px;margin:0 -2px;overscroll-behavior-x:contain}
+.shop-grid.row::-webkit-scrollbar{display:none}
+.shop-grid.row .tile{flex:0 0 clamp(270px,24vw,360px);scroll-snap-align:start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tags span.new{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tile .buy-row{flex-wrap:wrap}
+.tile .buy-row .pick{flex:1 0 100%}
+.tile .buy-row .btn{flex:1}
+.btn-line{border:1.5px solid rgba(29,29,31,.2);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--ink)}
+.tile[data-line="rev"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FFF4E8 0%,#FFE6CC 100%)}
+.tile[data-line="soc"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FDEBF3 0%,#F1E3FF 100%)}
+.tile[data-line="men"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#E9F8F0 0%,#D7F3EC 100%)}
+
+/* quiz tile next to results tile */
+.finder{padding:16px 16px 0}
+.finder-grid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.quiz{background:var(--stone);border-radius:32px;padding:clamp(28px,4vw,48px)}
+.quiz h2{font-size:clamp(2rem,3.6vw,3rem)}
+.quiz h2 em{font-style:normal;color:var(--rev-ink)}
+.quiz>p{margin:12px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{height:52px;padding:0 22px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:border-color .2s ease,background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.chips button i{width:10px;height:10px;border-radius:50%}
+.chips button:hover{border-color:var(--ink)}
+.chips button:active{transform:scale(.96)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rec{margin-top:24px;background:#fff;border-radius:24px;padding:16px;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;min-height:152px}
+.rec img{width:120px;height:120px;object-fit:contain;border-radius:16px;background:var(--stone)}
+.rec h3{margin-bottom:4px}
+.rec p{font-size:.9rem;margin-bottom:12px}
+.rec .row{display:flex;flex-wrap:wrap;gap:8px}
+.rec .btn{height:42px;padding:0 18px;font-size:.86rem}
+.rec.swap{animation:recIn .35s var(--ease-out)}
+@keyframes recIn{from{opacity:0;transform:translateY(10px)}}
+.results{border-radius:32px;padding:clamp(28px,4vw,44px);border:2.5px dashed #F59F00;background:repeating-linear-gradient(135deg,#FFFBEB 0 18px,#FFF6D6 18px 36px);display:flex;flex-direction:column;gap:18px}
+.ph-flag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#F59F00;color:#1D1D1F;padding:6px 12px;border-radius:999px}
+.results h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+.results .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.results .ba div{background:#fff;border-radius:20px;padding:18px}
+.results .ba b{display:block;font-family:var(--display);font-size:2.4rem;letter-spacing:-.04em;color:#B0B0B8}
+.results .ba span{font-size:.82rem;color:var(--ink-2)}
+.results .note{font-size:.88rem;color:#7A5A00}
+
+/* reveal on scroll (only when JS runs) */
+html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
+.reveal{transition:opacity .8s var(--ease-out),transform .9s var(--ease-out)}
+
+@media (max-width:1080px){
+  .intro .wrap{grid-template-columns:1fr;gap:24px}
+  .bento-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .bt{min-height:260px}
+  .bt-rev{grid-column:1 / span 2;grid-row:auto;min-height:340px}
+  .bt-rev img{width:40%}
+  .bt-dash{grid-column:1 / span 2}
+  .bt-dash .mini{display:none}
+  .spot-band{grid-template-columns:1fr;min-height:0}
+  .spot-copy{padding:48px 32px 8px;order:1}
+  .spot-art{order:2;min-height:360px}
+  .finder-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .hero-top{min-height:0}
+  .intro{padding:14px 0 14px}
+  .intro h1{font-size:2.25rem}
+  .intro .lede{font-size:.98rem}
+  .proof{grid-template-columns:1fr 1fr;gap:10px}
+  .proof li{font-size:.82rem;gap:8px}
+  .proof .ico{width:28px;height:28px;border-radius:9px}
+  .proof span{display:none}
+  .bento{padding:12px 8px 0}
+  .bento-grid{gap:10px}
+  .bt{border-radius:24px;padding:20px;min-height:220px}
+  .bt h3{font-size:1.35rem}
+  .bt .pill{height:40px;padding:0 16px;font-size:.84rem}
+  .bt-rev{min-height:300px}
+  .bt-rev img{width:52%}
+  .bt-soc img{width:62%;bottom:-30%}
+  .bt-men img{width:80%;bottom:-22%}
+  .spot{padding:10px 8px 0}
+  .spot-band{border-radius:28px}
+  .spot-copy{padding:36px 22px 0}
+  .spot-art{min-height:300px}
+  .spot-art .rings i{left:-130px;top:-130px;width:260px;height:260px}
+  .shop-grid.row{display:flex;gap:10px}
+  .shop-grid.row .tile{flex:0 0 72vw}
+  .arrows{display:none}
+  .finder{padding:10px 8px 0}
+  .quiz,.results{border-radius:24px}
+  .chips button{height:46px;padding:0 16px}
+  .rec{grid-template-columns:88px 1fr;gap:12px}
+  .rec img{width:88px;height:88px}
+}
+@media (prefers-reduced-motion:reduce){
+  .turn,.spot.in .spot-art .rings i{animation:none}
+  html.js .reveal:not(.in){opacity:1;transform:none}
+  .bt,.bt img{transition:none}
+  .rec.swap{animation:none}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -586,11 +770,26 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 </header>
 
 <main>
+<!-- INTRO: headline + proof points (keeps-style first screen) -->
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <h1>NFC and QR cards for Google <span class="w-rev">reviews</span>, <span class="w-soc">social</span> and <span class="w-men">menus</span>.</h1>
+      <p class="lede">Customers tap or scan, and your page opens. Set it up in a minute and change it anytime.</p>
+    </div>
+    <ul class="proof">
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><div><strong>NFC chip and QR code</strong> <span>on every card</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><strong>No app to download</strong> <span>iPhone and Android</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><strong>No subscription</strong> <span>dashboard included</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span><div><strong>Change it anytime</strong> <span>same card, new page</span></div></li>
+    </ul>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero">
   <div class="hero-panel" id="heroPanel" data-scene="review">
     <div class="glow g-review"></div><div class="glow g-social"></div><div class="glow g-menu"></div>
-    <h1 class="sr">NFC and QR tap cards for Google reviews, social media and menus</h1>
 
     <div class="hero-top">
     <div class="stage" id="stage" aria-label="Animation: a card taps a phone and the phone opens a page">
@@ -631,13 +830,47 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     </div>
     </div>
 
-    <div class="facts">
-      <ul>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><div><strong>NFC chip and QR code</strong><span>Tap or scan, every card</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><strong>No app to download</strong><span>Works on iPhone and Android</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><strong>No subscription</strong><span>Dashboard included</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span><div><strong>Change it anytime</strong><span>Same card, new page</span></div></li>
-      </ul>
+  </div>
+</section>
+
+<!-- BENTO: one bold color per card line -->
+<section class="bento" aria-label="Card lines">
+  <div class="bento-grid">
+    <a class="bt bt-rev reveal" href="/products/google-review-stands-black/">
+      <h3>Get <em>Google reviews</em> where customers pay.</h3>
+      <img src="/assets/stand-black.webp" srcset="/assets/r/stand-black-300.webp 300w, /assets/stand-black.webp 607w" sizes="(max-width:620px) 50vw, 380px" width="607" height="900" alt="NGOODIEZ black Google review stand" loading="lazy" decoding="async">
+      <span class="pill">Review stands and cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="bt bt-soc reveal" href="/products/social-media-cards/">
+      <h3>Turn visits into <em>followers</em>.</h3>
+      <img src="/assets/card-instagram.webp" srcset="/assets/r/card-instagram-300.webp 300w, /assets/card-instagram.webp 536w" sizes="(max-width:620px) 60vw, 260px" width="536" height="900" alt="NGOODIEZ Instagram tap card" loading="lazy" decoding="async">
+      <span class="pill">Social cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="bt bt-men reveal" href="/products/menu-cards-white/">
+      <h3>Your <em>menu</em> on every table.</h3>
+      <img src="/assets/menu-white.webp" srcset="/assets/r/menu-white-300.webp 300w, /assets/menu-white.webp 894w" sizes="(max-width:620px) 70vw, 300px" width="894" height="900" alt="NGOODIEZ white NFC menu card" loading="lazy" decoding="async">
+      <span class="pill">Menu cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="bt bt-dash reveal" href="#dashboard">
+      <h3>A free <em>dashboard</em>. No subscription.</h3>
+      <div class="mini" aria-hidden="true"><div><b>Every</b><span>tap and scan</span></div><div><b>Any</b><span>page, any time</span></div><div><b>$0</b><span>per month</span></div></div>
+      <span class="pill">See the dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: reviews -->
+<section class="spot spot-rev reveal">
+  <div class="spot-band">
+    <div class="spot-copy">
+      <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>Google review stands</span>
+      <h2>Tap the stand.<br>The <em>review form</em> opens.</h2>
+      <p>An NFC and QR stand for the counter where every customer pays. Black or white, 1 or 3 stands.</p>
+      <a class="btn btn-white" href="/products/google-review-stands-black/">See review stands</a>
+    </div>
+    <div class="spot-art" aria-hidden="true">
+      <div class="rings"><i></i><i></i><i></i></div>
+      <div class="turn"><img src="/assets/stand-black.webp" srcset="/assets/r/stand-black-300.webp 300w, /assets/stand-black.webp 607w" sizes="(max-width:620px) 70vw, 420px" width="607" height="900" alt="NGOODIEZ black Google review stand" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -646,13 +879,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <section class="shop" id="products">
   <div class="wrap">
     <div class="shop-head">
-      <h2>Shop the cards</h2>
+      <h2>Shop the <span class="w-rev">cards</span></h2>
+      <div class="h-row"><p>Every card has an NFC chip and a QR code. Ships with Amazon.</p><div class="arrows"><button type="button" data-row="prev" aria-label="Previous products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-row="next" aria-label="Next products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
     </div>
-    <div class="shop-grid">
-      <article class="tile" id="menu-black" data-product="menu" data-finish="black">
+    <div class="shop-grid row" id="shopRow">
+      <article class="tile" data-line="men" id="menu-black" data-product="menu" data-finish="black">
         <a class="tile-media" href="/products/menu-cards-black/" data-page aria-label="Black Menu Cards, see details"><img data-img src="/assets/t/menu-black-3-800.webp" srcset="/assets/t/menu-black-3-300.webp 300w, /assets/t/menu-black-3-480.webp 480w, /assets/t/menu-black-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>Glossy</span></div>
           <h3><a href="/products/menu-cards-black/" data-page>Black Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
           <div class="opts">
@@ -662,14 +897,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/menu-cards-black/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
-      <article class="tile" id="menu-white" data-product="menu" data-finish="white">
+      <article class="tile" data-line="men" id="menu-white" data-product="menu" data-finish="white">
         <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="White Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>Glossy</span></div>
           <h3><a href="/products/menu-cards-white/" data-page>White Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
           <div class="opts">
@@ -679,13 +915,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/menu-cards-white/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
-      <article class="tile" id="google-black" data-product="google" data-finish="black">
+      <article class="tile" data-line="rev" id="google-black" data-product="google" data-finish="black">
         <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Black Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-300.webp 300w, /assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black and gold Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>NFC + QR</span></div>
           <h3><a href="/products/google-review-cards-black/" data-page>Black Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
           <div class="opts">
@@ -695,13 +932,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/google-review-cards-black/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
-      <article class="tile" id="google-white" data-product="google" data-finish="white">
+      <article class="tile" data-line="rev" id="google-white" data-product="google" data-finish="white">
         <a class="tile-media" href="/products/google-review-cards-white/" data-page aria-label="White Google Review Cards, see details"><img data-img src="/assets/t/google-white-2-800.webp" srcset="/assets/t/google-white-2-300.webp 300w, /assets/t/google-white-2-480.webp 480w, /assets/t/google-white-2-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>NFC + QR</span></div>
           <h3><a href="/products/google-review-cards-white/" data-page>White Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Opens your Google review form.</p>
           <div class="opts">
@@ -711,13 +949,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/google-review-cards-white/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
-      <article class="tile" id="stands-black" data-product="stands" data-finish="black">
+      <article class="tile" data-line="rev" id="stands-black" data-product="stands" data-finish="black">
         <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Black Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black Google review stand" loading="lazy"></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>For the counter</span></div>
           <h3><a href="/products/google-review-stands-black/" data-page>Black Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
           <div class="opts">
@@ -726,13 +965,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="3" aria-pressed="false">3</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/google-review-stands-black/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
-      <article class="tile" id="stands-white" data-product="stands" data-finish="white">
+      <article class="tile" data-line="rev" id="stands-white" data-product="stands" data-finish="white">
         <a class="tile-media" href="/products/google-review-stands-white/" data-page aria-label="White Google Review Stands, see details"><img data-img src="/assets/t/stand-white-1-800.webp" srcset="/assets/t/stand-white-1-300.webp 300w, /assets/t/stand-white-1-480.webp 480w, /assets/t/stand-white-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white Google review stand" loading="lazy"></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>For the counter</span></div>
           <h3><a href="/products/google-review-stands-white/" data-page>White Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
           <div class="opts">
@@ -741,13 +981,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="3" aria-pressed="false">3</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/google-review-stands-white/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
-      <article class="tile" id="social" data-product="social">
+      <article class="tile" data-line="soc" id="social" data-product="social">
         <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
+          <div class="tags"><span class="new">New</span><span>4 platforms</span></div>
           <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
           <div class="opts">
@@ -756,10 +997,74 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <button type="button" data-val="6" aria-pressed="true">6 with Google</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-line" data-page href="/products/social-media-cards/">Learn more</a><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<!-- FINDER: one-question quiz + results -->
+<section class="finder" id="finder">
+  <div class="finder-grid">
+    <div class="quiz reveal">
+      <h2>What do you <em>need</em> most?</h2>
+      <p>Pick one and we'll show you where to start.</p>
+      <div class="chips" role="group" aria-label="What do you need most?">
+        <button type="button" data-need="rev" aria-pressed="true"><i style="background:var(--rev)"></i>More reviews</button>
+        <button type="button" data-need="soc" aria-pressed="false"><i style="background:var(--soc)"></i>More followers</button>
+        <button type="button" data-need="men" aria-pressed="false"><i style="background:var(--men)"></i>A menu on every table</button>
+      </div>
+      <div class="rec" id="rec" aria-live="polite">
+        <img id="recImg" src="/assets/t/stand-black-1-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3 id="recName">Google Review Stand</h3>
+          <p id="recWhy">Sits on the counter where every customer pays, so you don't have to hand anything out.</p>
+          <div class="row"><a class="btn btn-ink" id="recBuy" href="https://www.amazon.com/dp/B0HSFWLGN3" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-line" id="recMore" href="/products/google-review-stands-black/">Learn more</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="results reveal">
+      <span class="ph-flag">Placeholder, preview only</span>
+      <h2>Real results from a real café.</h2>
+      <div class="ba">
+        <div><b>??</b><span>Google reviews before the cards</span></div>
+        <div><b>??</b><span>Google reviews after the cards</span></div>
+      </div>
+      <p class="note">Waiting for real numbers: Moonlight Café's Google review count before and after NGTAPZ cards, with the dates. Nothing goes live here until those are in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: social -->
+<section class="spot spot-soc reveal">
+  <div class="spot-band">
+    <div class="spot-copy">
+      <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>Social media cards</span>
+      <h2>One set.<br>Four <em>platforms</em>.</h2>
+      <p>Instagram, Facebook, TikTok and Snapchat cards. Choose 4 cards, or 6 with two Google review cards.</p>
+      <a class="btn btn-white" href="/products/social-media-cards/">See social cards</a>
+    </div>
+    <div class="spot-art" aria-hidden="true">
+      <div class="rings"><i></i><i></i><i></i></div>
+      <div class="turn"><img src="/assets/social-set.webp" srcset="/assets/social-set.webp" sizes="(max-width:620px) 70vw, 420px" width="590" height="900" alt="NGOODIEZ social media tap card set" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: menus -->
+<section class="spot spot-men reveal">
+  <div class="spot-band">
+    <div class="spot-copy">
+      <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>Menu cards</span>
+      <h2>Your menu,<br><em>on every table</em>.</h2>
+      <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
+      <a class="btn btn-white" href="/products/menu-cards-black/">See menu cards</a>
+    </div>
+    <div class="spot-art" aria-hidden="true">
+      <div class="rings"><i></i><i></i><i></i></div>
+      <div class="turn"><img src="/assets/menu-black.webp" srcset="/assets/menu-black.webp" sizes="(max-width:620px) 70vw, 420px" width="894" height="900" alt="NGOODIEZ black NFC menu card" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -1235,6 +1540,50 @@ if (hasGsap && !reduce) {
   staticScene('review');
   document.querySelectorAll('.step').forEach(s => s.classList.add('reached'));
 }
+</script>
+<script>
+/* ---------- keeps-style refresh: product row, finder, scroll reveal ---------- */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* product row arrows */
+  var row = document.getElementById('shopRow');
+  document.querySelectorAll('[data-row]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = row.querySelector('.tile'); var step = t ? t.getBoundingClientRect().width + 16 : 320;
+      row.scrollBy({ left: (b.dataset.row === 'next' ? 1 : -1) * step, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  /* one-question finder */
+  var C = window.NG_CATALOG;
+  var REC = {
+    rev: { n: 'Google Review Stand', w: "Sits on the counter where every customer pays, so you don't have to hand anything out.", a: C.AMAZON.stands.black[1], i: '/assets/t/stand-black-1-480.webp', p: '/products/google-review-stands-black/' },
+    soc: { n: 'Social Media Cards', w: 'Instagram, Facebook, TikTok and Snapchat. The set of 6 adds two Google review cards.', a: C.AMAZON.social[6], i: '/assets/t/social-6-480.webp', p: '/products/social-media-cards/?set=6' },
+    men: { n: 'Menu Cards, 3-pack', w: 'Glossy cards with a 3M adhesive back. Stick one on each table and change the menu anytime.', a: C.AMAZON.menu.black[3], i: '/assets/t/menu-black-3-480.webp', p: '/products/menu-cards-black/?pack=3' }
+  };
+  var rec = document.getElementById('rec');
+  document.querySelectorAll('[data-need]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-need]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      var r = REC[b.dataset.need];
+      document.getElementById('recImg').src = r.i;
+      document.getElementById('recName').textContent = r.n;
+      document.getElementById('recWhy').textContent = r.w;
+      document.getElementById('recBuy').href = C.url(r.a);
+      document.getElementById('recMore').href = r.p;
+      rec.classList.remove('swap'); void rec.offsetWidth; rec.classList.add('swap');
+    });
+  });
+  /* reveal sections and start the spotlight motion only while they are on screen */
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) e.target.classList.add('in');
+      else if (e.target.classList.contains('spot')) e.target.classList.remove('in');
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
 </script>
 </body>
 </html>
