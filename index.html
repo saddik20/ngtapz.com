@@ -586,7 +586,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 .bt .pill svg{width:16px;height:16px}
 .bt img{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.28));transition:transform .6s var(--ease-out)}
 .bt-rev{grid-row:1 / span 2;background:linear-gradient(150deg,var(--rev) 0%,var(--rev-2) 100%)}
-.bt-rev img{right:-4%;bottom:-6%;width:62%;transform:rotate(-7deg)}
+.bt-rev img{right:4%;bottom:-3%;width:46%;transform:rotate(-7deg)}
 .bt-soc{background:linear-gradient(140deg,var(--soc) 0%,var(--soc-2) 100%)}
 .bt-soc img{right:-6%;bottom:-24%;width:46%;transform:rotate(10deg)}
 .bt-men{background:linear-gradient(140deg,var(--men) 0%,var(--men-2) 100%)}
@@ -626,9 +626,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 .spot.in .spot-art .rings i:nth-child(2){animation-delay:1.2s}
 .spot.in .spot-art .rings i:nth-child(3){animation-delay:2.4s}
 @keyframes ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-.turn{position:relative;z-index:2;width:min(70%,420px);transform-style:preserve-3d;animation:turn 8s ease-in-out infinite alternate;animation-play-state:paused}
+.turn{position:relative;z-index:2;width:auto;transform-style:preserve-3d;animation:turn 8s ease-in-out infinite alternate;animation-play-state:paused}
 .spot.in .turn{animation-play-state:running}
-.turn img{width:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}
+.turn img{width:auto;max-width:100%;max-height:min(440px,62vh);filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}
 @keyframes turn{0%{transform:rotateY(-22deg) rotateX(6deg) translateY(6px)}50%{transform:rotateY(0deg) rotateX(0deg) translateY(-16px)}100%{transform:rotateY(22deg) rotateX(-6deg) translateY(6px)}}
 
 /* product row: sliding, with tags */
@@ -683,6 +683,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 .results .ba span{font-size:.82rem;color:var(--ink-2)}
 .results .note{font-size:.88rem;color:#7A5A00}
 
+.shop{padding-bottom:40px}
+@media (min-width:1081px){
+  .bento,.spot,.finder{padding-left:var(--gutter);padding-right:var(--gutter)}
+  .bento-grid,.spot-band,.finder-grid{max-width:1680px}
+}
 /* reveal on scroll (only when JS runs) */
 html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
 .reveal{transition:opacity .8s var(--ease-out),transform .9s var(--ease-out)}
@@ -697,7 +702,7 @@ html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
   .bt-dash .mini{display:none}
   .spot-band{grid-template-columns:1fr;min-height:0}
   .spot-copy{padding:48px 32px 8px;order:1}
-  .spot-art{order:2;min-height:360px}
+  .spot-art{order:2;min-height:360px;padding:12px 0 36px}
   .finder-grid{grid-template-columns:1fr}
 }
 @media (max-width:620px){
@@ -722,6 +727,7 @@ html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
   .spot-band{border-radius:28px}
   .spot-copy{padding:36px 22px 0}
   .spot-art{min-height:300px}
+  .turn img{max-height:300px}
   .spot-art .rings i{left:-130px;top:-130px;width:260px;height:260px}
   .shop-grid.row{display:flex;gap:10px}
   .shop-grid.row .tile{flex:0 0 72vw}
@@ -880,7 +886,7 @@ html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
   <div class="wrap">
     <div class="shop-head">
       <h2>Shop the <span class="w-rev">cards</span></h2>
-      <div class="h-row"><p>Every card has an NFC chip and a QR code. Ships with Amazon.</p><div class="arrows"><button type="button" data-row="prev" aria-label="Previous products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-row="next" aria-label="Next products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+      <div class="h-row"><p>Every card has an NFC chip and a QR code. Shipped by Amazon.</p><div class="arrows"><button type="button" data-row="prev" aria-label="Previous products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-row="next" aria-label="Next products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
     </div>
     <div class="shop-grid row" id="shopRow">
       <article class="tile" data-line="men" id="menu-black" data-product="menu" data-finish="black">
