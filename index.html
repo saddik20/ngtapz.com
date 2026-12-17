@@ -558,11 +558,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 
 /* ================= keeps-style refresh (preview) ================= */
 :root{
-  --rev:#FF6A1A;--rev-2:#FFB21A;--rev-ink:#D9480F;
-  --soc:#E1306C;--soc-2:#8A3FFC;--soc-ink:#C2185B;
-  --men:#0E9F55;--men-2:#14B8A6;--men-ink:#0B7A41;
+  /* palette taken from the products and the logo: black and gold (review cards and stands),
+     glossy white (the white cards), NGTAPZ green (the logo) */
+  --rev:#E3B64F;--rev-ink:#A8781A;
+  --soc:#1D1D1F;--soc-ink:#1D1D1F;
+  --men:#2E9D52;--men-ink:#237A40;
 }
-.w-rev{color:var(--rev-ink)}.w-soc{color:var(--soc-ink)}.w-men{color:var(--men-ink)}
+.w-rev{color:var(--rev-ink)}.w-soc{background:var(--ink);color:#fff;padding:0 .14em;border-radius:.18em}.w-men{color:var(--men-ink)}
 
 /* first screen: headline left, proof points right */
 .intro{padding:28px 0 22px}
@@ -688,6 +690,35 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .bento,.spot,.finder{padding-left:var(--gutter);padding-right:var(--gutter)}
   .bento-grid,.spot-band,.finder-grid{max-width:1680px}
 }
+/* ---- palette: black and gold, glossy white, NGTAPZ green ---- */
+.bt-rev{background:radial-gradient(70% 55% at 62% 78%,rgba(227,182,79,.42),transparent 70%),linear-gradient(160deg,#2A2A2C 0%,#0E0E0F 100%)}
+.bt-rev h3 em{color:#E3B64F}
+.bt-rev .pill{background:#E3B64F;color:#1D1D1F}
+.bt-soc{background:linear-gradient(150deg,#FFFFFF 0%,#ECECF1 100%);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.bt-soc h3 em{background:#1D1D1F;color:#fff;padding:0 .14em;border-radius:.18em}
+.bt-men{background:linear-gradient(140deg,#155E31 0%,#2E9D52 100%)}
+.bt-men h3 em{color:#9BEBBB}
+.bt-dash{background:linear-gradient(140deg,#F6E2A6 0%,#E3B64F 100%);color:var(--ink)}
+.bt-dash h3 em{background:#1D1D1F;color:#E3B64F;padding:0 .14em;border-radius:.18em}
+.bt-dash .pill{background:#1D1D1F;color:#fff}
+.bt-dash .mini div{background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.06)}
+.bt-dash .mini span{color:rgba(29,29,31,.65)}
+.spot-rev .spot-band{background:radial-gradient(45% 70% at 74% 52%,rgba(227,182,79,.45),transparent 70%),linear-gradient(120deg,#0E0E0F 0%,#1F1F21 55%,#2E2717 100%)}
+.spot-rev .spot-copy h2 em,.spot-rev .spot-copy .tag{color:#E3B64F}
+.spot-rev .spot-art .rings i{border-color:rgba(227,182,79,.45)}
+.spot-soc .spot-band{background:radial-gradient(50% 70% at 74% 45%,#FFFFFF,transparent 70%),linear-gradient(120deg,#FFFFFF 0%,#F2F2F5 50%,#E1E1E7 100%);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.spot-soc .spot-copy h2{color:var(--ink)}
+.spot-soc .spot-copy h2 em{background:#1D1D1F;color:#fff;padding:0 .12em;border-radius:.16em}
+.spot-soc .spot-copy p{color:var(--ink-2)}
+.spot-soc .btn-white{background:var(--ink);color:#fff}
+.spot-soc .spot-art .rings i{border-color:rgba(29,29,31,.16)}
+.spot-soc .turn img{filter:drop-shadow(0 34px 40px rgba(0,0,0,.18))}
+.spot-men .spot-band{background:radial-gradient(50% 70% at 74% 50%,rgba(155,235,187,.28),transparent 70%),linear-gradient(120deg,#123F24 0%,#1E6B39 45%,#2E9D52 100%)}
+.spot-men .spot-copy h2 em{color:#9BEBBB}
+.tile[data-line="rev"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FFFBF0 0%,#F4E8C6 100%)}
+.tile[data-line="soc"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#EBEBEF 100%)}
+.tile[data-line="men"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#F1FBF5 0%,#D9F1E2 100%)}
+.quiz h2 em{color:var(--rev-ink)}
 /* reveal on scroll (only when JS runs) */
 html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
 .reveal{transition:opacity .8s var(--ease-out),transform .9s var(--ease-out)}
@@ -886,7 +917,7 @@ html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
 <section class="shop" id="products">
   <div class="wrap">
     <div class="shop-head">
-      <h2>Shop the <span class="w-rev">cards</span></h2>
+      <h2>Shop the <span class="w-men">cards</span></h2>
       <div class="h-row"><p>Every card has an NFC chip and a QR code. Shipped by Amazon.</p><div class="arrows"><button type="button" data-row="prev" aria-label="Previous products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-row="next" aria-label="Next products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
     </div>
     <div class="shop-grid row" id="shopRow">
@@ -1019,7 +1050,7 @@ html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
       <h2>What do you <em>need</em> most?</h2>
       <p>Pick one and we'll show you where to start.</p>
       <div class="chips" role="group" aria-label="What do you need most?">
-        <button type="button" data-need="rev" aria-pressed="true"><i style="background:var(--rev)"></i>More reviews</button>
+        <button type="button" data-need="rev" aria-pressed="true"><i style="background:var(--rev);box-shadow:0 0 0 2px #1D1D1F"></i>More reviews</button>
         <button type="button" data-need="soc" aria-pressed="false"><i style="background:var(--soc)"></i>More followers</button>
         <button type="button" data-need="men" aria-pressed="false"><i style="background:var(--men)"></i>A menu on every table</button>
       </div>
