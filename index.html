@@ -690,35 +690,54 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .bento,.spot,.finder{padding-left:var(--gutter);padding-right:var(--gutter)}
   .bento-grid,.spot-band,.finder-grid{max-width:1680px}
 }
-/* ---- palette: black and gold, glossy white, NGTAPZ green ---- */
-.bt-rev{background:radial-gradient(70% 55% at 62% 78%,rgba(227,182,79,.42),transparent 70%),linear-gradient(160deg,#2A2A2C 0%,#0E0E0F 100%)}
-.bt-rev h3 em{color:#E3B64F}
-.bt-rev .pill{background:#E3B64F;color:#1D1D1F}
-.bt-soc{background:linear-gradient(150deg,#FFFFFF 0%,#ECECF1 100%);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.bt-soc h3 em{background:#1D1D1F;color:#fff;padding:0 .14em;border-radius:.18em}
-.bt-men{background:linear-gradient(140deg,#155E31 0%,#2E9D52 100%)}
-.bt-men h3 em{color:#9BEBBB}
-.bt-dash{background:linear-gradient(140deg,#F6E2A6 0%,#E3B64F 100%);color:var(--ink)}
-.bt-dash h3 em{background:#1D1D1F;color:#E3B64F;padding:0 .14em;border-radius:.18em}
-.bt-dash .pill{background:#1D1D1F;color:#fff}
-.bt-dash .mini div{background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.06)}
-.bt-dash .mini span{color:rgba(29,29,31,.65)}
-.spot-rev .spot-band{background:radial-gradient(45% 70% at 74% 52%,rgba(227,182,79,.45),transparent 70%),linear-gradient(120deg,#0E0E0F 0%,#1F1F21 55%,#2E2717 100%)}
-.spot-rev .spot-copy h2 em,.spot-rev .spot-copy .tag{color:#E3B64F}
-.spot-rev .spot-art .rings i{border-color:rgba(227,182,79,.45)}
-.spot-soc .spot-band{background:radial-gradient(50% 70% at 74% 45%,#FFFFFF,transparent 70%),linear-gradient(120deg,#FFFFFF 0%,#F2F2F5 50%,#E1E1E7 100%);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.spot-soc .spot-copy h2{color:var(--ink)}
-.spot-soc .spot-copy h2 em{background:#1D1D1F;color:#fff;padding:0 .12em;border-radius:.16em}
-.spot-soc .spot-copy p{color:var(--ink-2)}
-.spot-soc .btn-white{background:var(--ink);color:#fff}
-.spot-soc .spot-art .rings i{border-color:rgba(29,29,31,.16)}
-.spot-soc .turn img{filter:drop-shadow(0 34px 40px rgba(0,0,0,.18))}
-.spot-men .spot-band{background:radial-gradient(50% 70% at 74% 50%,rgba(155,235,187,.28),transparent 70%),linear-gradient(120deg,#123F24 0%,#1E6B39 45%,#2E9D52 100%)}
-.spot-men .spot-copy h2 em{color:#9BEBBB}
-.tile[data-line="rev"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FFFBF0 0%,#F4E8C6 100%)}
-.tile[data-line="soc"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#EBEBEF 100%)}
-.tile[data-line="men"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#F1FBF5 0%,#D9F1E2 100%)}
-.quiz h2 em{color:var(--rev-ink)}
+/* ---- palette v3: calm neutrals + one gold accent (no black or green panels) ---- */
+:root{--acc:#C9A04A;--acc-hi:#D8B25E;--acc-ink:#9C7424;--acc-soft:#F6EFDD;--n0:#FFFFFF;--n1:#F6F6F8;--n2:#EEEEF2;--n3:#E4E4EA}
+:focus-visible{outline-color:var(--acc)}
+.w-rev,.w-soc,.w-men{background:none;padding:0;border-radius:0;color:var(--ink)}
+.intro h1 .w-rev{color:var(--acc-ink)}
+.shop h2 .w-men{color:var(--acc-ink)}
+/* buttons: the gold accent replaces black and green */
+.btn-ink,.btn-mint{background:var(--acc);color:#1D1D1F}
+.btn-ink:hover,.btn-mint:hover{background:var(--acc-hi);box-shadow:0 12px 28px -14px rgba(156,116,36,.55)}
+.btn-line{border-color:var(--n3)}
+.tags span.new{background:var(--acc-soft);color:var(--acc-ink);border-color:transparent}
+.chips button[aria-pressed="true"],.scene-tabs button[aria-pressed="true"]{background:var(--acc);color:#1D1D1F;border-color:var(--acc)}
+details[open] summary .pm,.cb.dark{background:var(--acc);color:#1D1D1F;border-color:var(--acc)}
+/* small icons and lines that were green */
+.idle svg,.hero-cta p svg,.facts svg,.dash-points svg,.add{color:var(--acc-ink)}
+.rings i{border-color:var(--acc)}
+.track i{background:var(--acc)}
+.step.reached .num{border-color:var(--acc);background:var(--acc);color:#1D1D1F}
+.who b{background:var(--acc);color:#1D1D1F}
+.chart .lineP{stroke:var(--acc)}
+.gi-menu{background:var(--n2);color:var(--ink-2)}
+.faq-grid aside a{color:var(--acc-ink)}
+/* bento: every tile on the same soft neutral, products carry the color */
+.bt{color:var(--ink);box-shadow:inset 0 0 0 1px var(--n3)}
+.bt-rev,.bt-soc,.bt-men,.bt-dash{background:linear-gradient(160deg,var(--n0) 0%,var(--n1) 55%,var(--n2) 100%);color:var(--ink)}
+.bt h3 em,.bt-rev h3 em,.bt-soc h3 em,.bt-men h3 em,.bt-dash h3 em{background:none;padding:0;color:var(--acc-ink)}
+.bt .pill,.bt-rev .pill,.bt-dash .pill{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--n3)}
+.bt img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.18))}
+.bt-dash .mini div{background:#fff;border-color:var(--n3)}
+.bt-dash .mini b{color:var(--acc-ink)}
+.bt-dash .mini span{color:var(--ink-2)}
+/* spotlight bands: light neutral studio backdrop, gold rings */
+.spot-band,.spot-rev .spot-band,.spot-soc .spot-band,.spot-men .spot-band{color:var(--ink);
+  background:radial-gradient(45% 70% at 74% 50%,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(120deg,var(--n1) 0%,var(--n2) 60%,var(--n3) 100%);box-shadow:inset 0 0 0 1px var(--n3)}
+.spot-copy h2,.spot-soc .spot-copy h2{color:var(--ink)}
+.spot-copy h2 em,.spot-rev .spot-copy h2 em,.spot-soc .spot-copy h2 em,.spot-men .spot-copy h2 em{background:none;padding:0;color:var(--acc-ink)}
+.spot-copy .tag,.spot-rev .spot-copy .tag{color:var(--ink-2)}
+.spot-copy p,.spot-soc .spot-copy p{color:var(--ink-2)}
+.btn-white,.spot-soc .btn-white{background:var(--acc);color:#1D1D1F}
+.spot-art .rings i,.spot-rev .spot-art .rings i,.spot-soc .spot-art .rings i{border-color:rgba(201,160,74,.45)}
+.spot .turn img{filter:drop-shadow(0 34px 40px rgba(0,0,0,.2))}
+/* one calm background behind every product */
+.tile .tile-media,.tile[data-line="rev"] .tile-media,.tile[data-line="soc"] .tile-media,.tile[data-line="men"] .tile-media{background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,var(--n1) 60%,var(--n2) 100%)}
+.quiz h2 em{color:var(--acc-ink)}
+/* bottom panels: both light */
+.panel-forest{color:var(--ink);background:radial-gradient(55% 80% at 100% 100%,rgba(201,160,74,.16),rgba(201,160,74,0)),linear-gradient(160deg,var(--n1),var(--n2))}
+.panel-forest p{color:var(--ink-2)}
+.panel-forest img{filter:drop-shadow(0 24px 24px rgba(0,0,0,.2))}
 /* reveal on scroll (only when JS runs) */
 html.js .reveal:not(.in){opacity:0;transform:translateY(32px) scale(.985)}
 .reveal{transition:opacity .8s var(--ease-out),transform .9s var(--ease-out)}
