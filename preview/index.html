@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NGTAPZ — NFC Menu Card</title>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-latin.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="gsap.min.js"></script>
+<script defer src="ScrollTrigger.min.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="waves" viewBox="0 0 32 32"><path d="M5 12q2 4 0 8m6-12q4 8 0 16M17 5q6 11 0 22M23 2q8 14 0 28" stroke-width="3.1"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke-width="2.2"/></symbol>
+ <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3v4m7-7v3m-3 4h3"/></symbol>
+ <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m0 9 3-4m3-2 2-2"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M20 12v7q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h7M9 15l1-4 9-9 3 3-9 9z"/></symbol>
+ <symbol id="stats" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 17v-4m5 4V7m5 10v-7"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top">NGTAPZ<svg><use href="#waves"/></svg></a>
+  <nav id="links"><a href="#how">How it works</a><a href="#products">Products</a><a href="#dashboard">Dashboard</a></nav>
+  <a class="button dark" href="#AMAZON_MENU_CARD">Shop on Amazon <svg><use href="#arrow"/></svg></a>
+  <button id="hamburger" aria-label="Navigation" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+ </div>
+</header>
+<main id="top">
+ <section class="hero">
+  <div class="wrap split">
+   <div class="copy">
+    <div class="label"><svg><use href="#waves"/></svg>NFC Menu Card</div>
+    <h1>Your menu.<br><em>One tap.</em></h1>
+    <p>Guests tap their phone or scan the QR code to open your menu. No app needed.</p>
+    <div class="actions">
+     <a class="button" href="#AMAZON_MENU_CARD">Shop on Amazon <svg><use href="#arrow"/></svg></a>
+     <a class="watch" href="#how"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.7"/><path d="M11 9v8l6-4z" fill="currentColor"/></svg>How it works</a>
+    </div>
+   </div>
+   <div class="stage">
+    <div class="orbit"></div>
+    <div class="card-wrap"><div class="tilt"><img class="acrylic" fetchpriority="high" src="../assets/menu-black.webp" alt="Glossy black NGTAPZ NFC Menu Card with QR code"></div></div>
+    <svg class="signal"><use href="#waves"/></svg>
+    <div class="mobile"><div class="phone" aria-hidden="true">
+     <div class="display">
+      <div class="menu">
+       <div class="cover"><svg viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg>Olive &amp; Oak</div>
+       <div class="paper">
+        <strong>Our Menu</strong>
+        <div class="tabs"><b>Starters</b> Mains <span>Drinks</span></div>
+        <div class="dish"><i></i><div>Parmesan Fries<small>Garlic, herbs, parmesan</small></div></div>
+        <div class="dish"><i></i><div>Spinach Dip<small>Parmesan, tortilla chips</small></div></div>
+        <div class="dish"><i></i><div>Wild Shrimp<small>Chili, garlic, lemon</small></div></div>
+       </div>
+      </div>
+      <div class="status">9:41 <svg viewBox="0 0 54 14"><path d="M1 12V9m4 3V7m4 5V5m4 7V2" stroke-width="3"/><path d="M19 5q6-5 12 0m-10 3q4-4 8 0m-6 3q2-2 4 0"/><rect x="36" y="3" width="15" height="8" rx="2"/><path d="M39 7h9" stroke-width="4"/></svg></div>
+     </div>
+    </div></div>
+   </div>
+  </div>
+ </section>
+ <div class="benefits wrap">
+  <div><svg><use href="#qr"/></svg><span>NFC + QR<small>Tap or scan</small></span></div>
+  <div><svg><use href="#time"/></svg><span>Quick setup<small>Under 60 seconds</small></span></div>
+  <div><svg><use href="#edit"/></svg><span>Update anytime<small>No reprinting</small></span></div>
+  <div><svg><use href="#stats"/></svg><span>Free dashboard<small>No monthly fees</small></span></div>
+ </div>
+ <section id="how">
+  <div class="wrap split">
+   <div>
+    <div class="label">How it works</div>
+    <h2>Tap or scan.</h2>
+    <div class="method"><svg><use href="#waves"/></svg><div><h3>Tap with NFC</h3>Hold your phone near the card.</div></div>
+    <div class="method"><svg><use href="#qr"/></svg><div><h3>Scan the QR code</h3>Point your camera at the code.</div></div>
+   </div>
+   <div class="demo">
+    <img loading="lazy" class="acrylic" src="../assets/menu-white.webp" alt="White menu card">
+    <div class="focus tap"><svg><use href="#waves"/></svg></div>
+    <div class="focus scan"></div>
+   </div>
+  </div>
+ </section>
+ <section class="setup wrap pad">
+  <div class="label">Setup</div>
+  <h2>Ready in <em>60 seconds.</em></h2>
+  <div class="steps"><div class="track" aria-hidden="true"><i></i></div><ol>
+   <li><b>01</b><h3>Tap or scan</h3><p>Use your phone to open setup.</p></li>
+   <li><b>02</b><h3>Paste your link</h3><p>Add the link to your menu.</p></li>
+   <li><b>03</b><h3>Create a login</h3><p>You're done. Your menu is ready.</p></li>
+  </ol></div>
+ </section>
+ <section class="change">
+  <div class="wrap split pad">
+   <div>
+    <div class="label">One card, any menu</div>
+    <h2>Change your<br>menu <em>anytime.</em></h2>
+    <p>From lunch to dinner, edit the link in your free dashboard. No reprinting.</p>
+    <p class="spec">2.75 × 2.75 in · Glossy acrylic · 3M adhesive back</p>
+   </div>
+   <div class="swap" aria-label="Example lunch and dinner menus"></div>
+  </div>
+ </section>
+ <section id="products" class="wrap pad">
+  <div class="label">Products</div>
+  <h2>Find your <em>match.</em></h2>
+  <div class="grid">
+   <article data-photo="menu"><a href="#AMAZON_MENU_CARD"><img loading="lazy" src="../assets/menu-black.webp" alt="Black"><h3>NFC Menu Card <svg><use href="#arrow"/></svg></h3></a></article>
+   <article data-photo="google"><a href="#AMAZON_GOOGLE_REVIEW_CARD"><img loading="lazy" src="../assets/t/google-black-2-480.webp" alt="Black"><h3>Google Review Card <svg><use href="#arrow"/></svg></h3></a></article>
+   <article data-photo="stand"><a href="#AMAZON_GOOGLE_REVIEW_STAND"><img loading="lazy" src="../assets/stand-black.webp" alt="Black"><h3>Google Review Stand <svg><use href="#arrow"/></svg></h3></a></article>
+   <article><a href="#AMAZON_SOCIAL_MEDIA_CARD"><img loading="lazy" src="../assets/p/social-1-480.webp" alt="Platform designs"><h3>Social Media Card <svg><use href="#arrow"/></svg></h3></a><small class="missing">Black / white photos pending</small></article>
+  </div>
+ </section>
+ <section id="dashboard">
+  <div class="wrap split pad">
+   <div>
+    <div class="label">Free dashboard</div>
+    <h2>See every tap<br>and <em>scan.</em></h2>
+    <p>Check your taps and scans in one place. No subscription. No monthly fee.</p>
+   </div>
+   <div class="panel">
+    <div class="panelhead">Menu activity <small>Example</small></div>
+    <div class="metrics">
+     <div><svg><use href="#waves"/></svg> NFC taps<strong>384</strong></div>
+     <div><svg><use href="#qr"/></svg> QR scans<strong>216</strong></div>
+    </div>
+    <div class="chart" aria-hidden="true"></div>
+   </div>
+  </div>
+ </section>
+ <section class="end pad wrap">
+  <h2>Ready to <em>tap?</em></h2>
+  <a class="button" href="#AMAZON_MENU_CARD">Get yours on Amazon <svg><use href="#arrow"/></svg></a>
+  <p>Sold by NGOODIEZ on Amazon · Prime</p>
+ </section>
+</main>
+</body>
+</html>
