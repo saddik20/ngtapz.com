@@ -74,8 +74,8 @@ if (window.gsap && window.ScrollTrigger) {
 
     const methods = all('.method');
     const switchMode = gsap.timeline({paused:true, defaults:{duration:.5}})
-      .fromTo(methods[1], {opacity:.7}, {opacity:1}, 0)
-      .to(methods[0], {opacity:.7}, 0)
+      .fromTo(methods[1], {opacity:.8}, {opacity:1}, 0)
+      .to(methods[0], {opacity:.8}, 0)
       .to('.tap', {opacity:0, scale:.85}, 0)
       .from('.scan', {opacity:0, scale:1.25}, 0);
     ScrollTrigger.create({trigger:'#how',pin:true,start:'top top',end:'+=85%',
