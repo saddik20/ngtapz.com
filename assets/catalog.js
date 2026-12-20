@@ -52,7 +52,21 @@
        ('buy' = the page's own Buy buttons, 'up' = the "Complete your setup" cards).
        Value: only the maas token from the tag URL, for example 'maas_adg_<32 hex>_afap_abs'.
        Until a tag is added, that link stays a plain Amazon product link. */
-    PAGE_TAGS: {},
+    PAGE_TAGS: {
+      /* main Buy buttons, confirmed by Dave in Amazon Attribution campaign 593102696236031830 on Dec 20, 2026 */
+      'google-review-stands-black|buy|B0HSFWLGN3': 'maas_adg_ACCC97040A251ECCD88BC0C4AF1AA69B_afap_abs', // Black 1 stand
+      'google-review-stands-black|buy|B0HSFR5ZHR': 'maas_adg_EFB8CB8D0170DDC13EC14759DBB5001E_afap_abs', // Black 3 stands
+      'google-review-stands-white|buy|B0HSF6NRH2': 'maas_adg_EB37596708F3857AFE76EF0EC7C97D90_afap_abs', // White 1 stand
+      'google-review-stands-white|buy|B0HSFK9ZMK': 'maas_adg_1CFCAD6C4D39E39DABB3AB7CE501D486_afap_abs', // White 3 stands
+      'menu-cards-black|buy|B0HS8QJDP1': 'maas_adg_02CFAAE2866D56865F6874806808BE1A_afap_abs', // Black 1 card
+      'menu-cards-black|buy|B0HS8V3KSC': 'maas_adg_68CF5B385B5F76A613F85E24E184543E_afap_abs', // Black 3 cards
+      'menu-cards-white|buy|B0HS8Z92MB': 'maas_adg_C717D2CA4D8463E1B66634D35910E868_afap_abs', // White 1 card
+      'menu-cards-white|buy|B0HS936TGW': 'maas_adg_5C2DFD354E2E1D3742CA4C34F16A0F54_afap_abs', // White 3 cards
+      'google-review-cards-black|buy|B0HSTBN3FM': 'maas_adg_DBF34E4F5017768C28FB211CAF55E3FC_afap_abs', // Black and gold 2 cards
+      'google-review-cards-white|buy|B0HSSV88GJ': 'maas_adg_5CA3D14D44C896CDDF39F1759EC49DBB_afap_abs', // White 2 cards
+      'social-media-cards|buy|B0HT2QV2NT': 'maas_adg_3586CF22992984E51B9C1FC8B7DF96D1_afap_abs', // 4 cards
+      'social-media-cards|buy|B0HT32VP9Q': 'maas_adg_C2FC0A27E1B82BE87769C5E6C15B3810_afap_abs' // 6 cards incl. 2 Google
+    },
     tagged: function (asin, page, slot) {
       var t = asin && page && this.PAGE_TAGS[page + '|' + slot + '|' + asin];
       if (!t || !/^maas_adg_[0-9A-F]{32}_afap_abs$/.test(t)) return this.url(asin);
