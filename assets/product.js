@@ -3,6 +3,7 @@
   var CAT = window.NG_CATALOG;
   var root = document.querySelector('[data-product]');
   var kind = root.dataset.product;
+  var page = (location.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/) || [])[1];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* header */
@@ -55,7 +56,7 @@
   }
   function render(fromUser) {
     var r = CAT.pick(kind, state);
-    buys.forEach(function (b) { b.href = CAT.url(r.asin); });
+    buys.forEach(function (b) { b.href = CAT.tagged(r.asin, page, 'buy'); });
     if (label) label.textContent = r.p;
     if (barPick) barPick.textContent = root.dataset.name + ' · ' + (state.finish ? r.p.replace(/^[^,]+, /, '') : r.p);
     // the other color keeps the pack they picked
@@ -90,7 +91,7 @@
     if (d.finish) s.finish = d.finish;
     if (d.pack) s.pack = d.pack;
     if (d.set) s.set = d.set;
-    a.href = CAT.url(CAT.pick(d.kind, s).asin);
+    a.href = CAT.tagged(CAT.pick(d.kind, s).asin, page, 'up');
   });
   // the main picture comes first, unless the link picked another pack or set
   var fi = chosen ? pickIndex() : -1;

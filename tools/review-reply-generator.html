@@ -6,7 +6,7 @@
 <title>Review Reply Generator | NGTAPZ Tools</title>
 <link rel="canonical" href="https://ngtapz.com/tools/review-reply-generator">
 <meta name="description" content="Paste a Google review, pick a tone, get a professional owner reply you can post in seconds.">
-<link rel="stylesheet" href="/assets/tools.css?v=2">
+<link rel="stylesheet" href="/assets/tools.css?v=3">
 <link rel="stylesheet" href="/assets/site-head.css?v=3">
 </head>
 <body class="t-reply">
@@ -82,6 +82,8 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
       <div class="ai-note">AI-generated — read it over and edit before you post.</div>
     </div>
 
+    <p class="next-step" id="replyNext" hidden>Answering a one- or two-star review? <a href="/blog/how-to-respond-to-a-one-star-google-review/">Read the four-part reply and what to avoid</a> before you post.</p>
+
   </div>
 
   <div class="cta-strip">
@@ -104,6 +106,7 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
   const generateBtn = document.getElementById('generateBtn');
   const errorMsg = document.getElementById('errorMsg');
   const replyOutput = document.getElementById('replyOutput');
+  const replyNext = document.getElementById('replyNext');
   const replyText = document.getElementById('replyText');
   const copyBtn = document.getElementById('copyBtn');
 
@@ -125,6 +128,7 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
   generateBtn.addEventListener('click', async () => {
     errorMsg.classList.remove('show');
     replyOutput.classList.remove('show');
+    replyNext.hidden = true;
 
     const review = reviewText.value.trim();
     if (!review) {
@@ -155,6 +159,7 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
 
       replyText.textContent = data.reply;
       replyOutput.classList.add('show');
+      replyNext.hidden = selectedStars > 2;
 
     } catch (err) {
       errorMsg.textContent = err.message || 'Something went wrong. Try again.';

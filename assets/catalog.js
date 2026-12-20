@@ -46,6 +46,17 @@
       var q = kind === 'social' ? (s.set ? '?set=' + s.set : '') : (s.pack ? '?pack=' + s.pack : '');
       return '/products/' + slug + '/' + q;
     },
-    url: function (asin) { return asin ? 'https://www.amazon.com/dp/' + asin : this.STORE; }
+    url: function (asin) { return asin ? 'https://www.amazon.com/dp/' + asin : this.STORE; },
+    /* Amazon Attribution tags for the Buy links on the product pages, created by the team in
+       Amazon Attribution (never ad tags, never made up). Key: page slug + '|buy|' or '|up|' + ASIN
+       ('buy' = the page's own Buy buttons, 'up' = the "Complete your setup" cards).
+       Value: only the maas token from the tag URL, for example 'maas_adg_<32 hex>_afap_abs'.
+       Until a tag is added, that link stays a plain Amazon product link. */
+    PAGE_TAGS: {},
+    tagged: function (asin, page, slot) {
+      var t = asin && page && this.PAGE_TAGS[page + '|' + slot + '|' + asin];
+      if (!t || !/^maas_adg_[0-9A-F]{32}_afap_abs$/.test(t)) return this.url(asin);
+      return 'https://www.amazon.com/dp/' + asin + '?maas=' + t + '&ref_=aa_maas&tag=maas';
+    }
   };
 })();
