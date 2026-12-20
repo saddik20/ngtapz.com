@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://ngtapz.com/tools/business-audit">
 <meta name="description" content="Search your business to get an instant grade across reviews, category, hours, photos, and contact info.">
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVxRJPP30A4Z7FhZ9XockOuuG5YaGC-1c&libraries=places&callback=ngzInitAudit" defer></script>
-<link rel="stylesheet" href="/assets/tools.css?v=2">
+<link rel="stylesheet" href="/assets/tools.css?v=3">
 <link rel="stylesheet" href="/assets/site-head.css?v=3">
 </head>
 <body class="t-audit">
@@ -56,12 +56,14 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
       <div class="score-label" id="scoreLabel">—</div>
     </div>
 
+    <p class="next-step" id="auditNext" hidden>Review volume has the most room to grow. <a href="/blog/get-more-google-reviews/#day-1-check-your-profile-and-get-your-free-review-link">Get your free review link and a 7-day routine for inviting every customer</a>.</p>
+
     <div class="factor-list" id="factorList"></div>
   </div>
 
   <div class="cta-strip">
     <h3>Fix your review volume in one tap</h3>
-    <p>An NGTAPZ card sends every happy customer straight to your review page — no searching, no typing.</p>
+    <p>Give customers an easy way to leave a Google review. An NGOODIEZ card opens your Google review page with one tap — no searching, no typing.</p>
     <a href="/#products" class="cta-btn">See the cards</a>
   </div>
 
@@ -125,6 +127,7 @@ try{if(localStorage.getItem("nfc_token"))document.getElementById("authLink").tex
     else if (reviewCount >= 25) { score += 15; volStatus = 'ok'; volNote = 'Building steadily — more reviews will stabilize your rating.'; }
     else { score += 5; volStatus = 'poor'; volNote = 'Low volume means each new review swings your rating a lot.'; }
     factors.push({ title: 'Review volume', detail: reviewCount.toLocaleString() + ' reviews', status: volStatus, note: volNote });
+    document.getElementById('auditNext').hidden = volStatus === 'strong';
 
     // Star rating (0-20 pts)
     const rating = place.rating || 0;
