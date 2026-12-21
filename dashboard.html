@@ -1269,6 +1269,13 @@ body.ngt-selecting .ngt-selectbar{display:flex}
 .ngt-deskqr{width:72px;height:72px;flex:none;background:#fff;border-radius:8px;padding:4px;box-sizing:border-box}
 .ngt-deskqr img,.ngt-deskqr canvas{width:64px!important;height:64px!important}
 .ngt-big-code{font-size:1.4rem!important;letter-spacing:.12em;font-family:'SF Mono',Monaco,monospace!important;min-height:58px}
+/* Your Cards: buttons get their own row so Rename, Move to, Edit and Test all fit (round 5) */
+.card-list-item{flex-wrap:wrap;gap:10px}
+.card-list-actions{width:100%;display:flex;gap:8px}
+.card-list-actions .card-mini-btn{flex:1}
+@media (min-width:1401px){.main-grid{grid-template-columns:1fr 460px}}
+@media (min-width:1201px) and (max-width:1400px){.main-grid{grid-template-columns:1fr 420px}}
+.ngt-chart-select{min-height:38px;max-width:220px;border-radius:999px;border:1.5px solid #E3E3E8;background:#fff;padding:0 12px;font:600 .85rem 'Plus Jakarta Sans',sans-serif;color:#1D1D1F;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1657,6 +1664,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   var ngzByDateData = {}; // stashed so period buttons can re-render without refetching
+  window.ngtChartFor = function (cardId) {
+    var src = window.ngtAllByDate || {};
+    if (cardId) { var c = (window.ngtCards || []).filter(function (x) { return x.cardId === cardId; })[0]; src = (c && c.stats && c.stats.byDate) || {}; }
+    ngzByDateData = src;
+    var act = document.querySelector('.period-btn.active'); var days = act ? act.getAttribute('data-days') : '30';
+    if (days === 'custom') document.getElementById('applyCustomRange').click(); else renderScansChart(ngzByDateData, parseInt(days, 10));
+  };
 
   function renderDashboard(data) {
     document.getElementById('loadingState').classList.add('hidden');
@@ -1679,6 +1693,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Charts
     ngzByDateData = data.aggregatedStats.byDate || {};
+    window.ngtAllByDate = ngzByDateData;
     renderScansChart(ngzByDateData, 30);
     renderDevicesChart(data.aggregatedStats.byDevice);
     renderLocationsChart(data.aggregatedStats.byCountry);
@@ -2307,9 +2322,34 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtSelectBtn').addEventListener('click', startSelect);
   }
 
+  // Scans over time: pick one card or all cards
+  function chartPicker() {
+    var canvas = document.getElementById('scansChart');
+    if (!canvas || !window.ngtChartFor) return;
+    var header = canvas.closest('.chart-card') && canvas.closest('.chart-card').querySelector('.chart-header');
+    if (!header) return;
+    var sel = $('ngtChartCard');
+    if (!sel) {
+      sel = document.createElement('select');
+      sel.id = 'ngtChartCard'; sel.className = 'ngt-chart-select';
+      sel.setAttribute('aria-label', 'Show scans for');
+      var period = header.querySelector('.chart-period');
+      header.insertBefore(sel, period || null);
+      sel.addEventListener('change', function () { window.ngtChartFor(sel.value); });
+    }
+    var keep = sel.value;
+    var names = { google: 'Google Review', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', snapchat: 'Snapchat', menu: 'Digital Menu', other: 'Custom Link' };
+    sel.innerHTML = '<option value="">All cards</option>' + cards().map(function (c) {
+      var label = (c.name || names[c.platform] || 'Card') + ' · ' + c.cardId;
+      return '<option value="' + ngtEsc(c.cardId) + '">' + ngtEsc(label) + '</option>';
+    }).join('');
+    if (keep && cardById(keep)) { sel.value = keep; window.ngtChartFor(keep); }
+  }
+
   // Called by the dashboard after it draws the card list
   window.ngtAfterRender = function () {
     addButtons();
+    chartPicker();
     var tools = $('ngtTools');
     if (tools) tools.style.display = cards().length ? 'flex' : 'none';
     document.querySelectorAll('.ngt-check[data-card]').forEach(function (cb) {
