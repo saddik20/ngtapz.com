@@ -2367,7 +2367,8 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="ngz-modal-box">
     <h3>Forgot which email you used?</h3>
     <p class="ngt-hint">Type the code printed under the QR on one of your cards. We'll show part of the email that card is set up with.</p>
-    <label class="ngz-modal-label" for="ngtHintCode">Card code</label>
+    <div class="ngt-codehelp"><label class="ngz-modal-label" for="ngtHintCode">Card code</label><button type="button" class="ngt-helpbtn" id="ngtHintHelpBtn" aria-expanded="false">Where&#39;s my code?</button></div>
+    <div class="ngt-helpbox" id="ngtHintHelpBox" style="display:none"><div class="ngt-helpcard"><div class="ngt-helpqr" id="ngtHintHelpQr"></div><div class="ngt-helpcode">A1B2C3</div></div><p class="ngt-hint" style="margin:0;text-align:center">Look right under the QR code on the card. It&#39;s a 6-character code like this example.</p></div>
     <input type="text" id="ngtHintCode" class="ngz-modal-input" placeholder="e.g. A1B2C3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase">
     <div id="ngtHintMsg"></div>
     <div class="ngz-modal-actions">
@@ -2776,6 +2777,14 @@ document.addEventListener('DOMContentLoaded', function() {
     renderItems();
   }
   $('ngtAnotherBtn').addEventListener('click', showNext);
+  if ($('ngtHintHelpBtn')) $('ngtHintHelpBtn').addEventListener('click', function () {
+    var box = $('ngtHintHelpBox'), show = box.style.display === 'none';
+    box.style.display = show ? 'flex' : 'none';
+    this.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show && window.QRCode && !$('ngtHintHelpQr').firstChild) {
+      try { new QRCode($('ngtHintHelpQr'), { text: 'https://www.ngtapz.com', width: 110, height: 110 }); } catch (e) {}
+    }
+  });
   $('ngtHelpBtn').addEventListener('click', function () {
     var box = $('ngtHelpBox'), show = box.style.display === 'none';
     box.style.display = show ? 'flex' : 'none';
