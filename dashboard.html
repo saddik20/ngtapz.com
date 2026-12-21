@@ -1276,6 +1276,29 @@ body.ngt-selecting .ngt-selectbar{display:flex}
 @media (min-width:1401px){.main-grid{grid-template-columns:1fr 460px}}
 @media (min-width:1201px) and (max-width:1400px){.main-grid{grid-template-columns:1fr 420px}}
 .ngt-chart-select{min-height:38px;max-width:220px;border-radius:999px;border:1.5px solid #E3E3E8;background:#fff;padding:0 12px;font:600 .85rem 'Plus Jakarta Sans',sans-serif;color:#1D1D1F;cursor:pointer}
+
+/* Computer: Add a card panel on top, a clear line, then Added so far as clean rows */
+.ngt-desk-box{max-width:720px}
+.ngt-addpanel{background:#F5F5F7;border-radius:16px;padding:18px 18px 8px;margin:12px 0 10px;text-align:left}
+.ngt-addpanel h3{margin:0 0 2px}
+.ngt-addpanel .ngt-hint{margin:0 0 12px}
+.ngt-addpanel .ngz-modal-input{background:#fff}
+.ngt-addpanel .ngt-row{margin-top:8px}
+.ngt-addpanel .ngt-row .ngt-small-btn{min-height:58px;padding:0 22px}
+.ngt-phoneline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.82rem;color:#6E6E73;margin:0 0 4px}
+.ngt-linkish{background:none;border:0;padding:0;color:#237A40;font:700 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:underline}
+.ngt-phoneline .ngt-deskqr{flex-basis:100%;max-width:72px}
+.ngt-divider{height:1px;background:#E5E5EA;margin:16px 0 14px}
+.ngt-rows{gap:6px}
+.ngt-rows .ngt-item{display:grid;grid-template-columns:92px 1fr 300px;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #E5E5EA}
+.ngt-rows .ngt-item.no{display:block;border-color:#F5C6C2}
+.ngt-rows .ngt-item-head{flex-direction:column;align-items:flex-start;gap:0}
+.ngt-rows .ngt-item-head .ngt-saved:empty{display:none}
+.ngt-rows .ngt-item .ngz-modal-input{background:#F5F5F7;padding:9px 12px}
+.ngt-rows .ngt-seg button{min-height:34px;font-size:.75rem;white-space:nowrap}
+.ngt-rows .ngt-item.ngt-new{border-color:#2E9D52;background:#F3FAF5;animation:ngtPop .3s ease-out}
+.ngt-desk-box .ngz-modal-actions{position:sticky;bottom:-32px;background:#fff;padding:12px 0 0;margin-bottom:-8px}
+@media (max-width:640px){.ngt-rows .ngt-item{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2440,7 +2463,7 @@ document.addEventListener('DOMContentLoaded', function() {
     renderItems();
   }
   function renderItems() {
-    $('ngtAddedTitle').textContent = 'Added this time (' + mode.added.length + ')';
+    $('ngtAddedTitle').textContent = 'Added so far (' + mode.added.length + ')';
     var list = $('ngtAddedList');
     var focused = document.activeElement && list.contains(document.activeElement) ? document.activeElement.getAttribute('data-iname') : null;
     var others = mode.added.filter(function (c) { return !(current && current.status === 'added' && current.cardId === c); });
@@ -2456,7 +2479,7 @@ document.addEventListener('DOMContentLoaded', function() {
     list.setAttribute('data-key', key);
     list.innerHTML = others.map(function (c) {
       var i = infoOf(c);
-      return '<div class="ngt-item"><div class="ngt-item-head"><b>' + ngtEsc(c) + '</b><span class="ngt-saved" data-saved="' + ngtEsc(c) + '"></span></div>' +
+      return '<div class="ngt-item' + (isDesktop && c === lastNew ? ' ngt-new' : '') + '"><div class="ngt-item-head"><b>' + ngtEsc(c) + '</b><span class="ngt-saved" data-saved="' + ngtEsc(c) + '"></span></div>' +
         '<input type="text" class="ngz-modal-input" maxlength="40" placeholder="Name, e.g. Table 1" aria-label="Name for card ' + ngtEsc(c) + '" data-iname="' + ngtEsc(c) + '" value="' + ngtEsc(i.name) + '">' +
         segHtml(c, i.cardType) + '</div>';
     }).join('') + mode.blocked.map(function (c) {
@@ -2465,7 +2488,60 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!mode.added.length && !mode.blocked.length) list.innerHTML = '<p class="ngt-hint">No cards yet</p>';
     if (focused) { var f = list.querySelector('[data-iname="' + focused + '"]'); if (f) f.focus(); }
   }
+  // On a computer: no big check screen. A short line in the Add a card panel says
+  // what happened, and the new card shows at the top of Added so far.
+  var lastNew = null;
+  function deskResult(r) {
+    current = null;
+    var c = ngtEsc(r.cardId || ''), m;
+    if (r.status === 'added') {
+      lastNew = r.cardId;
+      var linked = mode.sameLink && mode.destinationUrl;
+      m = '<div class="ngt-msg ok">' + c + ' added' + (linked ? ' and activated. It opens ' + ngtEsc(mode.destinationUrl) + '.' : '. It has no link yet.') + ' You can name it below.</div>';
+    } else if (r.status === 'already_yours') {
+      m = '<div class="ngt-msg info">' + c + ' is already in your list. Nothing changed.</div>';
+    } else if (r.status === 'other_account') {
+      m = '<div class="ngt-msg warn">' + c + ' belongs to another account, so it wasn\'t added.</div>';
+    } else {
+      m = '<div class="ngt-msg warn">Code ' + c + ' wasn\'t found. Check the code printed under the QR.</div>';
+    }
+    $('ngtAddMsg').innerHTML = m;
+    $('ngtAddResult').style.display = 'none';
+    $('ngtAddedList').removeAttribute('data-key');
+    renderItems();
+  }
+  var deskReady = false;
+  function setupDesk() {
+    if (deskReady) return;
+    deskReady = true;
+    var box = $('ngtAddingOverlay').querySelector('.ngz-modal-box');
+    box.classList.add('ngt-desk-box');
+    var panel = document.createElement('div');
+    panel.className = 'ngt-addpanel';
+    panel.innerHTML = '<h3>Add a card</h3><p class="ngt-hint">Type the code printed under the QR and press Enter. You can paste a list of codes too.</p>';
+    [box.querySelector('.ngt-codehelp'), $('ngtHelpBox'), $('ngtTypeCode').parentNode, $('ngtAddMsg')].forEach(function (el) { if (el) panel.appendChild(el); });
+    var phone = document.createElement('div');
+    phone.className = 'ngt-phoneline';
+    phone.innerHTML = '<span>On a phone? You can just tap each card.</span> <button type="button" class="ngt-linkish" id="ngtPhoneQrBtn" aria-expanded="false">Open on my phone</button><div class="ngt-deskqr" id="ngtPhoneQr" style="display:none"></div>';
+    box.insertBefore(panel, $('ngtAddResult'));
+    box.insertBefore(phone, $('ngtAddResult'));
+    var line = document.createElement('div');
+    line.className = 'ngt-divider';
+    box.insertBefore(line, $('ngtAddedTitle'));
+    $('ngtAddedList').classList.add('ngt-rows');
+    $('ngtDesk').style.display = 'none';
+    $('ngtPhoneQrBtn').addEventListener('click', function () {
+      var q = $('ngtPhoneQr'), show = q.style.display === 'none';
+      q.style.display = show ? 'block' : 'none';
+      this.setAttribute('aria-expanded', show ? 'true' : 'false');
+      this.textContent = show ? 'Hide QR' : 'Open on my phone';
+      if (show && window.QRCode && !q.firstChild) {
+        try { new QRCode(q, { text: 'https://www.ngtapz.com/dashboard.html', width: 64, height: 64 }); } catch (e) {}
+      }
+    });
+  }
   function showResult(r) {
+    if (isDesktop) { deskResult(r); return; }
     current = r;
     var box = $('ngtAddResult'), h;
     if (r.status === 'added') {
@@ -2547,12 +2623,9 @@ document.addEventListener('DOMContentLoaded', function() {
     showNext();
     $('ngtNfcBtn').style.display = ('NDEFReader' in window) ? 'block' : 'none';
     if (isDesktop) {
-      $('ngtDesk').style.display = 'block';
+      setupDesk();
       $('ngtTypeCode').classList.add('ngt-big-code');
       var lbl = document.querySelector('label[for="ngtTypeCode"]'); if (lbl) lbl.textContent = 'Card code';
-      if (window.QRCode && !$('ngtDeskQr').firstChild) {
-        try { new QRCode($('ngtDeskQr'), { text: 'https://www.ngtapz.com/dashboard.html', width: 64, height: 64 }); } catch (e) {}
-      }
     }
     open('ngtAddingOverlay');
     if (isDesktop) setTimeout(function () { $('ngtTypeCode').focus(); }, 100);
@@ -2607,7 +2680,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (lastAdded) showResult(lastAdded);
         var parts = [counts.added + plural(counts.added, ' card added', ' cards added')];
         if (counts.already_yours) parts.push(counts.already_yours + ' already in your list');
-        if (counts.other_account) parts.push(counts.other_account + ' belong to another account');
+        if (counts.other_account) parts.push(counts.other_account + plural(counts.other_account, ' belongs to another account', ' belong to another account'));
         if (counts.not_found) parts.push(counts.not_found + ' not found: ' + missing.join(', '));
         $('ngtAddMsg').innerHTML = '<div class="ngt-msg ' + (counts.not_found || counts.other_account ? 'warn' : 'ok') + '">' + ngtEsc(parts.join('. ') + '.') + '</div>';
         $('ngtTypeCode').focus();
