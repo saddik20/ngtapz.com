@@ -1314,6 +1314,14 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 .ngt-folders button span{display:inline-block;margin-left:4px;font-weight:600;opacity:.7}
 .ngt-fill{background:#F5F5F7;border-radius:14px;padding:12px;margin:0 0 12px}
 .ngt-fill .ngz-modal-input{margin-bottom:0;background:#fff}
+/* Add more cards: two big side-by-side choices */
+.ngt-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+.ngt-bigchoice{position:relative;flex-direction:column;gap:4px;margin:0;padding:16px 14px 14px;min-height:118px}
+.ngt-bigchoice input{position:absolute;top:12px;right:12px;margin:0}
+.ngt-bigchoice b{padding-right:24px;font-size:1rem;line-height:1.3}
+.ngt-bigchoice span{margin-top:2px}
+.ngt-later-note{background:#FFF8EC;color:#7A4B00;border-radius:12px;padding:12px 14px;font-size:.85rem;line-height:1.45;margin:0 0 10px}
+@media (max-width:360px){.ngt-choices{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2186,15 +2194,17 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="ngz-modal-overlay" id="ngtStartOverlay">
   <div class="ngz-modal-box ngt-box-scroll">
     <h3>Add more cards</h3>
-    <p class="ngt-hint">First pick the link for your new cards. Then you tap each card on this phone, and each one is added to your account right away.</p>
-    <p class="ngz-modal-label" style="margin-top:8px">Same link for all new cards?</p>
-    <label class="ngt-choice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><div><b>Yes, same link</b><span>Every new card opens the link below.</span></div></label>
+    <p class="ngt-hint">First choose how your new cards get their link. Then you tap each card on this phone, and each one is added to your account right away.</p>
+    <div class="ngt-choices">
+      <label class="ngt-choice ngt-bigchoice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><b>All cards open the same link</b><span>Every new card opens one page, like your menu.</span></label>
+      <label class="ngt-choice ngt-bigchoice" id="ngtChoiceLater"><input type="radio" name="ngtLinkChoice" value="later"><b>Set each card's link later</b><span>Give each card its own page from Your Cards.</span></label>
+    </div>
     <div id="ngtSameWrap">
       <label class="ngz-modal-label" for="ngtStartLink">Link for all new cards</label>
       <input type="url" id="ngtStartLink" class="ngz-modal-input" placeholder="https://your-link.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
       <p class="ngt-hint">Filled in from your latest card. Change it if these cards should open a different page.</p>
     </div>
-    <label class="ngt-choice" id="ngtChoiceLater"><input type="radio" name="ngtLinkChoice" value="later"><div><b>I'll set each one later</b><span>Cards are added with no link. Set each one from Your Cards.</span></div></label>
+    <div id="ngtLaterWrap" class="ngt-later-note" style="display:none">Until you add a link, a card opens nothing for your customers. Tapping it shows our card setup page, and no one else can take the card.</div>
     <p class="ngz-modal-error" id="ngtStartError"></p>
     <div class="ngz-modal-actions">
       <button class="ngz-modal-save" id="ngtStartBtn">Start adding</button>
@@ -2470,13 +2480,14 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtChoiceSame').querySelector('input').checked = same;
     $('ngtChoiceLater').querySelector('input').checked = !same;
     $('ngtSameWrap').style.display = same ? 'block' : 'none';
+    $('ngtLaterWrap').style.display = same ? 'none' : 'block';
   }
   function openStart() {
     var ref = latestLinkCard();
     $('ngtStartLink').value = ref ? ref.destinationUrl : '';
     $('ngtStartError').textContent = '';
     setChoice(true);
-    if (isDesktop) document.querySelector('#ngtStartOverlay .ngt-hint').textContent = 'First pick the link for your new cards. On the next screen you type or paste each card\'s code, and each one is added to your account right away.';
+    if (isDesktop) document.querySelector('#ngtStartOverlay .ngt-hint').textContent = 'First choose how your new cards get their link. On the next screen you type or paste each card\'s code, and each one is added to your account right away.';
     open('ngtStartOverlay');
   }
   $('ngtChoiceSame').addEventListener('click', function () { setChoice(true); });
