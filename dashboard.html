@@ -1218,6 +1218,36 @@ body.ngt-selecting .ngt-selectbar{display:flex}
 .ngt-box-wide{max-width:520px}
 .ngt-box-scroll{max-height:90vh;overflow-y:auto}
 @media (max-width:768px){.ngz-modal-box{padding:24px 18px}.ngt-name-row{grid-template-columns:76px 1fr}}
+.ngt-result{text-align:center;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.ngt-bigcheck{width:72px;height:72px;border-radius:50%;background:#2E9D52;margin:0 auto;display:flex;align-items:center;justify-content:center;animation:ngtPop .35s ease-out}
+.ngt-bigcheck svg{width:38px;height:38px}
+.ngt-bigcheck.warn{background:#D93025}.ngt-bigcheck.info{background:#8E8E93}
+@keyframes ngtPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.ngt-result h3{margin:0}
+.ngt-result p{margin:0;font-size:.9rem;color:#3A3A3C;line-height:1.45;word-break:break-word}
+.ngt-codebox{display:flex;align-items:center;gap:12px;background:#F5F5F7;border-radius:14px;padding:10px;text-align:left}
+.ngt-qr{width:88px;height:88px;flex:none;background:#fff;border-radius:10px;padding:6px;display:flex;align-items:center;justify-content:center}
+.ngt-qr img,.ngt-qr canvas{width:76px!important;height:76px!important}
+.ngt-code{font-family:'SF Mono',Monaco,monospace;font-weight:700;font-size:1.15rem;letter-spacing:.06em}
+.ngt-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ngt-seg button{min-height:38px;border-radius:10px;border:1.5px solid #D2D2D7;background:#fff;font:700 .8rem 'Plus Jakarta Sans',sans-serif;color:#1D1D1F;cursor:pointer;padding:0 4px}
+.ngt-seg button.on{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+.ngt-seg-big button{min-height:48px;font-size:.9rem}
+.ngt-items{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
+.ngt-item{background:#F5F5F7;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ngt-item.no{background:#FEF3F2;color:#9A1B12;font-weight:700;font-size:.85rem}
+.ngt-item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ngt-item-head b{font-family:'SF Mono',Monaco,monospace;letter-spacing:.04em}
+.ngt-item .ngz-modal-input{margin-bottom:0;padding:10px 12px;background:#fff}
+.ngt-saved{font-size:.75rem;color:#237A40;min-height:14px}
+.ngt-anim{height:140px;position:relative;margin:4px auto 0;width:200px}
+.ngt-phone{position:absolute;left:58px;top:4px;width:80px;height:132px;border-radius:18px;background:#1D1D1F;box-shadow:inset 0 0 0 4px #3A3A3C}
+.ngt-phone:after{content:'';position:absolute;left:28px;top:8px;width:24px;height:6px;border-radius:4px;background:#48484A}
+.ngt-ncard{position:absolute;top:12px;width:66px;height:44px;border-radius:8px;background:linear-gradient(135deg,#2E9D52,#1B5E31);box-shadow:0 8px 18px -8px rgba(0,0,0,.5);animation:ngtSlide 2.2s ease-in-out infinite}
+@keyframes ngtSlide{0%{left:170px;opacity:0;transform:rotate(8deg)}25%{opacity:1}55%,75%{left:65px;transform:rotate(0)}100%{left:65px;opacity:0}}
+.ngt-wave{position:absolute;left:82px;top:-6px;width:32px;height:32px;border-radius:50%;border:3px solid #2E9D52;opacity:0;animation:ngtWave 2.2s ease-out infinite}
+@keyframes ngtWave{0%,55%{opacity:0;transform:scale(.5)}70%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.ngt-nfc-btn{display:block;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -1826,6 +1856,8 @@ document.addEventListener('DOMContentLoaded', function() {
       groups[type].cards.push(card);
       groups[type].scans += card.scans || 0;
     });
+    // Newest cards first inside each type
+    Object.keys(groups).forEach(function(t) { groups[t].cards.sort(function(a, b) { return String(b.setupDate || '').localeCompare(String(a.setupDate || '')); }); });
     
     container.innerHTML = '';
     
@@ -1870,6 +1902,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 '</div>' +
                 '<div class="card-list-actions">' +
                   '<button class="card-mini-btn secondary" onclick="event.stopPropagation(); window.ngtOpenRename(\'' + card.cardId + '\')">Rename</button>' +
+                  '<button class="card-mini-btn secondary" onclick="event.stopPropagation(); window.ngtOpenMove(\'' + card.cardId + '\')">Move to</button>' +
                   '<button class="card-mini-btn secondary" onclick="event.stopPropagation(); window.ngzOpenEdit(\'' + card.cardId + '\', \'' + safeUrl + '\', \'' + (card.platform || '') + '\')">Edit</button>' +
                   '<button class="card-mini-btn primary" onclick="event.stopPropagation(); window.open(\'' + card.destinationUrl + '\', \'_blank\')">Test</button>' +
                 '</div>' +
@@ -2062,6 +2095,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <!-- ===== Bulk adding, card names, change link for several (Dec 2026) ===== -->
 <div class="ngt-toast" id="ngtToast" role="status"></div>
@@ -2070,6 +2104,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <label><input type="checkbox" id="ngtSelectAll" class="ngt-check"> Select all</label>
   <span class="ngt-count" id="ngtSelCount">0 selected</span>
   <button class="ngt-go" id="ngtSelChange" disabled>Change link</button>
+  <button class="ngt-go" id="ngtSelMove" disabled>Move to</button>
   <button class="ngt-cancel" id="ngtSelCancel">Cancel</button>
 </div>
 
@@ -2077,7 +2112,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="ngz-modal-overlay" id="ngtStartOverlay">
   <div class="ngz-modal-box ngt-box-scroll">
     <h3>Add more cards</h3>
-    <p class="ngt-hint">Tap or scan each new card with this phone, one after another. Each one is added to your account and shows its code.</p>
+    <p class="ngt-hint">Tap each new card on this phone, one after another. Each one is added to your account right away, and you can name it on the same screen.</p>
     <p class="ngz-modal-label" style="margin-top:8px">Same link for all new cards?</p>
     <label class="ngt-choice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><div><b>Yes, same link</b><span>Every new card opens the link below.</span></div></label>
     <div id="ngtSameWrap">
@@ -2096,19 +2131,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Adding mode -->
 <div class="ngz-modal-overlay" id="ngtAddingOverlay">
-  <div class="ngz-modal-box ngt-box-scroll">
+  <div class="ngz-modal-box ngt-box-wide ngt-box-scroll">
     <span class="ngt-pill" id="ngtAddingPill">Adding mode is on</span>
-    <h3>Tap or scan your next card</h3>
-    <p class="ngt-hint">Hold each card to the top of this phone, or scan its QR code. Each card opens a page that shows its code and adds it here.</p>
-    <div id="ngtAddMsg"></div>
+    <div id="ngtAddResult" class="ngt-result" style="display:none"></div>
+    <div id="ngtAddNext">
+      <div class="ngt-anim" aria-hidden="true"><div class="ngt-phone"></div><div class="ngt-ncard"></div><div class="ngt-wave"></div></div>
+      <h3 style="text-align:center">Tap your next card</h3>
+      <p class="ngt-hint" style="text-align:center">Hold the card flat against the top back of your phone until it opens.</p>
+      <button class="ngt-small-btn ngt-nfc-btn" id="ngtNfcBtn" type="button" style="display:none">Read cards on this screen</button>
+      <p class="ngt-hint" id="ngtNfcNote" style="display:none;text-align:center">This phone reads cards right here. Keep this screen open.</p>
+    </div>
     <label class="ngz-modal-label" for="ngtTypeCode">Or type the code printed under the QR</label>
     <div class="ngt-row">
       <input type="text" id="ngtTypeCode" class="ngz-modal-input" placeholder="e.g. A1B2C3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase">
       <button class="ngt-small-btn" id="ngtTypeBtn">Add</button>
     </div>
+    <div id="ngtAddMsg"></div>
     <p class="ngz-modal-label" style="margin-top:16px" id="ngtAddedTitle">Added this time (0)</p>
-    <ul class="ngt-list" id="ngtAddedList"></ul>
+    <div class="ngt-items" id="ngtAddedList"></div>
     <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtAnotherBtn" style="display:none">Add another card</button>
       <button class="ngz-modal-save" id="ngtDoneBtn">Done</button>
     </div>
   </div>
@@ -2160,6 +2202,24 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
+<!-- Move cards to another type -->
+<div class="ngz-modal-overlay" id="ngtMoveOverlay">
+  <div class="ngz-modal-box">
+    <h3 id="ngtMoveTitle">Move card</h3>
+    <p class="ngt-hint" id="ngtMoveHint">Pick where this card belongs.</p>
+    <div class="ngt-seg ngt-seg-big" id="ngtMoveSeg">
+      <button type="button" data-move="social">Social</button>
+      <button type="button" data-move="menu">Menu</button>
+      <button type="button" data-move="review">Google review</button>
+    </div>
+    <p class="ngz-modal-error" id="ngtMoveError"></p>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtMoveSave">Move</button>
+      <button class="ngz-modal-cancel" id="ngtMoveCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== Bulk adding, card names, change link for several (Dec 2026) ===== */
 (function () {
@@ -2168,7 +2228,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var selected = {};
   var pollTimer = null;
   var namesFor = [];
-  var pendingNames = null;
 
   window.ngtEsc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -2238,7 +2297,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     if (selecting) expandAll();
     updateSelectBar();
-    if (pendingNames) { var ids = pendingNames; pendingNames = null; openNames(ids, true); }
   };
 
   // ---------- Add more cards ----------
@@ -2281,20 +2339,134 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   });
 
+  var TYPES = [['social', 'Social'], ['menu', 'Menu'], ['review', 'Google review']];
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  var mode = { active: false, added: [], blocked: [], info: {} };
+  var current = null;
+  var seen = null;
+  function infoOf(code) { return (mode.info && mode.info[code]) || { name: '', cardType: 'social' }; }
+  function segHtml(code, type) {
+    return '<div class="ngt-seg" data-seg="' + ngtEsc(code) + '">' + TYPES.map(function (t) {
+      return '<button type="button" data-ctype="' + t[0] + '" class="' + (t[0] === type ? 'on' : '') + '">' + t[1] + '</button>';
+    }).join('') + '</div>';
+  }
   function showMode(m) {
     if (!m || !m.active) {
       $('ngtAddingPill').textContent = 'Adding mode is off';
+      mode.active = false;
       return;
     }
+    mode = m; mode.info = mode.info || {};
     var mins = Math.max(1, Math.round(m.secondsLeft / 60));
     $('ngtAddingPill').textContent = 'Adding mode is on · about ' + mins + ' min left';
-    $('ngtAddedTitle').textContent = 'Added this time (' + m.added.length + ')';
-    var rows = m.added.map(function (c) { return '<li><span>Added</span><b>' + ngtEsc(c) + '</b></li>'; }).join('') +
-      m.blocked.map(function (c) { return '<li class="no"><span>Not added</span><b>' + ngtEsc(c) + '</b></li>'; }).join('');
-    $('ngtAddedList').innerHTML = rows || '<li><span>No cards yet</span></li>';
+    // A card tapped on this phone while this screen is open (Android) shows as the latest result
+    if (seen) {
+      var fresh = m.added.filter(function (c) { return seen.indexOf(c) < 0; });
+      if (fresh.length && (!current || current.cardId !== fresh[0])) showResult({ status: 'added', cardId: fresh[0], position: positionOf(fresh[0]) || '' });
+    }
+    seen = m.added.slice();
+    renderItems();
   }
+  function renderItems() {
+    $('ngtAddedTitle').textContent = 'Added this time (' + mode.added.length + ')';
+    var list = $('ngtAddedList');
+    var focused = document.activeElement && list.contains(document.activeElement) ? document.activeElement.getAttribute('data-iname') : null;
+    var others = mode.added.filter(function (c) { return !(current && current.status === 'added' && current.cardId === c); });
+    // Keep what someone is typing: rebuild only when the list itself changed
+    var key = others.join(',') + '|' + mode.blocked.join(',');
+    if (list.getAttribute('data-key') === key) {
+      others.forEach(function (c) {
+        var seg = list.querySelector('[data-seg="' + c + '"]');
+        if (seg) seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ctype') === infoOf(c).cardType); });
+      });
+      return;
+    }
+    list.setAttribute('data-key', key);
+    list.innerHTML = others.map(function (c) {
+      var i = infoOf(c);
+      return '<div class="ngt-item"><div class="ngt-item-head"><b>' + ngtEsc(c) + '</b><span class="ngt-saved" data-saved="' + ngtEsc(c) + '"></span></div>' +
+        '<input type="text" class="ngz-modal-input" maxlength="40" placeholder="Name, e.g. Table 1" aria-label="Name for card ' + ngtEsc(c) + '" data-iname="' + ngtEsc(c) + '" value="' + ngtEsc(i.name) + '">' +
+        segHtml(c, i.cardType) + '</div>';
+    }).join('') + mode.blocked.map(function (c) {
+      return '<div class="ngt-item no">Not added: ' + ngtEsc(c) + ' belongs to another account</div>';
+    }).join('');
+    if (!mode.added.length && !mode.blocked.length) list.innerHTML = '<p class="ngt-hint">No cards yet</p>';
+    if (focused) { var f = list.querySelector('[data-iname="' + focused + '"]'); if (f) f.focus(); }
+  }
+  function showResult(r) {
+    current = r;
+    var box = $('ngtAddResult'), h;
+    if (r.status === 'added') {
+      var i = infoOf(r.cardId);
+      var linked = mode.sameLink && mode.destinationUrl;
+      h = '<div class="ngt-bigcheck">' + CHECK + '</div><h3>' + (linked ? 'Added and activated, ready to go' : 'Added to your account') + '</h3>' +
+        '<p>' + (linked ? 'Card ' + r.position + ' now opens ' + ngtEsc(mode.destinationUrl) : 'Card ' + r.position + ' has no link yet. You can set it in Your Cards.') + '</p>' +
+        '<div class="ngt-codebox"><div class="ngt-qr" id="ngtQr"></div><div><div class="ngt-hint" style="margin:0">Card code</div><div class="ngt-code">' + ngtEsc(r.cardId) + '</div></div></div>' +
+        '<div style="text-align:left"><label class="ngz-modal-label" for="ngtCurName">Name this card</label>' +
+        '<input type="text" class="ngz-modal-input" id="ngtCurName" maxlength="40" placeholder="e.g. Table ' + r.position + '" data-iname="' + ngtEsc(r.cardId) + '" value="' + ngtEsc(i.name) + '" style="margin-bottom:4px">' +
+        '<div class="ngt-saved" data-saved="' + ngtEsc(r.cardId) + '"></div>' +
+        '<label class="ngz-modal-label">Card type</label>' + segHtml(r.cardId, i.cardType) + '</div>';
+    } else if (r.status === 'already_yours') {
+      h = '<div class="ngt-bigcheck info">' + CHECK + '</div><h3>' + ngtEsc(r.cardId) + ' is already in your list</h3><p>Nothing changed. Tap your next card.</p>';
+    } else if (r.status === 'other_account') {
+      h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>' + ngtEsc(r.cardId) + ' belongs to another account</h3><p>It wasn\'t added. Set it aside and tap your next card.</p>';
+    } else {
+      h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>Code ' + ngtEsc(r.cardId || '') + ' wasn\'t found</h3><p>Check the code printed under the QR and try again.</p>';
+    }
+    box.innerHTML = h; box.style.display = 'flex';
+    $('ngtAddNext').style.display = 'none';
+    $('ngtAnotherBtn').style.display = 'block';
+    if (r.status === 'added' && window.QRCode) {
+      try { new QRCode($('ngtQr'), { text: 'https://go.ngtapz.com/go/' + r.cardId, width: 76, height: 76, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
+    }
+    $('ngtAddedList').removeAttribute('data-key');
+    renderItems();
+    var ov = $('ngtAddingOverlay').querySelector('.ngz-modal-box'); if (ov) ov.scrollTop = 0;
+  }
+  function showNext() {
+    current = null;
+    $('ngtAddResult').style.display = 'none';
+    $('ngtAddNext').style.display = 'block';
+    $('ngtAnotherBtn').style.display = 'none';
+    $('ngtAddMsg').innerHTML = '';
+    $('ngtAddedList').removeAttribute('data-key');
+    renderItems();
+  }
+  $('ngtAnotherBtn').addEventListener('click', showNext);
+  function savedNote(code, txt) {
+    document.querySelectorAll('[data-saved="' + code + '"]').forEach(function (el) { el.textContent = txt; });
+  }
+  function saveName(code, name) {
+    api('/api/rename', { items: [{ cardId: code, name: name }] }).then(function (d) {
+      if (!d.success) { savedNote(code, d.error || 'Could not save'); return; }
+      mode.info[code] = { name: name.trim(), cardType: infoOf(code).cardType };
+      savedNote(code, 'Saved');
+    }).catch(function () { savedNote(code, 'Could not save. Check your connection.'); });
+  }
+  function saveType(code, type) {
+    api('/api/card-type', { cardIds: [code], cardType: type }).then(function (d) {
+      if (!d.success) { savedNote(code, d.error || 'Could not save'); return; }
+      mode.info[code] = { name: infoOf(code).name, cardType: type };
+      savedNote(code, 'Saved');
+    }).catch(function () { savedNote(code, 'Could not save. Check your connection.'); });
+  }
+  $('ngtAddingOverlay').addEventListener('change', function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute('data-iname');
+    if (c) saveName(c, e.target.value);
+  });
+  $('ngtAddingOverlay').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ctype]');
+    if (!b) return;
+    var seg = b.closest('[data-seg]'); var code = seg.getAttribute('data-seg');
+    seg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    saveType(code, b.getAttribute('data-ctype'));
+  });
   function openAdding() {
     $('ngtAddMsg').innerHTML = '';
+    seen = null;
+    showNext();
+    $('ngtNfcBtn').style.display = ('NDEFReader' in window) ? 'block' : 'none';
     open('ngtAddingOverlay');
     poll();
     clearInterval(pollTimer);
@@ -2310,24 +2482,42 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }).catch(function () {});
   }
-  function resultMessage(r) {
-    if (r.status === 'added') return ['ok', 'Card ' + r.position + ' added: ' + r.cardId + '. Tap the next one.'];
-    if (r.status === 'already_yours') return ['info', r.cardId + ' is already in your list.'];
-    if (r.status === 'other_account') return ['warn', r.cardId + " belongs to another account, so it wasn't added."];
-    return ['warn', 'Code ' + (r.cardId || '') + " wasn't found. Check the code under the QR."];
-  }
-  $('ngtTypeBtn').addEventListener('click', function () {
-    var code = $('ngtTypeCode').value.trim().toUpperCase();
+  function addCode(code) {
+    code = String(code || '').trim().toUpperCase();
     if (!code) return;
     api('/api/add-card', { code: code }).then(function (d) {
       if (!d.success) { $('ngtAddMsg').innerHTML = '<div class="ngt-msg warn">' + ngtEsc(d.error || 'Could not add') + '</div>'; return; }
-      var m = resultMessage(d.result);
-      $('ngtAddMsg').innerHTML = '<div class="ngt-msg ' + m[0] + '" role="status">' + ngtEsc(m[1]) + '</div>';
+      $('ngtAddMsg').innerHTML = '';
       $('ngtTypeCode').value = '';
       showMode(d.mode);
+      seen = d.mode.added.slice();
+      showResult(d.result);
     });
+  }
+  $('ngtTypeBtn').addEventListener('click', function () { addCode($('ngtTypeCode').value); });
+  $('ngtTypeCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') addCode($('ngtTypeCode').value); });
+  // Android: read the card right on this screen, so the page never leaves
+  $('ngtNfcBtn').addEventListener('click', function () {
+    try {
+      var reader = new window.NDEFReader();
+      reader.scan().then(function () {
+        $('ngtNfcBtn').style.display = 'none';
+        $('ngtNfcNote').style.display = 'block';
+      }).catch(function () {});
+      reader.onreading = function (ev) {
+        var code = null;
+        (ev.message.records || []).forEach(function (rec) {
+          try {
+            if (rec.recordType === 'url' || rec.recordType === 'absolute-url') {
+              var m = new TextDecoder().decode(rec.data).match(/\/go\/([A-Za-z0-9]+)/);
+              if (m) code = m[1];
+            }
+          } catch (x) {}
+        });
+        if (code) addCode(code);
+      };
+    } catch (e) {}
   });
-  $('ngtTypeCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('ngtTypeBtn').click(); });
   $('ngtDoneBtn').addEventListener('click', finishAdding);
 
   function finishAdding() {
@@ -2335,10 +2525,7 @@ document.addEventListener('DOMContentLoaded', function() {
     api('/api/add-mode/stop', {}).then(function (d) {
       close('ngtAddingOverlay');
       var added = (d && d.added) || [];
-      if (added.length) {
-        toast(added.length + plural(added.length, ' card added.', ' cards added.'));
-        pendingNames = added.slice().reverse(); // name only the cards just added, oldest first
-      }
+      if (added.length) toast(added.length + plural(added.length, ' card added.', ' cards added.'));
       reload();
     });
   }
@@ -2417,6 +2604,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtSelCount').textContent = n + ' selected';
     $('ngtSelChange').disabled = n === 0;
     $('ngtSelChange').textContent = n ? 'Change link for ' + n : 'Change link';
+    $('ngtSelMove').disabled = n === 0;
     $('ngtSelectAll').checked = total > 0 && n === total;
   }
   $('ngtSelCancel').addEventListener('click', stopSelect);
@@ -2445,6 +2633,43 @@ document.addEventListener('DOMContentLoaded', function() {
       stopSelect(); reload();
     });
   });
+
+
+  // ---------- Move cards to another type ----------
+  var moveIds = [], moveTo = null;
+  function openMove(ids) {
+    moveIds = ids.slice(); moveTo = null;
+    var one = ids.length === 1 ? cardById(ids[0]) : null;
+    $('ngtMoveTitle').textContent = ids.length === 1 ? 'Move card ' + ids[0] : 'Move ' + ids.length + ' cards';
+    $('ngtMoveHint').textContent = ids.length === 1 ? 'Pick where this card belongs. Its link stays the same.' : 'Pick where these cards belong. Their links stay the same.';
+    $('ngtMoveError').textContent = '';
+    document.querySelectorAll('[data-move]').forEach(function (b) {
+      b.classList.toggle('on', !!one && b.getAttribute('data-move') === (one.cardType || 'social'));
+    });
+    open('ngtMoveOverlay');
+  }
+  window.ngtOpenMove = function (id) { openMove([id]); };
+  document.querySelectorAll('[data-move]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      moveTo = b.getAttribute('data-move');
+      document.querySelectorAll('[data-move]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+  $('ngtMoveCancel').addEventListener('click', function () { close('ngtMoveOverlay'); });
+  $('ngtMoveSave').addEventListener('click', function () {
+    var on = document.querySelector('[data-move].on');
+    var type = moveTo || (on && on.getAttribute('data-move'));
+    if (!type) { $('ngtMoveError').textContent = 'Pick Social, Menu or Google review'; return; }
+    api('/api/card-type', { cardIds: moveIds, cardType: type }).then(function (d) {
+      if (!d.success) { $('ngtMoveError').textContent = d.error || 'Could not move'; return; }
+      close('ngtMoveOverlay');
+      var label = { social: 'Social', menu: 'Menu', review: 'Google review' }[type];
+      toast((d.changed === 1 ? 'Card moved to ' : d.changed + ' cards moved to ') + label + '.');
+      if (selecting) stopSelect();
+      reload();
+    });
+  });
+  $('ngtSelMove').addEventListener('click', function () { openMove(Object.keys(selected)); });
 
   // ---------- coming back from the phone steps ----------
   document.addEventListener('DOMContentLoaded', function () {
