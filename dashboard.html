@@ -2682,7 +2682,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   function dupText(r) {
     var n = dupName(r), c = ngtEsc(r.cardId || '');
-    return 'Already added: ' + c + (n ? ' is your ' + ngtEsc(n) + '.' : ' is already in your list.') + ' Nothing changed.';
+    return 'You already activated this card. ' + c + (n ? ' is your ' + ngtEsc(n) : ' is already in your list') + ', and nothing changed.';
   }
   function shake(el, cls) {
     if (!el) return;
@@ -2749,7 +2749,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<label class="ngz-modal-label">Card type</label>' + segHtml(r.cardId, i.cardType) + '</div>';
     } else if (r.status === 'already_yours') {
       var dn = dupName(r);
-      h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>Already added</h3><p>' + ngtEsc(r.cardId) + (dn ? ' is your ' + ngtEsc(dn) + '.' : ' is already in your list.') + ' Nothing changed. Tap your next card.</p>';
+      h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>Already added</h3><p>You already activated this card. ' + ngtEsc(r.cardId) + (dn ? ' is your ' + ngtEsc(dn) : ' is already in your list') + ', and nothing changed. Tap your next card.</p>';
     } else if (r.status === 'other_account') {
       h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>' + ngtEsc(r.cardId) + ' belongs to another account</h3><p>It wasn\'t added. Set it aside and tap your next card.</p>';
     } else {
