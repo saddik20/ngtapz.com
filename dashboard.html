@@ -1241,13 +1241,22 @@ body.ngt-selecting .ngt-selectbar{display:flex}
 .ngt-item .ngz-modal-input{margin-bottom:0;padding:10px 12px;background:#fff}
 .ngt-saved{font-size:.75rem;color:#237A40;min-height:14px}
 .ngt-anim{height:140px;position:relative;margin:4px auto 0;width:200px}
-.ngt-phone{position:absolute;left:58px;top:4px;width:80px;height:132px;border-radius:18px;background:#1D1D1F;box-shadow:inset 0 0 0 4px #3A3A3C}
+.ngt-phone{position:absolute;left:58px;top:4px;width:80px;height:132px;border-radius:18px;background:#1D1D1F;box-shadow:inset 0 0 0 4px #3A3A3C;z-index:2}
 .ngt-phone:after{content:'';position:absolute;left:28px;top:8px;width:24px;height:6px;border-radius:4px;background:#48484A}
-.ngt-ncard{position:absolute;top:12px;width:66px;height:44px;border-radius:8px;background:linear-gradient(135deg,#2E9D52,#1B5E31);box-shadow:0 8px 18px -8px rgba(0,0,0,.5);animation:ngtSlide 2.2s ease-in-out infinite}
-@keyframes ngtSlide{0%{left:170px;opacity:0;transform:rotate(8deg)}25%{opacity:1}55%,75%{left:65px;transform:rotate(0)}100%{left:65px;opacity:0}}
-.ngt-wave{position:absolute;left:82px;top:-6px;width:32px;height:32px;border-radius:50%;border:3px solid #2E9D52;opacity:0;animation:ngtWave 2.2s ease-out infinite}
+.ngt-ncard{position:absolute;top:0;width:66px;height:44px;border-radius:8px;background:linear-gradient(135deg,#2E9D52,#1B5E31);box-shadow:0 8px 18px -8px rgba(0,0,0,.5);z-index:1;animation:ngtSlide 2.4s ease-in-out infinite}
+@keyframes ngtSlide{0%{left:130px;opacity:0;transform:rotate(6deg)}20%{opacity:1}55%,80%{left:86px;transform:rotate(0)}100%{left:86px;opacity:0}}
+.ngt-wave{position:absolute;left:82px;top:-10px;width:32px;height:32px;border-radius:50%;border:3px solid #2E9D52;opacity:0;z-index:3;animation:ngtWave 2.4s ease-out infinite}
 @keyframes ngtWave{0%,55%{opacity:0;transform:scale(.5)}70%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.ngt-tiplink{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF4D6;color:#7A4A00;font-weight:800;font-size:.95rem;line-height:1.35;text-align:center}
 .ngt-nfc-btn{display:block;margin:0 auto 10px}
+.ngt-codehelp{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ngt-codehelp .ngz-modal-label{margin:0}
+.ngt-helpbtn{border:0;background:#EAF6EE;color:#237A40;font:700 .8rem 'Plus Jakarta Sans',sans-serif;border-radius:999px;padding:7px 12px;white-space:nowrap;cursor:pointer}
+.ngt-helpbox{background:#F5F5F7;border-radius:14px;padding:14px;flex-direction:column;gap:10px;align-items:center;margin:8px 0}
+.ngt-helpcard{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 6px 18px -10px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:8px}
+.ngt-helpqr{width:110px;height:110px}
+.ngt-helpqr img,.ngt-helpqr canvas{width:110px!important;height:110px!important}
+.ngt-helpcode{font-family:'SF Mono',Monaco,monospace;font-weight:800;font-size:1.3rem;letter-spacing:.12em;padding:4px 10px;border:3px solid #F5A623;border-radius:10px}
 </style>
 </head>
 <body>
@@ -2137,11 +2146,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div id="ngtAddNext">
       <div class="ngt-anim" aria-hidden="true"><div class="ngt-phone"></div><div class="ngt-ncard"></div><div class="ngt-wave"></div></div>
       <h3 style="text-align:center">Tap your next card</h3>
-      <p class="ngt-hint" style="text-align:center">Hold the card flat against the top back of your phone until it opens.</p>
+      <p class="ngt-tiplink">Tap the card, then tap the link at the top.</p>
+      <p class="ngt-hint" style="text-align:center">Hold the card to the top back of your phone.</p>
       <button class="ngt-small-btn ngt-nfc-btn" id="ngtNfcBtn" type="button" style="display:none">Read cards on this screen</button>
       <p class="ngt-hint" id="ngtNfcNote" style="display:none;text-align:center">This phone reads cards right here. Keep this screen open.</p>
     </div>
-    <label class="ngz-modal-label" for="ngtTypeCode">Or type the code printed under the QR</label>
+    <div class="ngt-codehelp"><label class="ngz-modal-label" for="ngtTypeCode">Or type the code printed under the QR</label><button type="button" class="ngt-helpbtn" id="ngtHelpBtn" aria-expanded="false">Where&#39;s my code?</button></div>
+    <div class="ngt-helpbox" id="ngtHelpBox" style="display:none"><div class="ngt-helpcard"><div class="ngt-helpqr" id="ngtHelpQr"></div><div class="ngt-helpcode">A1B2C3</div></div><p class="ngt-hint" style="margin:0;text-align:center">Look right under the QR code on the card. It&#39;s a 6-character code like this example.</p></div>
     <div class="ngt-row">
       <input type="text" id="ngtTypeCode" class="ngz-modal-input" placeholder="e.g. A1B2C3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase">
       <button class="ngt-small-btn" id="ngtTypeBtn">Add</button>
@@ -2267,7 +2278,7 @@ document.addEventListener('DOMContentLoaded', function() {
     more.textContent = 'Add more cards';
     more.addEventListener('click', openStart);
     wrap.appendChild(more);
-    if (one) { one.textContent = '+ One card'; one.classList.add('ngt-one'); wrap.appendChild(one); }
+    if (one) one.style.display = 'none'; // Add more cards covers one card too
     head.appendChild(wrap);
 
     var tools = document.createElement('div');
@@ -2434,6 +2445,14 @@ document.addEventListener('DOMContentLoaded', function() {
     renderItems();
   }
   $('ngtAnotherBtn').addEventListener('click', showNext);
+  $('ngtHelpBtn').addEventListener('click', function () {
+    var box = $('ngtHelpBox'), show = box.style.display === 'none';
+    box.style.display = show ? 'flex' : 'none';
+    this.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show && window.QRCode && !$('ngtHelpQr').firstChild) {
+      try { new QRCode($('ngtHelpQr'), { text: 'https://www.ngtapz.com', width: 110, height: 110 }); } catch (e) {}
+    }
+  });
   function savedNote(code, txt) {
     document.querySelectorAll('[data-saved="' + code + '"]').forEach(function (el) { el.textContent = txt; });
   }
