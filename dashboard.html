@@ -1171,6 +1171,53 @@ body{background:#F5F5F7;color:#1D1D1F;font-family:'Plus Jakarta Sans',-apple-sys
   .card-list-actions .card-mini-btn{flex:1}
   .activity-list{grid-template-columns:1fr}
 }
+
+/* ===== Bulk adding, card names, change link for several (Dec 2026) ===== */
+.ngt-head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ngt-head-actions .ngt-one{background:#F0F0F3;color:#1D1D1F;box-shadow:none}
+.ngt-head-actions .ngt-one:hover{background:#E3E3E8;box-shadow:none}
+.ngt-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ngt-tool-btn{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E3E3E8;background:#fff;color:#1D1D1F;font:600 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.ngt-tool-btn:hover{border-color:#1D1D1F}
+.ngt-check-wrap{display:none;align-items:center;margin-right:10px}
+.ngt-check{width:22px;height:22px;accent-color:#2E9D52;cursor:pointer}
+body.ngt-selecting .ngt-check-wrap{display:flex}
+body.ngt-selecting .card-list-actions{display:none}
+body.ngt-selecting .card-list-item.ngt-picked{box-shadow:0 0 0 2px #2E9D52;background:#F3FBF5}
+.ngt-nolink{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#FFF4D6;color:#7A5200;font-size:.72rem;font-weight:700;vertical-align:middle}
+.ngt-selectbar{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9000;width:min(560px,calc(100% - 24px));box-sizing:border-box;background:#1D1D1F;color:#fff;border-radius:20px;padding:12px 14px;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);font-family:'Plus Jakarta Sans',sans-serif}
+body.ngt-selecting .ngt-selectbar{display:flex}
+.ngt-selectbar label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;min-height:40px}
+.ngt-selectbar .ngt-count{flex:1;font-size:.9rem;color:#C7C7CC}
+.ngt-selectbar button{min-height:40px;padding:0 14px;border-radius:999px;border:0;font:700 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.ngt-selectbar .ngt-go{background:#2E9D52;color:#fff}
+.ngt-selectbar .ngt-go:disabled{opacity:.45;cursor:default}
+.ngt-selectbar .ngt-cancel{background:transparent;color:#fff;border:1.5px solid #48484A}
+.ngt-choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:14px;border-radius:14px;border:2px solid #E3E3E8;background:#fff;margin-bottom:10px;cursor:pointer;font-family:inherit}
+.ngt-choice input{margin-top:3px;accent-color:#2E9D52;width:18px;height:18px}
+.ngt-choice b{display:block;font-size:.98rem;color:#1D1D1F}
+.ngt-choice span{display:block;font-size:.83rem;color:#6E6E73;margin-top:2px;line-height:1.4}
+.ngt-choice.on{border-color:#2E9D52;box-shadow:0 0 0 4px rgba(46,157,82,.12)}
+.ngt-hint{font-size:.8rem;color:#6E6E73;margin:-2px 0 12px;line-height:1.4}
+.ngt-pill{display:inline-block;padding:5px 12px;border-radius:999px;background:#EAF6EE;color:#237A40;font-size:.8rem;font-weight:700;margin-bottom:12px}
+.ngt-msg{border-radius:12px;padding:12px 14px;font-weight:700;font-size:.95rem;line-height:1.4;margin:8px 0 12px}
+.ngt-msg.ok{background:#EAF6EE;color:#1B5E31}.ngt-msg.warn{background:#FEF3F2;color:#9A1B12}.ngt-msg.info{background:#F0F0F3;color:#1D1D1F}
+.ngt-row{display:flex;gap:8px;align-items:center}
+.ngt-row .ngz-modal-input{margin-bottom:0}
+.ngt-small-btn{min-height:48px;padding:0 16px;border-radius:10px;border:0;background:#1D1D1F;color:#fff;font:700 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.ngt-list{list-style:none;margin:6px 0 14px;padding:0;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+.ngt-list li{display:flex;justify-content:space-between;background:#F5F5F7;border-radius:10px;padding:10px 12px;font-size:.9rem}
+.ngt-list li b{font-family:'SF Mono',Monaco,monospace;letter-spacing:.04em}
+.ngt-list li.no{background:#FEF3F2;color:#9A1B12}
+.ngt-names{max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}
+.ngt-name-row{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center}
+.ngt-name-row code{font-family:'SF Mono',Monaco,monospace;font-weight:700;font-size:.85rem;background:#1D1D1F;color:#fff;border-radius:6px;padding:4px 8px;text-align:center}
+.ngt-name-row .ngz-modal-input{margin-bottom:0;padding:11px 14px}
+.ngt-link-btn{background:none;border:0;color:#237A40;font:600 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:6px 0;margin-bottom:6px}
+.ngt-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;background:#1D1D1F;color:#fff;padding:12px 18px;border-radius:14px;font:600 .9rem 'Plus Jakarta Sans',sans-serif;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);max-width:90%;display:none}
+.ngt-box-wide{max-width:520px}
+.ngt-box-scroll{max-height:90vh;overflow-y:auto}
+@media (max-width:768px){.ngz-modal-box{padding:24px 18px}.ngt-name-row{grid-template-columns:76px 1fr}}
 </style>
 </head>
 <body>
@@ -1465,6 +1512,7 @@ body{background:#F5F5F7;color:#1D1D1F;font-family:'Plus Jakarta Sans',-apple-sys
 document.addEventListener('DOMContentLoaded', function() {
   
   const API_URL = 'https://nfc-redirect.ngoodiezllc.workers.dev';
+  window.ngtReload = function () { var t = localStorage.getItem('nfc_token'); if (t) loadDashboardData(t); };
   
   let scansChart = null;
   let devicesChart = null;
@@ -1586,6 +1634,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Grouped Cards
     renderCardGroups(data.cards);
+    window.ngtCards = data.cards;
+    if (window.ngtAfterRender) window.ngtAfterRender();
     
     // Activity
     renderActivity(data.cards);
@@ -1803,12 +1853,13 @@ document.addEventListener('DOMContentLoaded', function() {
           '<div class="card-list">' +
             group.cards.map(function(card) {
               var safeUrl = (card.destinationUrl || '').replace(/'/g, "\\'");
-              return '<div class="card-list-item">' +
+              return '<div class="card-list-item" data-card="' + card.cardId + '">' +
+                '<label class="ngt-check-wrap"><input type="checkbox" class="ngt-check" data-card="' + card.cardId + '" aria-label="Select card ' + card.cardId + '"></label>' +
                 '<div class="card-list-info">' +
                   '<div class="card-list-platform">' + getPlatformIcon(card.platform) + '</div>' +
                   '<div class="card-list-details">' +
-                    '<h4>' + getPlatformName(card.platform) + '</h4>' +
-                    '<span class="card-list-code">' + card.cardId + '</span>' +
+                    '<h4>' + (card.name ? window.ngtEsc(card.name) : getPlatformName(card.platform)) + '</h4>' +
+                    '<span class="card-list-code">' + card.cardId + '</span>' + (card.destinationUrl ? '' : '<span class="ngt-nolink">No link yet</span>') +
                   '</div>' +
                 '</div>' +
                 '<div class="card-list-stats">' +
@@ -1818,6 +1869,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   '</div>' +
                 '</div>' +
                 '<div class="card-list-actions">' +
+                  '<button class="card-mini-btn secondary" onclick="event.stopPropagation(); window.ngtOpenRename(\'' + card.cardId + '\')">Rename</button>' +
                   '<button class="card-mini-btn secondary" onclick="event.stopPropagation(); window.ngzOpenEdit(\'' + card.cardId + '\', \'' + safeUrl + '\', \'' + (card.platform || '') + '\')">Edit</button>' +
                   '<button class="card-mini-btn primary" onclick="event.stopPropagation(); window.open(\'' + card.destinationUrl + '\', \'_blank\')">Test</button>' +
                 '</div>' +
@@ -2010,5 +2062,400 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+
+<!-- ===== Bulk adding, card names, change link for several (Dec 2026) ===== -->
+<div class="ngt-toast" id="ngtToast" role="status"></div>
+
+<div class="ngt-selectbar" id="ngtSelectBar">
+  <label><input type="checkbox" id="ngtSelectAll" class="ngt-check"> Select all</label>
+  <span class="ngt-count" id="ngtSelCount">0 selected</span>
+  <button class="ngt-go" id="ngtSelChange" disabled>Change link</button>
+  <button class="ngt-cancel" id="ngtSelCancel">Cancel</button>
+</div>
+
+<!-- Start adding -->
+<div class="ngz-modal-overlay" id="ngtStartOverlay">
+  <div class="ngz-modal-box ngt-box-scroll">
+    <h3>Add more cards</h3>
+    <p class="ngt-hint">Tap or scan each new card with this phone, one after another. Each one is added to your account and shows its code.</p>
+    <p class="ngz-modal-label" style="margin-top:8px">Same link for all new cards?</p>
+    <label class="ngt-choice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><div><b>Yes, same link</b><span>Every new card opens the link below.</span></div></label>
+    <div id="ngtSameWrap">
+      <label class="ngz-modal-label" for="ngtStartLink">Link for all new cards</label>
+      <input type="url" id="ngtStartLink" class="ngz-modal-input" placeholder="https://your-link.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="ngt-hint">Filled in from your latest card. Change it if these cards should open a different page.</p>
+    </div>
+    <label class="ngt-choice" id="ngtChoiceLater"><input type="radio" name="ngtLinkChoice" value="later"><div><b>I'll set each one later</b><span>Cards are added with no link. Set each one from Your Cards.</span></div></label>
+    <p class="ngz-modal-error" id="ngtStartError"></p>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtStartBtn">Start adding</button>
+      <button class="ngz-modal-cancel" id="ngtStartCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adding mode -->
+<div class="ngz-modal-overlay" id="ngtAddingOverlay">
+  <div class="ngz-modal-box ngt-box-scroll">
+    <span class="ngt-pill" id="ngtAddingPill">Adding mode is on</span>
+    <h3>Tap or scan your next card</h3>
+    <p class="ngt-hint">Hold each card to the top of this phone, or scan its QR code. Each card opens a page that shows its code and adds it here.</p>
+    <div id="ngtAddMsg"></div>
+    <label class="ngz-modal-label" for="ngtTypeCode">Or type the code printed under the QR</label>
+    <div class="ngt-row">
+      <input type="text" id="ngtTypeCode" class="ngz-modal-input" placeholder="e.g. A1B2C3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase">
+      <button class="ngt-small-btn" id="ngtTypeBtn">Add</button>
+    </div>
+    <p class="ngz-modal-label" style="margin-top:16px" id="ngtAddedTitle">Added this time (0)</p>
+    <ul class="ngt-list" id="ngtAddedList"></ul>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtDoneBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Name cards -->
+<div class="ngz-modal-overlay" id="ngtNamesOverlay">
+  <div class="ngz-modal-box ngt-box-wide ngt-box-scroll">
+    <h3 id="ngtNamesTitle">Name your cards</h3>
+    <p class="ngt-hint">Only you see these names. Leave one empty to keep it as it is.</p>
+    <button class="ngt-link-btn" id="ngtQuickFill">Quick fill: Table 1 to 1</button>
+    <div class="ngt-names" id="ngtNamesList"></div>
+    <p class="ngz-modal-error" id="ngtNamesError"></p>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtNamesSave">Save names</button>
+      <button class="ngz-modal-cancel" id="ngtNamesCancel">Not now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rename one card -->
+<div class="ngz-modal-overlay" id="ngtRenameOverlay">
+  <div class="ngz-modal-box">
+    <h3>Rename card</h3>
+    <span class="ngz-modal-cardid" id="ngtRenameCode">-</span>
+    <label class="ngz-modal-label" for="ngtRenameInput">Card name</label>
+    <input type="text" id="ngtRenameInput" class="ngz-modal-input" placeholder="e.g. Table 1" maxlength="40">
+    <p class="ngt-hint">For example Table 1, Patio 2 or Bar. Only you see it.</p>
+    <p class="ngz-modal-error" id="ngtRenameError"></p>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtRenameSave">Save name</button>
+      <button class="ngz-modal-cancel" id="ngtRenameCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change link for several -->
+<div class="ngz-modal-overlay" id="ngtLinkOverlay">
+  <div class="ngz-modal-box">
+    <h3 id="ngtLinkTitle">Change link</h3>
+    <label class="ngz-modal-label" for="ngtLinkInput">New link</label>
+    <input type="url" id="ngtLinkInput" class="ngz-modal-input" placeholder="https://your-link.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <p class="ngt-hint" id="ngtLinkConfirm">This changes the link on 0 cards.</p>
+    <p class="ngz-modal-error" id="ngtLinkError"></p>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtLinkSave">Change link</button>
+      <button class="ngz-modal-cancel" id="ngtLinkCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Bulk adding, card names, change link for several (Dec 2026) ===== */
+(function () {
+  var API = 'https://nfc-redirect.ngoodiezllc.workers.dev';
+  var selecting = false;
+  var selected = {};
+  var pollTimer = null;
+  var namesFor = [];
+  var pendingNames = null;
+
+  window.ngtEsc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  function $(id) { return document.getElementById(id); }
+  function token() { return localStorage.getItem('nfc_token'); }
+  function cards() { return window.ngtCards || []; }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  function api(path, body) {
+    return fetch(API + path, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }).then(function (r) { return r.json(); });
+  }
+  function toast(msg) {
+    var t = $('ngtToast');
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toast.tm); toast.tm = setTimeout(function () { t.style.display = 'none'; }, 4000);
+  }
+  function open(id) { $(id).classList.add('show'); }
+  function close(id) { $(id).classList.remove('show'); }
+  function reload() { if (window.ngtReload) window.ngtReload(); }
+  function validUrl(u) { return /^https?:\/\/\S+$/i.test(u); }
+
+  // ---------- header buttons + tool row (added once the cards panel exists) ----------
+  function addButtons() {
+    var head = document.querySelector('.cards-section-header');
+    if (!head || $('ngtAddMoreBtn')) return;
+    var one = head.querySelector('a.add-card-btn');
+    var wrap = document.createElement('div');
+    wrap.className = 'ngt-head-actions';
+    var more = document.createElement('button');
+    more.className = 'add-card-btn'; more.id = 'ngtAddMoreBtn'; more.type = 'button';
+    more.textContent = 'Add more cards';
+    more.addEventListener('click', openStart);
+    wrap.appendChild(more);
+    if (one) { one.textContent = '+ One card'; one.classList.add('ngt-one'); wrap.appendChild(one); }
+    head.appendChild(wrap);
+
+    var tools = document.createElement('div');
+    tools.className = 'ngt-tools'; tools.id = 'ngtTools';
+    tools.innerHTML = '<button type="button" class="ngt-tool-btn" id="ngtNameAllBtn">Name your cards</button>' +
+      '<button type="button" class="ngt-tool-btn" id="ngtSelectBtn">Select cards</button>';
+    head.parentNode.insertBefore(tools, head.nextSibling);
+    $('ngtNameAllBtn').addEventListener('click', function () { openNames(cards().map(function (c) { return c.cardId; }), false); });
+    $('ngtSelectBtn').addEventListener('click', startSelect);
+  }
+
+  // Called by the dashboard after it draws the card list
+  window.ngtAfterRender = function () {
+    addButtons();
+    var tools = $('ngtTools');
+    if (tools) tools.style.display = cards().length ? 'flex' : 'none';
+    document.querySelectorAll('.ngt-check[data-card]').forEach(function (cb) {
+      var id = cb.getAttribute('data-card');
+      cb.checked = !!selected[id];
+      cb.closest('.card-list-item').classList.toggle('ngt-picked', cb.checked);
+      cb.addEventListener('click', function (e) { e.stopPropagation(); });
+      cb.addEventListener('change', function () {
+        if (cb.checked) selected[id] = true; else delete selected[id];
+        cb.closest('.card-list-item').classList.toggle('ngt-picked', cb.checked);
+        updateSelectBar();
+      });
+    });
+    if (selecting) expandAll();
+    updateSelectBar();
+    if (pendingNames) { var ids = pendingNames; pendingNames = null; openNames(ids, true); }
+  };
+
+  // ---------- Add more cards ----------
+  function latestLinkCard() {
+    var list = cards().filter(function (c) { return c.destinationUrl; });
+    list.sort(function (a, b) { return String(b.setupDate || '').localeCompare(String(a.setupDate || '')); });
+    return list[0] || null;
+  }
+  function setChoice(same) {
+    $('ngtChoiceSame').classList.toggle('on', same);
+    $('ngtChoiceLater').classList.toggle('on', !same);
+    $('ngtChoiceSame').querySelector('input').checked = same;
+    $('ngtChoiceLater').querySelector('input').checked = !same;
+    $('ngtSameWrap').style.display = same ? 'block' : 'none';
+  }
+  function openStart() {
+    var ref = latestLinkCard();
+    $('ngtStartLink').value = ref ? ref.destinationUrl : '';
+    $('ngtStartError').textContent = '';
+    setChoice(true);
+    open('ngtStartOverlay');
+  }
+  $('ngtChoiceSame').addEventListener('click', function () { setChoice(true); });
+  $('ngtChoiceLater').addEventListener('click', function () { setChoice(false); });
+  $('ngtStartCancel').addEventListener('click', function () { close('ngtStartOverlay'); });
+  $('ngtStartBtn').addEventListener('click', function () {
+    var same = $('ngtChoiceSame').querySelector('input').checked;
+    var link = $('ngtStartLink').value.trim();
+    if (same && !validUrl(link)) { $('ngtStartError').textContent = 'Enter a link starting with http:// or https://'; return; }
+    var ref = latestLinkCard();
+    var btn = $('ngtStartBtn'); btn.disabled = true; btn.textContent = 'Starting...';
+    api('/api/add-mode/start', { sameLink: same, destinationUrl: same ? link : '', platform: ref ? ref.platform : '' })
+      .then(function (d) {
+        if (!d.success) throw new Error(d.error || 'Could not start adding mode');
+        window.location.href = d.startUrl; // sets adding mode on this phone, then comes back here
+      })
+      .catch(function (e) {
+        $('ngtStartError').textContent = e.message;
+        btn.disabled = false; btn.textContent = 'Start adding';
+      });
+  });
+
+  function showMode(m) {
+    if (!m || !m.active) {
+      $('ngtAddingPill').textContent = 'Adding mode is off';
+      return;
+    }
+    var mins = Math.max(1, Math.round(m.secondsLeft / 60));
+    $('ngtAddingPill').textContent = 'Adding mode is on · about ' + mins + ' min left';
+    $('ngtAddedTitle').textContent = 'Added this time (' + m.added.length + ')';
+    var rows = m.added.map(function (c) { return '<li><span>Added</span><b>' + ngtEsc(c) + '</b></li>'; }).join('') +
+      m.blocked.map(function (c) { return '<li class="no"><span>Not added</span><b>' + ngtEsc(c) + '</b></li>'; }).join('');
+    $('ngtAddedList').innerHTML = rows || '<li><span>No cards yet</span></li>';
+  }
+  function openAdding() {
+    $('ngtAddMsg').innerHTML = '';
+    open('ngtAddingOverlay');
+    poll();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(poll, 3000);
+  }
+  function poll() {
+    api('/api/add-mode').then(function (d) {
+      if (!d.success) return;
+      showMode(d.mode);
+      if (!d.mode.active) {
+        clearInterval(pollTimer);
+        $('ngtAddMsg').innerHTML = '<div class="ngt-msg info">Adding mode has switched off. Tap Done to finish.</div>';
+      }
+    }).catch(function () {});
+  }
+  function resultMessage(r) {
+    if (r.status === 'added') return ['ok', 'Card ' + r.position + ' added: ' + r.cardId + '. Tap the next one.'];
+    if (r.status === 'already_yours') return ['info', r.cardId + ' is already in your list.'];
+    if (r.status === 'other_account') return ['warn', r.cardId + " belongs to another account, so it wasn't added."];
+    return ['warn', 'Code ' + (r.cardId || '') + " wasn't found. Check the code under the QR."];
+  }
+  $('ngtTypeBtn').addEventListener('click', function () {
+    var code = $('ngtTypeCode').value.trim().toUpperCase();
+    if (!code) return;
+    api('/api/add-card', { code: code }).then(function (d) {
+      if (!d.success) { $('ngtAddMsg').innerHTML = '<div class="ngt-msg warn">' + ngtEsc(d.error || 'Could not add') + '</div>'; return; }
+      var m = resultMessage(d.result);
+      $('ngtAddMsg').innerHTML = '<div class="ngt-msg ' + m[0] + '" role="status">' + ngtEsc(m[1]) + '</div>';
+      $('ngtTypeCode').value = '';
+      showMode(d.mode);
+    });
+  });
+  $('ngtTypeCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('ngtTypeBtn').click(); });
+  $('ngtDoneBtn').addEventListener('click', finishAdding);
+
+  function finishAdding() {
+    clearInterval(pollTimer);
+    api('/api/add-mode/stop', {}).then(function (d) {
+      close('ngtAddingOverlay');
+      var added = (d && d.added) || [];
+      if (added.length) {
+        toast(added.length + plural(added.length, ' card added.', ' cards added.'));
+        pendingNames = added.slice().reverse(); // name only the cards just added, oldest first
+      }
+      reload();
+    });
+  }
+
+  // ---------- Names ----------
+  function cardById(id) { return cards().filter(function (c) { return c.cardId === id; })[0]; }
+  function positionOf(id) { var ids = cards().map(function (c) { return c.cardId; }); return ids.indexOf(id) + 1; }
+  function openNames(ids, justAdded) {
+    namesFor = ids.slice();
+    $('ngtNamesTitle').textContent = justAdded
+      ? 'Name the ' + ids.length + plural(ids.length, ' card', ' cards') + ' you just added'
+      : 'Name your cards';
+    $('ngtNamesError').textContent = '';
+    $('ngtNamesList').innerHTML = ids.map(function (id) {
+      var c = cardById(id);
+      return '<div class="ngt-name-row"><code>' + ngtEsc(id) + '</code>' +
+        '<input type="text" class="ngz-modal-input" maxlength="40" data-name-for="' + ngtEsc(id) + '" placeholder="e.g. Table 1" aria-label="Name for card ' + ngtEsc(id) + '" value="' + ngtEsc(c && c.name ? c.name : '') + '"></div>';
+    }).join('');
+    var pos = ids.map(function (id) { return positionOf(id) || 0; }).filter(Boolean);
+    var lo = pos.length ? Math.min.apply(null, pos) : 1, hi = pos.length ? Math.max.apply(null, pos) : 1;
+    $('ngtQuickFill').textContent = 'Quick fill: Table ' + lo + (hi > lo ? ' to ' + hi : '');
+    $('ngtQuickFill').style.display = ids.length ? 'inline-block' : 'none';
+    open('ngtNamesOverlay');
+  }
+  $('ngtQuickFill').addEventListener('click', function () {
+    document.querySelectorAll('[data-name-for]').forEach(function (inp) {
+      var p = positionOf(inp.getAttribute('data-name-for'));
+      if (p) inp.value = 'Table ' + p;
+    });
+  });
+  $('ngtNamesCancel').addEventListener('click', function () { close('ngtNamesOverlay'); });
+  $('ngtNamesSave').addEventListener('click', function () {
+    var items = [];
+    document.querySelectorAll('[data-name-for]').forEach(function (inp) {
+      var id = inp.getAttribute('data-name-for');
+      var c = cardById(id);
+      var v = inp.value.trim();
+      if (v && (!c || v !== (c.name || ''))) items.push({ cardId: id, name: v });
+    });
+    if (!items.length) { close('ngtNamesOverlay'); return; }
+    var btn = $('ngtNamesSave'); btn.disabled = true; btn.textContent = 'Saving...';
+    api('/api/rename', { items: items }).then(function (d) {
+      btn.disabled = false; btn.textContent = 'Save names';
+      if (!d.success) { $('ngtNamesError').textContent = d.error || 'Could not save names'; return; }
+      close('ngtNamesOverlay');
+      toast(d.renamed + plural(d.renamed, ' card renamed.', ' cards renamed.'));
+      reload();
+    });
+  });
+
+  var renameId = null;
+  window.ngtOpenRename = function (id) {
+    renameId = id;
+    var c = cardById(id);
+    $('ngtRenameCode').textContent = id;
+    $('ngtRenameInput').value = c && c.name ? c.name : '';
+    $('ngtRenameError').textContent = '';
+    open('ngtRenameOverlay');
+    setTimeout(function () { $('ngtRenameInput').focus(); }, 50);
+  };
+  $('ngtRenameCancel').addEventListener('click', function () { close('ngtRenameOverlay'); });
+  $('ngtRenameSave').addEventListener('click', function () {
+    api('/api/rename', { items: [{ cardId: renameId, name: $('ngtRenameInput').value.trim() }] }).then(function (d) {
+      if (!d.success) { $('ngtRenameError').textContent = d.error || 'Could not save the name'; return; }
+      close('ngtRenameOverlay'); reload();
+    });
+  });
+
+  // ---------- Select several + change link ----------
+  function expandAll() { document.querySelectorAll('.card-group').forEach(function (g) { g.classList.add('expanded'); }); }
+  function startSelect() { selecting = true; selected = {}; document.body.classList.add('ngt-selecting'); window.ngtAfterRender(); }
+  function stopSelect() { selecting = false; selected = {}; document.body.classList.remove('ngt-selecting'); window.ngtAfterRender(); }
+  function selCount() { return Object.keys(selected).length; }
+  function updateSelectBar() {
+    var n = selCount(), total = cards().length;
+    $('ngtSelCount').textContent = n + ' selected';
+    $('ngtSelChange').disabled = n === 0;
+    $('ngtSelChange').textContent = n ? 'Change link for ' + n : 'Change link';
+    $('ngtSelectAll').checked = total > 0 && n === total;
+  }
+  $('ngtSelCancel').addEventListener('click', stopSelect);
+  $('ngtSelectAll').addEventListener('change', function () {
+    selected = {};
+    if ($('ngtSelectAll').checked) cards().forEach(function (c) { selected[c.cardId] = true; });
+    window.ngtAfterRender();
+  });
+  $('ngtSelChange').addEventListener('click', function () {
+    var n = selCount();
+    $('ngtLinkTitle').textContent = 'Change link for ' + n + plural(n, ' card', ' cards');
+    $('ngtLinkConfirm').textContent = 'This changes the link on ' + n + plural(n, ' card', ' cards') + '. Anyone who taps or scans them goes to the new link right away.';
+    $('ngtLinkSave').textContent = 'Change ' + n + plural(n, ' card', ' cards');
+    $('ngtLinkInput').value = '';
+    $('ngtLinkError').textContent = '';
+    open('ngtLinkOverlay');
+  });
+  $('ngtLinkCancel').addEventListener('click', function () { close('ngtLinkOverlay'); });
+  $('ngtLinkSave').addEventListener('click', function () {
+    var link = $('ngtLinkInput').value.trim();
+    if (!validUrl(link)) { $('ngtLinkError').textContent = 'Enter a link starting with http:// or https://'; return; }
+    api('/api/bulk-link', { cardIds: Object.keys(selected), destinationUrl: link }).then(function (d) {
+      if (!d.success) { $('ngtLinkError').textContent = d.error || 'Could not change the link'; return; }
+      close('ngtLinkOverlay');
+      toast('Link changed on ' + d.changed + plural(d.changed, ' card.', ' cards.'));
+      stopSelect(); reload();
+    });
+  });
+
+  // ---------- coming back from the phone steps ----------
+  document.addEventListener('DOMContentLoaded', function () {
+    var q = new URLSearchParams(location.search);
+    if (!token()) return;
+    if (q.get('adding') === '1') { openAdding(); }
+    else if (q.get('adding') === 'expired') { toast('That start link expired. Tap Add more cards to try again.'); }
+    else if (q.get('done_adding') === '1') { setTimeout(finishAdding, 600); }
+    if (q.has('adding') || q.has('done_adding')) history.replaceState(null, '', location.pathname);
+  });
+})();
+</script>
 </body>
 </html>
