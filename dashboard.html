@@ -1336,6 +1336,10 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 .ngt-rows .ngt-item.ngt-haslink > .ngz-modal-input{grid-area:name}
 .ngt-rows .ngt-item.ngt-haslink .ngt-seg{grid-area:seg}
 @media (max-width:640px){.ngt-rows .ngt-item.ngt-haslink{grid-template-columns:1fr;grid-template-areas:"head" "link" "name" "seg"}}
+/* Sign-in help */
+.ngt-loginhelp{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 2px 0}
+.ngt-loginhelp button{background:none;border:0;padding:4px 0;color:#237A40;font:600 .88rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:underline}
+.ngt-hintmail{font-family:'SF Mono',Monaco,monospace;font-weight:800;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -2334,6 +2338,52 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
+<!-- Forgot password -->
+<div class="ngz-modal-overlay" id="ngtForgotOverlay">
+  <div class="ngz-modal-box">
+    <h3>Forgot your password?</h3>
+    <p class="ngt-hint">Enter the email you signed up with. We'll email you a link to choose a new password.</p>
+    <label class="ngz-modal-label" for="ngtForgotEmail">Email</label>
+    <input type="email" id="ngtForgotEmail" class="ngz-modal-input" placeholder="your@email.com" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div id="ngtForgotMsg"></div>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtForgotSend">Email me a link</button>
+      <button class="ngz-modal-cancel" id="ngtForgotCancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Forgot which email -->
+<div class="ngz-modal-overlay" id="ngtHintOverlay">
+  <div class="ngz-modal-box">
+    <h3>Forgot which email you used?</h3>
+    <p class="ngt-hint">Type the code printed under the QR on one of your cards. We'll show part of the email that card is set up with.</p>
+    <label class="ngz-modal-label" for="ngtHintCode">Card code</label>
+    <input type="text" id="ngtHintCode" class="ngz-modal-input" placeholder="e.g. A1B2C3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase">
+    <div id="ngtHintMsg"></div>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtHintGo">Show my email</button>
+      <button class="ngz-modal-cancel" id="ngtHintCancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Choose a new password (from the emailed link) -->
+<div class="ngz-modal-overlay" id="ngtResetOverlay">
+  <div class="ngz-modal-box">
+    <h3>Choose a new password</h3>
+    <label class="ngz-modal-label" for="ngtResetPw">New password</label>
+    <input type="password" id="ngtResetPw" class="ngz-modal-input" placeholder="At least 6 characters" autocomplete="new-password">
+    <label class="ngz-modal-label" for="ngtResetPw2">Type it again</label>
+    <input type="password" id="ngtResetPw2" class="ngz-modal-input" autocomplete="new-password">
+    <div id="ngtResetMsg"></div>
+    <div class="ngz-modal-actions">
+      <button class="ngz-modal-save" id="ngtResetSave">Save and sign in</button>
+      <button class="ngz-modal-cancel" id="ngtResetCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== Bulk adding, card names, change link for several (Dec 2026) ===== */
 (function () {
@@ -3078,6 +3128,77 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   $('ngtSelMove').addEventListener('click', function () { openMove(Object.keys(selected)); });
+
+  // ---------- Sign-in help: forgot password, forgot email, reset link ----------
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function msg(id, kind, text) { $(id).innerHTML = text ? '<div class="ngt-msg ' + kind + '">' + ngtEsc(text) + '</div>' : ''; }
+  function addLoginHelp() {
+    var btn = $('loginBtn');
+    if (!btn || $('ngtLoginHelp')) return;
+    var row = document.createElement('div');
+    row.className = 'ngt-loginhelp'; row.id = 'ngtLoginHelp';
+    row.innerHTML = '<button type="button" id="ngtForgotLink">Forgot password?</button><button type="button" id="ngtHintLink">Forgot which email?</button>';
+    btn.parentNode.insertBefore(row, btn.nextSibling);
+    $('ngtForgotLink').addEventListener('click', function () {
+      $('ngtForgotEmail').value = ($('loginEmail') && $('loginEmail').value.trim()) || '';
+      msg('ngtForgotMsg'); $('ngtForgotSend').disabled = false;
+      open('ngtForgotOverlay');
+      setTimeout(function () { $('ngtForgotEmail').focus(); }, 50);
+    });
+    $('ngtHintLink').addEventListener('click', function () {
+      $('ngtHintCode').value = ''; msg('ngtHintMsg');
+      open('ngtHintOverlay');
+      setTimeout(function () { $('ngtHintCode').focus(); }, 50);
+    });
+  }
+  addLoginHelp();
+  $('ngtForgotCancel').addEventListener('click', function () { close('ngtForgotOverlay'); });
+  $('ngtHintCancel').addEventListener('click', function () { close('ngtHintOverlay'); });
+  $('ngtResetCancel').addEventListener('click', function () { close('ngtResetOverlay'); });
+  $('ngtForgotSend').addEventListener('click', function () {
+    var email = $('ngtForgotEmail').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg('ngtForgotMsg', 'warn', 'Enter the email you signed up with.'); return; }
+    var b = $('ngtForgotSend'); b.disabled = true;
+    post('/api/password/forgot', { email: email }).then(function (d) {
+      b.disabled = false;
+      if (!d.success) { msg('ngtForgotMsg', 'warn', d.error || 'Something went wrong. Please try again.'); return; }
+      if (d.ready === false) { msg('ngtForgotMsg', 'info', 'Password reset emails aren\'t switched on yet. Write to info@ngoodiez.com and we\'ll help you get back in.'); return; }
+      msg('ngtForgotMsg', 'ok', (d.message || 'Check your email for a reset link.') + ' Check your spam folder too.');
+    }).catch(function () { b.disabled = false; msg('ngtForgotMsg', 'warn', 'Could not send. Check your connection.'); });
+  });
+  $('ngtForgotEmail').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('ngtForgotSend').click(); });
+  $('ngtHintGo').addEventListener('click', function () {
+    var code = $('ngtHintCode').value.trim();
+    if (!code) { msg('ngtHintMsg', 'warn', 'Type the code printed under the QR on one of your cards.'); return; }
+    post('/api/account/email-hint', { code: code }).then(function (d) {
+      if (!d.success) { msg('ngtHintMsg', 'warn', d.error || 'No activated card has that code.'); return; }
+      $('ngtHintMsg').innerHTML = '<div class="ngt-msg ok">This card is set up with <span class="ngt-hintmail">' + ngtEsc(d.hint) + '</span>. Sign in with that email.</div>';
+    }).catch(function () { msg('ngtHintMsg', 'warn', 'Could not check. Check your connection.'); });
+  });
+  $('ngtHintCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('ngtHintGo').click(); });
+  var resetToken = new URLSearchParams(location.search).get('reset');
+  if (resetToken) {
+    history.replaceState(null, '', location.pathname);
+    open('ngtResetOverlay');
+    setTimeout(function () { $('ngtResetPw').focus(); }, 50);
+  }
+  $('ngtResetSave').addEventListener('click', function () {
+    var p1 = $('ngtResetPw').value, p2 = $('ngtResetPw2').value;
+    if (p1.length < 6) { msg('ngtResetMsg', 'warn', 'Password must be at least 6 characters.'); return; }
+    if (p1 !== p2) { msg('ngtResetMsg', 'warn', 'The two passwords don\'t match.'); return; }
+    var b = $('ngtResetSave'); b.disabled = true;
+    post('/api/password/reset', { token: resetToken, password: p1 }).then(function (d) {
+      b.disabled = false;
+      if (!d.success) { msg('ngtResetMsg', 'warn', d.error || 'Could not save. Please try again.'); return; }
+      localStorage.setItem('nfc_token', d.token);
+      localStorage.setItem('nfc_user_email', d.user.email);
+      msg('ngtResetMsg', 'ok', 'Password saved. Signing you in...');
+      setTimeout(function () { location.href = location.pathname; }, 700);
+    }).catch(function () { b.disabled = false; msg('ngtResetMsg', 'warn', 'Could not save. Check your connection.'); });
+  });
 
   // ---------- coming back from the phone steps ----------
   document.addEventListener('DOMContentLoaded', function () {
