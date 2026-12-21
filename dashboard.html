@@ -1322,6 +1322,20 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 .ngt-bigchoice span{margin-top:2px}
 .ngt-later-note{background:#FFF8EC;color:#7A4B00;border-radius:12px;padding:12px 14px;font-size:.85rem;line-height:1.45;margin:0 0 10px}
 @media (max-width:360px){.ngt-choices{grid-template-columns:1fr}}
+/* A different link for each card */
+.ngt-linkrow{display:flex;gap:8px;align-items:center}
+.ngt-linkrow .ngz-modal-input{margin-bottom:0;flex:1;min-width:0}
+.ngt-linkrow .ngt-small-btn{min-height:42px;padding:0 14px}
+.ngt-tag{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ngt-tag.need{background:#FFF4D6;color:#7A4A00}.ngt-tag.ok{background:#EAF6EE;color:#237A40}
+.ngt-item-head .ngt-tag{margin-left:auto}
+.ngt-rows .ngt-item.ngt-haslink{grid-template-columns:92px 1fr 300px;grid-template-areas:"head link link" "head name seg"}
+.ngt-rows .ngt-item.ngt-haslink .ngt-item-head{grid-area:head;align-self:start;gap:6px}
+.ngt-rows .ngt-item.ngt-haslink .ngt-item-head .ngt-tag{margin-left:0}
+.ngt-rows .ngt-item.ngt-haslink .ngt-linkrow{grid-area:link}
+.ngt-rows .ngt-item.ngt-haslink > .ngz-modal-input{grid-area:name}
+.ngt-rows .ngt-item.ngt-haslink .ngt-seg{grid-area:seg}
+@media (max-width:640px){.ngt-rows .ngt-item.ngt-haslink{grid-template-columns:1fr;grid-template-areas:"head" "link" "name" "seg"}}
 </style>
 </head>
 <body>
@@ -2196,15 +2210,14 @@ document.addEventListener('DOMContentLoaded', function() {
     <h3>Add more cards</h3>
     <p class="ngt-hint">First choose how your new cards get their link. Then you tap each card on this phone, and each one is added to your account right away.</p>
     <div class="ngt-choices">
-      <label class="ngt-choice ngt-bigchoice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><b>All cards open the same link</b><span>Every new card opens one page, like your menu.</span></label>
-      <label class="ngt-choice ngt-bigchoice" id="ngtChoiceLater"><input type="radio" name="ngtLinkChoice" value="later"><b>Set each card's link later</b><span>Give each card its own page from Your Cards.</span></label>
+      <label class="ngt-choice ngt-bigchoice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><b>Same link for all cards</b><span>Every new card opens one page, like your menu.</span></label>
+      <label class="ngt-choice ngt-bigchoice" id="ngtChoiceLater"><input type="radio" name="ngtLinkChoice" value="later"><b>A different link for each card</b><span>Each card asks for its own link as you add it.</span></label>
     </div>
     <div id="ngtSameWrap">
       <label class="ngz-modal-label" for="ngtStartLink">Link for all new cards</label>
       <input type="url" id="ngtStartLink" class="ngz-modal-input" placeholder="https://your-link.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
       <p class="ngt-hint">Filled in from your latest card. Change it if these cards should open a different page.</p>
     </div>
-    <div id="ngtLaterWrap" class="ngt-later-note" style="display:none">Until you add a link, a card opens nothing for your customers. Tapping it shows our card setup page, and no one else can take the card.</div>
     <p class="ngz-modal-error" id="ngtStartError"></p>
     <div class="ngz-modal-actions">
       <button class="ngz-modal-save" id="ngtStartBtn">Start adding</button>
@@ -2480,7 +2493,6 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtChoiceSame').querySelector('input').checked = same;
     $('ngtChoiceLater').querySelector('input').checked = !same;
     $('ngtSameWrap').style.display = same ? 'block' : 'none';
-    $('ngtLaterWrap').style.display = same ? 'none' : 'block';
   }
   function openStart() {
     var ref = latestLinkCard();
@@ -2519,6 +2531,13 @@ document.addEventListener('DOMContentLoaded', function() {
   // Phones tap cards; a computer can't, so it gets one big code box instead
   var isDesktop = !(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)));
   function infoOf(code) { return (mode.info && mode.info[code]) || { name: '', cardType: 'social' }; }
+  // A different link for each card: every card asks for its own link and isn't ready until it has one
+  function linkOf(code) { return infoOf(code).url || (mode.sameLink ? mode.destinationUrl : '') || ''; }
+  function needLinks() { return (mode.added || []).filter(function (c) { return !linkOf(c); }); }
+  function linkBox(code) {
+    return '<div class="ngt-linkrow"><input type="url" class="ngz-modal-input" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://your-link.com" aria-label="Link for card ' + ngtEsc(code) + '" data-ilink="' + ngtEsc(code) + '" value="' + ngtEsc(infoOf(code).url || '') + '"><button type="button" class="ngt-small-btn" data-savelink="' + ngtEsc(code) + '">Save</button></div>';
+  }
+  function linkTag(code) { return mode.sameLink ? '' : (linkOf(code) ? '<span class="ngt-tag ok">Ready</span>' : '<span class="ngt-tag need">Needs a link</span>'); }
   function segHtml(code, type) {
     return '<div class="ngt-seg" data-seg="' + ngtEsc(code) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-ctype="' + t[0] + '" class="' + (t[0] === type ? 'on' : '') + '">' + t[1] + '</button>';
@@ -2547,7 +2566,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var focused = document.activeElement && list.contains(document.activeElement) ? document.activeElement.getAttribute('data-iname') : null;
     var others = mode.added.filter(function (c) { return !(current && current.status === 'added' && current.cardId === c); });
     // Keep what someone is typing: rebuild only when the list itself changed
-    var key = others.join(',') + '|' + mode.blocked.join(',');
+    var key = others.join(',') + '|' + mode.blocked.join(',') + '|' + others.map(function (c) { return linkOf(c) ? 1 : 0; }).join('');
     if (list.getAttribute('data-key') === key) {
       others.forEach(function (c) {
         var seg = list.querySelector('[data-seg="' + c + '"]');
@@ -2558,7 +2577,8 @@ document.addEventListener('DOMContentLoaded', function() {
     list.setAttribute('data-key', key);
     list.innerHTML = others.map(function (c) {
       var i = infoOf(c);
-      return '<div class="ngt-item' + (isDesktop && c === lastNew ? ' ngt-new' : '') + '"><div class="ngt-item-head"><b>' + ngtEsc(c) + '</b><span class="ngt-saved" data-saved="' + ngtEsc(c) + '"></span></div>' +
+      return '<div class="ngt-item' + (isDesktop && c === lastNew ? ' ngt-new' : '') + (mode.sameLink ? '' : ' ngt-haslink') + '"><div class="ngt-item-head"><b>' + ngtEsc(c) + '</b>' + linkTag(c) + '<span class="ngt-saved" data-saved="' + ngtEsc(c) + '"></span></div>' +
+        (mode.sameLink ? '' : linkBox(c)) +
         '<input type="text" class="ngz-modal-input" maxlength="40" placeholder="Name, e.g. Table 1" aria-label="Name for card ' + ngtEsc(c) + '" data-iname="' + ngtEsc(c) + '" value="' + ngtEsc(i.name) + '">' +
         segHtml(c, i.cardType) + '</div>';
     }).join('') + mode.blocked.map(function (c) {
@@ -2575,8 +2595,9 @@ document.addEventListener('DOMContentLoaded', function() {
     var c = ngtEsc(r.cardId || ''), m;
     if (r.status === 'added') {
       lastNew = r.cardId;
-      var linked = mode.sameLink && mode.destinationUrl;
-      m = '<div class="ngt-msg ok">' + c + ' added' + (linked ? ' and activated. It opens ' + ngtEsc(mode.destinationUrl) + '.' : '. It has no link yet.') + ' You can name it below.</div>';
+      var linked = linkOf(r.cardId);
+      m = linked ? '<div class="ngt-msg ok">' + c + ' added and activated. It opens ' + ngtEsc(linked) + '. You can name it below.</div>'
+        : '<div class="ngt-msg info">' + c + ' added. Now paste its link in the row below.</div>';
     } else if (r.status === 'already_yours') {
       m = '<div class="ngt-msg info">' + c + ' is already in your list. Nothing changed.</div>';
     } else if (r.status === 'other_account') {
@@ -2625,9 +2646,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var box = $('ngtAddResult'), h;
     if (r.status === 'added') {
       var i = infoOf(r.cardId);
-      var linked = mode.sameLink && mode.destinationUrl;
-      h = '<div class="ngt-bigcheck">' + CHECK + '</div><h3>' + (linked ? 'Added and activated, ready to go' : 'Added to your account') + '</h3>' +
-        '<p>' + (linked ? 'Card ' + r.position + ' now opens ' + ngtEsc(mode.destinationUrl) : 'Card ' + r.position + ' has no link yet. You can set it in Your Cards.') + '</p>' +
+      var linked = linkOf(r.cardId);
+      h = '<div class="ngt-bigcheck' + (linked ? '' : ' info') + '" id="ngtCurCheck">' + CHECK + '</div><h3 id="ngtCurTitle">' + (linked ? 'Added and activated, ready to go' : 'Added. Now add its link') + '</h3>' +
+        '<p id="ngtCurSub">' + (linked ? 'Card ' + r.position + ' now opens ' + ngtEsc(linked) : 'Card ' + r.position + ' is in your account. Paste the page this card should open.') + '</p>' +
+        (mode.sameLink ? '' : '<div style="text-align:left"><label class="ngz-modal-label">Link for this card</label>' + linkBox(r.cardId) + '</div>') +
         '<div class="ngt-codebox"><div class="ngt-qr" id="ngtQr"></div><div><div class="ngt-hint" style="margin:0">Card code</div><div class="ngt-code">' + ngtEsc(r.cardId) + '</div></div></div>' +
         '<div style="text-align:left"><label class="ngz-modal-label" for="ngtCurName">Name this card</label>' +
         '<input type="text" class="ngz-modal-input" id="ngtCurName" maxlength="40" placeholder="e.g. Table ' + r.position + '" data-iname="' + ngtEsc(r.cardId) + '" value="' + ngtEsc(i.name) + '" style="margin-bottom:4px">' +
@@ -2674,17 +2696,46 @@ document.addEventListener('DOMContentLoaded', function() {
   function saveName(code, name) {
     api('/api/rename', { items: [{ cardId: code, name: name }] }).then(function (d) {
       if (!d.success) { savedNote(code, d.error || 'Could not save'); return; }
-      mode.info[code] = { name: name.trim(), cardType: infoOf(code).cardType };
+      mode.info[code] = { name: name.trim(), cardType: infoOf(code).cardType, url: infoOf(code).url || '' };
       savedNote(code, 'Saved');
     }).catch(function () { savedNote(code, 'Could not save. Check your connection.'); });
   }
   function saveType(code, type) {
     api('/api/card-type', { cardIds: [code], cardType: type }).then(function (d) {
       if (!d.success) { savedNote(code, d.error || 'Could not save'); return; }
-      mode.info[code] = { name: infoOf(code).name, cardType: type };
+      mode.info[code] = { name: infoOf(code).name, cardType: type, url: infoOf(code).url || '' };
       savedNote(code, 'Saved');
     }).catch(function () { savedNote(code, 'Could not save. Check your connection.'); });
   }
+  function saveLink(code) {
+    var inp = document.querySelector('[data-ilink="' + code + '"]');
+    if (!inp) return;
+    var u = inp.value.trim();
+    if (!validUrl(u)) { savedNote(code, 'Enter a link starting with http:// or https://'); inp.focus(); return; }
+    savedNote(code, 'Saving...');
+    api('/api/bulk-link', { cardIds: [code], destinationUrl: u }).then(function (d) {
+      if (!d.success || !d.changed) { savedNote(code, (d && d.error) || 'Could not save'); return; }
+      mode.info[code] = { name: infoOf(code).name, cardType: infoOf(code).cardType, url: u };
+      savedNote(code, 'Saved');
+      $('ngtAddMsg').innerHTML = '';
+      if (current && current.status === 'added' && current.cardId === code && $('ngtCurTitle')) {
+        $('ngtCurCheck').className = 'ngt-bigcheck';
+        $('ngtCurTitle').textContent = 'Added and activated, ready to go';
+        $('ngtCurSub').textContent = 'Card ' + current.position + ' now opens ' + u;
+      }
+      $('ngtAddedList').removeAttribute('data-key');
+      renderItems();
+      if (isDesktop) $('ngtTypeCode').focus();
+    }).catch(function () { savedNote(code, 'Could not save. Check your connection.'); });
+  }
+  $('ngtAddingOverlay').addEventListener('keydown', function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute('data-ilink');
+    if (c && e.key === 'Enter') { e.preventDefault(); saveLink(c); }
+  });
+  $('ngtAddingOverlay').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-savelink]');
+    if (b) saveLink(b.getAttribute('data-savelink'));
+  });
   $('ngtAddingOverlay').addEventListener('change', function (e) {
     var c = e.target.getAttribute && e.target.getAttribute('data-iname');
     if (c) saveName(c, e.target.value);
@@ -2808,7 +2859,15 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   $('ngtDoneBtn').addEventListener('click', finishAdding);
 
+  var doneWarned = false;
   function finishAdding() {
+    var left = mode.active || mode.added ? needLinks() : [];
+    if (!mode.sameLink && left.length && !doneWarned) {
+      doneWarned = true;
+      $('ngtAddMsg').innerHTML = '<div class="ngt-msg warn">' + (left.length === 1 ? '1 card still needs a link: ' : left.length + ' cards still need a link: ') + ngtEsc(left.join(', ')) + '. ' + (left.length === 1 ? 'Paste its link' : 'Paste their links') + ', or tap Done again to finish and add ' + (left.length === 1 ? 'it' : 'them') + ' later from Your Cards.</div>';
+      return;
+    }
+    doneWarned = false;
     clearInterval(pollTimer);
     api('/api/add-mode/stop', {}).then(function (d) {
       close('ngtAddingOverlay');
