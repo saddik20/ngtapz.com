@@ -2186,7 +2186,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="ngz-modal-overlay" id="ngtStartOverlay">
   <div class="ngz-modal-box ngt-box-scroll">
     <h3>Add more cards</h3>
-    <p class="ngt-hint">Tap each new card on this phone, one after another. Each one is added to your account right away, and you can name it on the same screen.</p>
+    <p class="ngt-hint">First pick the link for your new cards. Then you tap each card on this phone, and each one is added to your account right away.</p>
     <p class="ngz-modal-label" style="margin-top:8px">Same link for all new cards?</p>
     <label class="ngt-choice on" id="ngtChoiceSame"><input type="radio" name="ngtLinkChoice" value="same" checked><div><b>Yes, same link</b><span>Every new card opens the link below.</span></div></label>
     <div id="ngtSameWrap">
@@ -2476,7 +2476,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtStartLink').value = ref ? ref.destinationUrl : '';
     $('ngtStartError').textContent = '';
     setChoice(true);
-    if (isDesktop) document.querySelector('#ngtStartOverlay .ngt-hint').textContent = 'Type or paste each new card code here. Each card is added to your account right away, and you can name it on the same screen. On a phone you can just tap each card.';
+    if (isDesktop) document.querySelector('#ngtStartOverlay .ngt-hint').textContent = 'First pick the link for your new cards. On the next screen you type or paste each card\'s code, and each one is added to your account right away.';
     open('ngtStartOverlay');
   }
   $('ngtChoiceSame').addEventListener('click', function () { setChoice(true); });
