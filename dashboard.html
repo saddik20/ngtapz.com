@@ -1299,6 +1299,21 @@ body.ngt-selecting .ngt-selectbar{display:flex}
 .ngt-rows .ngt-item.ngt-new{border-color:#2E9D52;background:#F3FAF5;animation:ngtPop .3s ease-out}
 .ngt-desk-box .ngz-modal-actions{position:sticky;bottom:-32px;background:#fff;padding:12px 0 0;margin-bottom:-8px}
 @media (max-width:640px){.ngt-rows .ngt-item{grid-template-columns:1fr}}
+/* Select bar up top, under Select cards; search box beside it */
+.ngt-selectbar{position:sticky;top:10px;left:auto;bottom:auto;transform:none;width:100%;margin:0 0 14px;z-index:50}
+.ngt-selectbar .ngt-cancel{display:none}
+body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1D1F}
+.ngt-search{flex:1 1 220px;min-width:180px}
+.ngt-search input{width:100%;box-sizing:border-box;min-height:40px;border-radius:999px;border:1.5px solid #E3E3E8;padding:0 16px;font:500 .9rem 'Plus Jakarta Sans',sans-serif;background:#fff;color:#1D1D1F;outline:none}
+.ngt-search input:focus{border-color:#2E9D52}
+.ngt-hide{display:none!important}
+.ngt-nomatch{color:#6E6E73;font-size:.9rem;margin:0 0 14px}
+@media (max-width:768px){.ngt-search{flex-basis:100%}}
+/* Name your cards: folder first, quick fill only that folder */
+.ngt-folders{margin:4px 0 12px}
+.ngt-folders button span{display:inline-block;margin-left:4px;font-weight:600;opacity:.7}
+.ngt-fill{background:#F5F5F7;border-radius:14px;padding:12px;margin:0 0 12px}
+.ngt-fill .ngz-modal-input{margin-bottom:0;background:#fff}
 </style>
 </head>
 <body>
@@ -2226,8 +2241,18 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="ngz-modal-overlay" id="ngtNamesOverlay">
   <div class="ngz-modal-box ngt-box-wide ngt-box-scroll">
     <h3 id="ngtNamesTitle">Name your cards</h3>
-    <p class="ngt-hint">Only you see these names. Leave one empty to keep it as it is.</p>
-    <button class="ngt-link-btn" id="ngtQuickFill">Quick fill: Table 1 to 1</button>
+    <p class="ngt-hint">Pick a folder first. Only you see these names, and an empty box keeps the name it has.</p>
+    <div class="ngt-seg ngt-folders" role="tablist">
+      <button type="button" data-nfolder="menu">Menu <span>0</span></button>
+      <button type="button" data-nfolder="review">Google review <span>0</span></button>
+      <button type="button" data-nfolder="social">Social <span>0</span></button>
+    </div>
+    <div class="ngt-fill" id="ngtFillWrap">
+      <label class="ngz-modal-label" for="ngtFillStart">Quick fill, starting at</label>
+      <div class="ngt-row"><input type="text" id="ngtFillStart" class="ngz-modal-input" maxlength="36" autocomplete="off"><button type="button" class="ngt-small-btn" id="ngtQuickFill">Fill</button></div>
+      <p class="ngt-hint" style="margin:6px 0 0">Change it to Table A, Patio 1 or anything you use. It counts up from there, only in this folder.</p>
+    </div>
+    <p class="ngt-hint" id="ngtSocialNote" style="display:none">Name each social card your own way.</p>
     <div class="ngt-names" id="ngtNamesList"></div>
     <p class="ngz-modal-error" id="ngtNamesError"></p>
     <div class="ngz-modal-actions">
@@ -2339,10 +2364,52 @@ document.addEventListener('DOMContentLoaded', function() {
     var tools = document.createElement('div');
     tools.className = 'ngt-tools'; tools.id = 'ngtTools';
     tools.innerHTML = '<button type="button" class="ngt-tool-btn" id="ngtNameAllBtn">Name your cards</button>' +
-      '<button type="button" class="ngt-tool-btn" id="ngtSelectBtn">Select cards</button>';
+      '<button type="button" class="ngt-tool-btn" id="ngtSelectBtn">Select cards</button>' +
+      '<div class="ngt-search"><input type="search" id="ngtSearch" placeholder="Search cards: table 3, menu, Facebook" aria-label="Search your cards" autocomplete="off" autocorrect="off" spellcheck="false"></div>';
     head.parentNode.insertBefore(tools, head.nextSibling);
-    $('ngtNameAllBtn').addEventListener('click', function () { openNames(cards().map(function (c) { return c.cardId; }), false); });
-    $('ngtSelectBtn').addEventListener('click', startSelect);
+    // The select bar sits right under these buttons, where the cards are
+    head.parentNode.insertBefore($('ngtSelectBar'), tools.nextSibling);
+    var none = document.createElement('p');
+    none.className = 'ngt-nomatch'; none.id = 'ngtNoMatch'; none.style.display = 'none';
+    head.parentNode.insertBefore(none, $('ngtSelectBar').nextSibling);
+    $('ngtNameAllBtn').addEventListener('click', function () { openNames(); });
+    $('ngtSelectBtn').addEventListener('click', function () { if (selecting) stopSelect(); else startSelect(); });
+    $('ngtSearch').addEventListener('input', applySearch);
+    $('ngtSearch').addEventListener('keydown', function (e) { if (e.key === 'Escape') { this.value = ''; applySearch(); } });
+  }
+
+  // ---------- Search your cards: name, code, folder or platform ----------
+  var PLATFORM_NAMES = { google: 'Google Review', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', snapchat: 'Snapchat', menu: 'Digital Menu', other: 'Custom Link', whatsapp: 'WhatsApp', yelp: 'Yelp', linkedin: 'LinkedIn', youtube: 'YouTube', x: 'X', twitter: 'Twitter' };
+  var FOLDER_WORDS = { social: 'social media', menu: 'menu', review: 'google review' };
+  function searchText(c) {
+    var host = '';
+    try { host = c.destinationUrl ? new URL(c.destinationUrl).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    return [c.name || '', c.cardId, FOLDER_WORDS[c.cardType] || 'social media', c.platform || '', PLATFORM_NAMES[c.platform] || '', host].join(' ').toLowerCase();
+  }
+  function applySearch() {
+    var box = $('ngtSearch');
+    if (!box) return;
+    var q = box.value.trim().toLowerCase();
+    var words = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    document.querySelectorAll('.card-group').forEach(function (g) {
+      var inGroup = 0;
+      g.querySelectorAll('.card-list-item[data-card]').forEach(function (it) {
+        var c = cardById(it.getAttribute('data-card'));
+        var hay = c ? searchText(c) : '';
+        var ok = words.every(function (w) { return hay.indexOf(w) >= 0; });
+        it.classList.toggle('ngt-hide', !ok);
+        if (ok) inGroup++;
+      });
+      g.classList.toggle('ngt-hide', words.length > 0 && inGroup === 0);
+      if (words.length && inGroup) g.classList.add('expanded');
+      shown += inGroup;
+    });
+    var nm = $('ngtNoMatch');
+    if (nm) {
+      nm.style.display = words.length && !shown ? 'block' : 'none';
+      nm.textContent = 'No cards match "' + box.value.trim() + '".';
+    }
   }
 
   // Scans over time: pick one card or all cards
@@ -2388,6 +2455,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     if (selecting) expandAll();
     updateSelectBar();
+    applySearch();
   };
 
   // ---------- Add more cards ----------
@@ -2742,37 +2810,89 @@ document.addEventListener('DOMContentLoaded', function() {
   // ---------- Names ----------
   function cardById(id) { return cards().filter(function (c) { return c.cardId === id; })[0]; }
   function positionOf(id) { var ids = cards().map(function (c) { return c.cardId; }); return ids.indexOf(id) + 1; }
-  function openNames(ids, justAdded) {
-    namesFor = ids.slice();
-    $('ngtNamesTitle').textContent = justAdded
-      ? 'Name the ' + ids.length + plural(ids.length, ' card', ' cards') + ' you just added'
-      : 'Name your cards';
+  // Name your cards: one folder at a time, so table names never land on social or review cards
+  var namesFolder = 'menu', pendingNames = {};
+  var FILL_START = { menu: 'Table 1', review: 'Counter 1' };
+  function folderOf(c) { return c.cardType === 'menu' || c.cardType === 'review' ? c.cardType : 'social'; }
+  function folderCards(f) {
+    return cards().filter(function (c) { return folderOf(c) === f; })
+      .sort(function (a, b) { return String(a.setupDate || '').localeCompare(String(b.setupDate || '')); });
+  }
+  function keepTyped() {
+    document.querySelectorAll('[data-name-for]').forEach(function (inp) { pendingNames[inp.getAttribute('data-name-for')] = inp.value; });
+  }
+  // "Table 1" counts 1, 2, 3; "Table A" counts A, B, C; anything else gets 1, 2, 3 added
+  function fillNames(startText, n) {
+    var t = String(startText || '').trim(), m, out = [], i;
+    if ((m = t.match(/^(.*?)(\d+)$/))) {
+      for (i = 0; i < n; i++) out.push(m[1] + (parseInt(m[2], 10) + i));
+    } else if ((m = t.match(/^(.*?)([A-Za-z])$/)) && (m[1] === '' || /\s$/.test(m[1]))) {
+      var base = m[2].toUpperCase() === m[2] ? 65 : 97, at = m[2].charCodeAt(0) - base;
+      for (i = 0; i < n; i++) {
+        var k = at + i, label = '';
+        do { label = String.fromCharCode(base + (k % 26)) + label; k = Math.floor(k / 26) - 1; } while (k >= 0);
+        out.push(m[1] + label);
+      }
+    } else {
+      for (i = 0; i < n; i++) out.push((t ? t + ' ' : '') + (i + 1));
+    }
+    return out;
+  }
+  function showFolder(f) {
+    keepTyped();
+    namesFolder = f;
+    document.querySelectorAll('[data-nfolder]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-nfolder') === f); });
+    var list = folderCards(f);
     $('ngtNamesError').textContent = '';
-    $('ngtNamesList').innerHTML = ids.map(function (id) {
-      var c = cardById(id);
-      return '<div class="ngt-name-row"><code>' + ngtEsc(id) + '</code>' +
-        '<input type="text" class="ngz-modal-input" maxlength="40" data-name-for="' + ngtEsc(id) + '" placeholder="e.g. Table 1" aria-label="Name for card ' + ngtEsc(id) + '" value="' + ngtEsc(c && c.name ? c.name : '') + '"></div>';
-    }).join('');
-    var pos = ids.map(function (id) { return positionOf(id) || 0; }).filter(Boolean);
-    var lo = pos.length ? Math.min.apply(null, pos) : 1, hi = pos.length ? Math.max.apply(null, pos) : 1;
-    $('ngtQuickFill').textContent = 'Quick fill: Table ' + lo + (hi > lo ? ' to ' + hi : '');
-    $('ngtQuickFill').style.display = ids.length ? 'inline-block' : 'none';
+    $('ngtNamesList').innerHTML = list.length ? list.map(function (c) {
+      var v = pendingNames.hasOwnProperty(c.cardId) ? pendingNames[c.cardId] : (c.name || '');
+      return '<div class="ngt-name-row"><code>' + ngtEsc(c.cardId) + '</code>' +
+        '<input type="text" class="ngz-modal-input" maxlength="40" data-name-for="' + ngtEsc(c.cardId) + '" placeholder="' + (f === 'social' ? 'e.g. Instagram front desk' : 'e.g. ' + FILL_START[f]) + '" aria-label="Name for card ' + ngtEsc(c.cardId) + '" value="' + ngtEsc(v) + '"></div>';
+    }).join('') : '<p class="ngt-hint">No cards in this folder.</p>';
+    var fill = $('ngtFillWrap');
+    if (f === 'social' || !list.length) {
+      fill.style.display = 'none';
+      $('ngtSocialNote').style.display = f === 'social' && list.length ? 'block' : 'none';
+    } else {
+      fill.style.display = 'block';
+      $('ngtSocialNote').style.display = 'none';
+      $('ngtFillStart').value = FILL_START[f];
+      updateFillBtn();
+    }
+  }
+  function updateFillBtn() {
+    var n = folderCards(namesFolder).length, names = fillNames($('ngtFillStart').value, n);
+    $('ngtQuickFill').textContent = n ? 'Fill ' + names[0] + (n > 1 ? ' to ' + names[n - 1] : '') : 'Fill';
+  }
+  function openNames() {
+    pendingNames = {};
+    var counts = { menu: folderCards('menu').length, review: folderCards('review').length, social: folderCards('social').length };
+    document.querySelectorAll('[data-nfolder]').forEach(function (b) {
+      var f = b.getAttribute('data-nfolder');
+      b.querySelector('span').textContent = counts[f];
+    });
+    $('ngtNamesTitle').textContent = 'Name your cards';
+    $('ngtNamesList').innerHTML = '';
+    showFolder(counts.menu ? 'menu' : counts.review ? 'review' : 'social');
     open('ngtNamesOverlay');
   }
+  document.querySelectorAll('[data-nfolder]').forEach(function (b) {
+    b.addEventListener('click', function () { showFolder(b.getAttribute('data-nfolder')); });
+  });
+  $('ngtFillStart').addEventListener('input', updateFillBtn);
   $('ngtQuickFill').addEventListener('click', function () {
-    document.querySelectorAll('[data-name-for]').forEach(function (inp) {
-      var p = positionOf(inp.getAttribute('data-name-for'));
-      if (p) inp.value = 'Table ' + p;
-    });
+    var inputs = document.querySelectorAll('#ngtNamesList [data-name-for]');
+    var names = fillNames($('ngtFillStart').value, inputs.length);
+    inputs.forEach(function (inp, i) { inp.value = names[i]; });
   });
   $('ngtNamesCancel').addEventListener('click', function () { close('ngtNamesOverlay'); });
   $('ngtNamesSave').addEventListener('click', function () {
     var items = [];
-    document.querySelectorAll('[data-name-for]').forEach(function (inp) {
-      var id = inp.getAttribute('data-name-for');
+    keepTyped();
+    Object.keys(pendingNames).forEach(function (id) {
       var c = cardById(id);
-      var v = inp.value.trim();
-      if (v && (!c || v !== (c.name || ''))) items.push({ cardId: id, name: v });
+      var v = String(pendingNames[id] || '').trim();
+      if (v && c && v !== (c.name || '')) items.push({ cardId: id, name: v });
     });
     if (!items.length) { close('ngtNamesOverlay'); return; }
     var btn = $('ngtNamesSave'); btn.disabled = true; btn.textContent = 'Saving...';
@@ -2805,8 +2925,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // ---------- Select several + change link ----------
   function expandAll() { document.querySelectorAll('.card-group').forEach(function (g) { g.classList.add('expanded'); }); }
-  function startSelect() { selecting = true; selected = {}; document.body.classList.add('ngt-selecting'); window.ngtAfterRender(); }
-  function stopSelect() { selecting = false; selected = {}; document.body.classList.remove('ngt-selecting'); window.ngtAfterRender(); }
+  function startSelect() { selecting = true; selected = {}; document.body.classList.add('ngt-selecting'); $('ngtSelectBtn').textContent = 'Cancel'; window.ngtAfterRender(); }
+  function stopSelect() { selecting = false; selected = {}; document.body.classList.remove('ngt-selecting'); if ($('ngtSelectBtn')) $('ngtSelectBtn').textContent = 'Select cards'; window.ngtAfterRender(); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && selecting && !document.querySelector('.ngz-modal-overlay.show')) stopSelect();
+  });
+  document.addEventListener('click', function (e) {
+    if (!selecting || !e.target.closest) return;
+    if (e.target.closest('#cardGroups, #ngtTools, #ngtSelectBar, .ngz-modal-overlay, .ngt-toast')) return;
+    if (!document.body.contains(e.target)) return;
+    stopSelect();
+  });
   function selCount() { return Object.keys(selected).length; }
   function updateSelectBar() {
     var n = selCount(), total = cards().length;
