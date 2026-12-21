@@ -1340,6 +1340,15 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 .ngt-loginhelp{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 2px 0}
 .ngt-loginhelp button{background:none;border:0;padding:4px 0;color:#237A40;font:600 .88rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:underline}
 .ngt-hintmail{font-family:'SF Mono',Monaco,monospace;font-weight:800;letter-spacing:.02em}
+
+/* Already added: red code box, shake, flash the existing row */
+.ngt-msg.err{background:#FEF3F2;color:#B42318;font-weight:600}
+#ngtTypeCode.ngt-dup{border-color:#D93025!important;background:#FEF3F2;color:#B42318;box-shadow:0 0 0 3px rgba(217,48,37,.15)}
+.ngt-shake{animation:ngtShake .45s ease-in-out}
+@keyframes ngtShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.ngt-item.ngt-flash{animation:ngtFlash 1.6s ease-out}
+@keyframes ngtFlash{0%,30%{background:#FEF3F2;border-color:#D93025;box-shadow:0 0 0 3px rgba(217,48,37,.25)}100%{box-shadow:0 0 0 0 rgba(217,48,37,0)}}
+@media (prefers-reduced-motion: reduce){.ngt-shake{animation:none}}
 </style>
 </head>
 <body>
@@ -2649,7 +2658,7 @@ document.addEventListener('DOMContentLoaded', function() {
       m = linked ? '<div class="ngt-msg ok">' + c + ' added and activated. It opens ' + ngtEsc(linked) + '. You can name it below.</div>'
         : '<div class="ngt-msg info">' + c + ' added. Now paste its link in the row below.</div>';
     } else if (r.status === 'already_yours') {
-      m = '<div class="ngt-msg info">' + c + ' is already in your list. Nothing changed.</div>';
+      m = '<div class="ngt-msg err">' + dupText(r) + '</div>';
     } else if (r.status === 'other_account') {
       m = '<div class="ngt-msg warn">' + c + ' belongs to another account, so it wasn\'t added.</div>';
     } else {
@@ -2659,6 +2668,39 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtAddResult').style.display = 'none';
     $('ngtAddedList').removeAttribute('data-key');
     renderItems();
+    if (r.status === 'already_yours') {
+      var tb = $('ngtTypeCode');
+      tb.value = r.cardId || '';
+      shake(tb, 'ngt-dup');
+      flashRow(r.cardId);
+    }
+  }
+  // Already added: say which card it is, shake, and flash its row so they see where it is
+  function dupName(r) {
+    var c = r.cardId || '', known = cardById(c);
+    return r.name || infoOf(c).name || (known && known.name) || '';
+  }
+  function dupText(r) {
+    var n = dupName(r), c = ngtEsc(r.cardId || '');
+    return 'Already added: ' + c + (n ? ' is your ' + ngtEsc(n) + '.' : ' is already in your list.') + ' Nothing changed.';
+  }
+  function shake(el, cls) {
+    if (!el) return;
+    el.classList.remove('ngt-shake');
+    void el.offsetWidth;
+    el.classList.add('ngt-shake');
+    if (cls) el.classList.add(cls);
+    setTimeout(function () { el.classList.remove('ngt-shake'); }, 500);
+  }
+  function flashRow(code) {
+    var f = document.querySelector('#ngtAddedList [data-iname="' + code + '"]');
+    var row = f && f.closest ? f.closest('.ngt-item') : null;
+    if (!row) return;
+    row.classList.remove('ngt-flash');
+    void row.offsetWidth;
+    row.classList.add('ngt-flash');
+    try { row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    setTimeout(function () { row.classList.remove('ngt-flash'); }, 1800);
   }
   var deskReady = false;
   function setupDesk() {
@@ -2706,7 +2748,8 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="ngt-saved" data-saved="' + ngtEsc(r.cardId) + '"></div>' +
         '<label class="ngz-modal-label">Card type</label>' + segHtml(r.cardId, i.cardType) + '</div>';
     } else if (r.status === 'already_yours') {
-      h = '<div class="ngt-bigcheck info">' + CHECK + '</div><h3>' + ngtEsc(r.cardId) + ' is already in your list</h3><p>Nothing changed. Tap your next card.</p>';
+      var dn = dupName(r);
+      h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>Already added</h3><p>' + ngtEsc(r.cardId) + (dn ? ' is your ' + ngtEsc(dn) + '.' : ' is already in your list.') + ' Nothing changed. Tap your next card.</p>';
     } else if (r.status === 'other_account') {
       h = '<div class="ngt-bigcheck warn">' + CROSS + '</div><h3>' + ngtEsc(r.cardId) + ' belongs to another account</h3><p>It wasn\'t added. Set it aside and tap your next card.</p>';
     } else {
@@ -2721,6 +2764,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $('ngtAddedList').removeAttribute('data-key');
     renderItems();
     var ov = $('ngtAddingOverlay').querySelector('.ngz-modal-box'); if (ov) ov.scrollTop = 0;
+    if (r.status === 'already_yours') { shake(box); setTimeout(function () { flashRow(r.cardId); }, 350); }
   }
   function showNext() {
     current = null;
@@ -2885,6 +2929,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   $('ngtTypeBtn').addEventListener('click', function () { addCode($('ngtTypeCode').value); });
   $('ngtTypeCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') addCode($('ngtTypeCode').value); });
+  $('ngtTypeCode').addEventListener('input', function () { this.classList.remove('ngt-dup'); });
   // Android: read the card right on this screen, so the page never leaves
   $('ngtNfcBtn').addEventListener('click', function () {
     try {
