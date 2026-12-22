@@ -1618,7 +1618,9 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-sw button{border:0;background:none;border-radius:999px;padding:6px 14px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#5E6560;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .ngr-up-sw button i{width:12px;height:12px;border-radius:50%;border:1px solid #C9CEC8;display:inline-block}
 .ngr-up-sw button.on{background:#fff;color:#151716;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.ngr-up-deal{align-self:flex-start;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#B12704;background:#FFF1EC;border:1px dashed #F2B8A6;border-radius:8px;padding:4px 8px}
+.ngr-up-deal{align-self:flex-start;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#fff;background:#CC0C39;border-radius:6px;padding:4px 8px}
+.ngr-up-trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 16px;font-size:13px;color:#5E6560}
+.ngr-up-trust span::before{content:'\2713';color:#2E9D52;font-weight:800;margin-right:6px}
 .ngr-up-card .cta{margin-top:auto;padding-top:6px}
 .ngr-up-card .cta .ngr-amz{width:100%;margin:0}
 .ngr-up-own{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#237A40;background:#F4FBF6;border:1px solid #CDEBD6;border-radius:999px;padding:5px 12px 5px 6px}
@@ -3713,7 +3715,7 @@ document.addEventListener('DOMContentLoaded', function() {
   };
   ['stand', 'review', 'social', 'menu'].forEach(function (k) { NGR_SHOP[k].link = NGR_SHOP[k].v.black.link; NGR_SHOP[k].thumb = NGR_SHOP[k].v.black.img; });
   // A real Amazon deal, only when one is running: { text: '...', ends: 'YYYY-MM-DD', on: ['stand'] }. It hides itself after the end date.
-  var NGR_DEAL = { text: 'PLACEHOLDER: a real deal or low-stock note shows here only when true', ends: '2026-12-31', on: ['stand', 'review'] };
+  var NGR_DEAL = { text: '5% coupon on Amazon', ends: '2026-12-24', on: ['stand', 'review', 'social'] };
   function kindOf(c) {
     var k = linkKind(c.destinationUrl);
     if (k === 'google' || c.cardType === 'review') return 'google';
@@ -3758,6 +3760,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<div class="ngr-up-head"><div><h2>Recommended for you</h2><p>Goes great with your NGTAPZ cards. Every business needs reviews and followers.</p>' +
             '</div><span class="sp"></span><button type="button" class="ngr-up-hide" id="ngrUpHide">Hide</button></div>' +
       '<div class="ngr-up-proof"><strong>3\u20135x</strong><span>more Google reviews for businesses we set up with a review stand, starting in the first week. Guests tap at the table or checkout instead of searching Google later.</span></div>' +
+      '<div class="ngr-up-trust"><span>Ships from Amazon</span><span>Free delivery on orders over $35</span><span>No app, no subscription</span></div>' +
       '<div class="ngr-up-row">' + html + '</div>';
     $('ngrUpHide').onclick = function () { store('ngr_upsell_hidden', 1); upsell(); };
     box.querySelectorAll('.ngr-up-sw button').forEach(function (b) { b.onclick = function () { ngrUpColor[b.getAttribute('data-k')] = b.getAttribute('data-c'); upsell(); }; });
