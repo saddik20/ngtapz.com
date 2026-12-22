@@ -1618,7 +1618,6 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-card .tag{position:absolute;top:12px;left:12px;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#151716;color:#fff}
 .ngr-up-card .tag.soft{background:#EEF7F1;color:#237A40}
 .ngr-up-card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.ngr-more{font-size:14px!important;padding:7px 14px!important}
 .ngr-up-card b{font:800 18px/1.25 'Plus Jakarta Sans',sans-serif;color:#151716}
 .ngr-up-card p{margin:0;font-size:14px;line-height:1.45;color:#5E6560}
 .ngr-up-card p.soft{font-size:13px;color:#237A40;font-weight:600}
@@ -1651,14 +1650,25 @@ html.ngr-signed body{overscroll-behavior-y:contain}
   .ngr-up-proof strong{font-size:19px}
 }
 
-/* ===== Text sizes (Dec 22): 16px body on phone, 14px minimum for secondary text, 12px minimum for small labels ===== */
+/* ===== Type scale (Dec 22). One scale for the whole dashboard, phone / desktop (1024px+):
+   Section heading 26 / 30 · Card and product title 18 / 19 · Body, buttons, inputs 16 · Secondary text 14 / 15 ·
+   Small labels 12-13 · Recent activity one step smaller (heading 22 / 24, text 15, meta 13) ===== */
 .ngr-hl p{font-size:16px}
 .ngr-sub,.ngr-p{font-size:14px}
-.ngr-pan h2{font-size:19px}
+.ngr-pan h2{font-size:18px}
 .ngr-top5 .r{font-size:15px}
-.ngr-top .logout-btn,.ngr-topadd{font-size:15px}
-.ngr-cards .ngt-tool-btn,.ngt-tool-btn{font-size:15px}
-.ngt-seg button{font-size:14px}
+.ngr-top .logout-btn,.ngr-topadd{font-size:16px}
+.ngr-herocard .period-btn{font-size:16px}
+.ngt-chart-select,.ngr-herocard .ngt-chart-select{font-size:16px;min-height:46px}
+/* Your cards */
+.ngr-cards .cards-section-title{font-size:26px}
+.ngr-count{font-size:16px}
+.ngr-cards .add-card-btn,.ngr-cards .ngt-head-actions .add-card-btn{font-size:16px}
+.ngr-cards .ngt-search input{font-size:17px;min-height:52px}
+.ngr-cards .ngt-tool-btn,.ngt-tool-btn{font-size:16px;min-height:48px}
+.ngt-seg button{font-size:15px}
+.ngt-selectbar label{font-size:16px}
+.ngt-selectbar button{font-size:15px}
 .ngr-main .card-group-info h3{font-size:18px}
 .ngr-main .card-group-meta{font-size:15px}
 .ngr-main .card-list-details h4{font-size:18px}
@@ -1666,21 +1676,31 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-main .ngt-nolink,.ngr-pill{font-size:13px}
 .ngr-main .card-list-stat-label{font-size:13px}
 .ngr-url{font-size:14px}
-.ngr-main .card-mini-btn{font-size:15px!important}
-.ngr-main .activity-text{font-size:16px}
-.ngr-main .activity-meta,.ngr-main .activity-time{font-size:14px}
-.ngr-up-head p{font-size:17px}
+.ngr-main .card-mini-btn{font-size:15px!important;min-height:44px}
+.ngr-more{font-size:14px!important;padding:7px 14px!important}
+/* Recent activity: one step smaller */
+.ngr-main .activity-title{font-size:22px}
+.ngr-main .activity-text{font-size:15px}
+.ngr-main .activity-meta,.ngr-main .activity-time{font-size:13px}
+.ngr-showall{font-size:15px}
+/* Recommended for you */
+.ngr-up-head h2{font-size:26px}
 .ngr-up-proof{flex-wrap:wrap;gap:4px 12px;padding:14px 18px}
-.ngr-up-proof strong{font-size:24px}
+.ngr-up-proof strong{font-size:22px}
 .ngr-up-proof span{font-size:15px;color:#3E6B4C}
 .ngr-up-card .tag{font-size:12px}
-.ngr-up-card b{font-size:20px}
+.ngr-up-card b{font-size:19px}
 .ngr-up-card p{font-size:16px}
-.ngr-up-sw button{font-size:14px;padding:7px 16px}
 .ngr-up-deal{font-size:13px}
 .ngr-amz.sm{min-height:46px;font-size:16px}
 .ngr-amz.sm img{height:18px}
-@media (max-width:640px){.ngr-up-proof strong{font-size:21px}}
+@media (min-width:1024px){
+  .ngr-cards .cards-section-title,.ngr-up-head h2{font-size:30px}
+  .ngr-main .card-group-info h3,.ngr-main .card-list-details h4,.ngr-up-card b{font-size:19px}
+  .ngr-sub,.ngr-p,.ngr-url,.ngr-main .card-group-meta,.ngr-up-proof span{font-size:15px}
+  .ngr-main .activity-title{font-size:24px}
+  .ngr-up-proof strong{font-size:24px}
+}
 </style>
 </head>
 <body>
