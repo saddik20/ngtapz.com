@@ -1546,7 +1546,10 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 
 /* ===== Desktop layout (Dec 22): full width, light top, bigger content. Phone unchanged. ===== */
 @media (min-width:1024px){
-  .ngr-wrap{max-width:1800px;padding-left:clamp(24px,2.4vw,44px);padding-right:clamp(24px,2.4vw,44px)}
+  .ngr-wrap{max-width:1520px;padding-left:max(32px,4vw);padding-right:max(32px,4vw)}
+  .ngr-topadd{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
+  .ngr-main .activity-list:not(.ngr-all) .activity-item:nth-child(n+9){display:none!important}
+  .ngr-showall.ngr-need8{display:block;margin-top:14px}
   .ngr-top{background:#fff;color:#151716;border-bottom:1px solid #E6E9E5}
   .ngr-logo{color:#151716}
   .ngr-top .user-avatar{background:#E6F5EB;color:#237A40}
@@ -3728,6 +3731,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var sync = function () {
       var n = list.querySelectorAll('.activity-item').length;
       more.classList.toggle('ngr-need', n > 6);
+      more.classList.toggle('ngr-need8', n > 8);
       more.textContent = list.classList.contains('ngr-all') ? 'Show less' : 'Show all ' + n + ' scans';
     };
     more.addEventListener('click', function () { list.classList.toggle('ngr-all'); sync(); });
