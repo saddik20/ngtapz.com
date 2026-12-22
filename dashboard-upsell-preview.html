@@ -3943,15 +3943,15 @@ document.addEventListener('DOMContentLoaded', function() {
     list.parentNode.insertBefore(more, list.nextSibling);
     var sync = function () {
       var n = list.querySelectorAll('.activity-item').length;
-      var phone = window.matchMedia('(max-width:640px)').matches;
+      var phone = !!(window.matchMedia && window.matchMedia('(max-width:640px)').matches);
       more.classList.toggle('ngr-need', n > 3);
       more.classList.toggle('ngr-need8', n > 8);
       more.textContent = list.classList.contains('ngr-all') ? 'Show less' : (phone ? 'Show last ' + Math.min(n, 10) + ' scans' : 'Show all ' + n + ' scans');
     };
     more.addEventListener('click', function () { list.classList.toggle('ngr-all'); sync(); });
     new MutationObserver(sync).observe(list, { childList: true });
-    var pmq = window.matchMedia('(max-width:640px)');
-    if (pmq.addEventListener) pmq.addEventListener('change', sync); else if (pmq.addListener) pmq.addListener(sync);
+    var pmq = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
+    if (!pmq) {} else if (pmq.addEventListener) pmq.addEventListener('change', sync); else if (pmq.addListener) pmq.addListener(sync);
   }
 
   // Phone only: Devices / Locations switch in one box
