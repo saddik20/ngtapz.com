@@ -67,6 +67,19 @@
       'social-media-cards|buy|B0HT2QV2NT': 'maas_adg_3586CF22992984E51B9C1FC8B7DF96D1_afap_abs', // 4 cards
       'social-media-cards|buy|B0HT32VP9Q': 'maas_adg_C2FC0A27E1B82BE87769C5E6C15B3810_afap_abs' // 6 cards incl. 2 Google
     },
+    /* Amazon Attribution tags by placement, from campaign "NGTAPZ | ngtapz.com Homepage + Dashboard | US"
+       (576595069493311952), created Dec 22, 2026. One tag per placement; Amazon reports sales per product.
+       home = home page Buy on Amazon buttons and Shop on Amazon (ad group "NGTAPZ Homepage - Product Buy buttons")
+       dash = dashboard upsell buttons (ad group "NGTAPZ Dashboard - Upsell buttons") */
+    PLACEMENT_TAGS: {
+      home: 'maas_adg_4A0659B73D502DC00D4FF37592697071_afap_abs',
+      dash: 'maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs'
+    },
+    placed: function (asin, where) {
+      var t = asin && this.PLACEMENT_TAGS[where];
+      if (!t || !/^maas_adg_[0-9A-F]{32}_afap_abs$/.test(t)) return this.url(asin);
+      return 'https://www.amazon.com/dp/' + asin + '?maas=' + t + '&ref_=aa_maas&tag=maas';
+    },
     tagged: function (asin, page, slot) {
       var t = asin && page && this.PAGE_TAGS[page + '|' + slot + '|' + asin];
       if (!t || !/^maas_adg_[0-9A-F]{32}_afap_abs$/.test(t)) return this.url(asin);
