@@ -1165,6 +1165,11 @@ summary .pm svg{width:16px;height:16px}
 .ba-b .ig-grid{filter:saturate(.7)}
 .ig .ba-new{right:4px;top:30px}
 .ig-card{position:absolute;right:-14px;bottom:-22px;width:58px;z-index:3;transform:rotate(-12deg);filter:drop-shadow(0 10px 12px rgba(16,24,20,.3))}
+
+.steps-sub{color:var(--ink-2);margin-top:8px}
+.step .st-i{position:absolute;right:24px;top:24px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#1E7C3F;background:#fff;box-shadow:0 1px 2px rgba(16,24,20,.06)}
+.step .st-i svg{width:20px;height:20px}
+@media (max-width:620px){.step .st-i{right:0;top:12px;width:32px;height:32px;border-radius:10px}.step .st-i svg{width:16px;height:16px}}
 </style>
 </head>
 <body>
@@ -1463,13 +1468,14 @@ summary .pm svg{width:16px;height:16px}
 <section class="sec steps-sec" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Set up once.<br>Change it whenever.</h2>
+      <h2>How it works</h2>
+      <p class="steps-sub">Set up once. Change it whenever.</p>
     </div>
     <div class="steps" id="steps">
       <div class="track"><i id="trackFill"></i></div>
-      <div class="step"><div class="num">1</div><h3>Tap or scan your card</h3><p>Your phone opens the setup page. Nothing to download.</p></div>
-      <div class="step"><div class="num">2</div><h3>Choose the page</h3><p>Search your business for a review card, or add your profile or menu.</p></div>
-      <div class="step"><div class="num">3</div><h3>It's live</h3><p>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</p></div>
+      <div class="step"><div class="num">1</div><span class="st-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20a3 3 0 0 1 -3 -3v-11l5 5" /> <path d="M13 4a3 3 0 0 1 3 3v11l-5 -5" /> <path d="M4 7a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3l0 -10" /></svg></span><h3>Tap or scan</h3><p>Your phone opens the setup page. Nothing to download.</p></div>
+      <div class="step"><div class="num">2</div><span class="st-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M18.5 18.5l2.5 2.5" /> <path d="M4 6h16" /> <path d="M4 12h4" /> <path d="M4 18h4" /></svg></span><h3>Choose the page</h3><p>Search your business for a review card, or add your profile or menu.</p></div>
+      <div class="step"><div class="num">3</div><span class="st-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /></svg></span><h3>It's live</h3><p>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</p></div>
     </div>
   </div>
 </section>
