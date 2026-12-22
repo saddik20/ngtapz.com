@@ -1584,12 +1584,12 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-head .sp{flex:1}
 .ngr-up-hide{border:1px solid #E3E6E2;background:#fff;border-radius:999px;min-height:40px;padding:0 16px;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#5E6560;cursor:pointer}
 .ngr-up-proof{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#EAF7EE,#F6FBF7);border:1px solid #CDEBD6;border-radius:16px;padding:12px 16px;margin-bottom:16px;color:#1B4D2C;font-size:15px;line-height:1.4}
-.ngr-up-proof strong{font:800 22px 'Plus Jakarta Sans',sans-serif;color:#1F7A3D;white-space:nowrap}
+.ngr-up-proof strong{flex:none;font:800 22px 'Plus Jakarta Sans',sans-serif;color:#1F7A3D;white-space:nowrap}
 .ngr-up-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ngr-up-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6E2;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(16,24,20,.5);position:relative}
 .ngr-up-card .im{position:relative;height:250px;background:#fff;border-bottom:1px solid #EEF0ED}
-.ngr-up-card .im img{width:100%;height:100%;object-fit:contain;padding:12px}
-.ngr-up-card.wide .im img{padding:4px}
+.ngr-up-card .im img{width:100%;height:100%;object-fit:contain;padding:40px 12px 10px}
+.ngr-up-card.wide .im img{padding:38px 4px 4px}
 .ngr-up-card .tag{position:absolute;top:12px;left:12px;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#151716;color:#fff}
 .ngr-up-card .tag.soft{background:#EEF7F1;color:#237A40}
 .ngr-up-card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -1617,7 +1617,7 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-more{display:inline-flex;align-items:center;gap:6px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#0F1111;text-decoration:none;margin-top:-4px;align-self:flex-start;background:#FFF7D1;border:1px solid #FCE58A;border-radius:999px;padding:5px 12px}
 .ngr-more img{height:13px;margin-top:3px}
 @media (max-width:860px){
-  .ngr-up-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+  .ngr-up-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0;padding:2px 2px 10px;scrollbar-width:none}
   .ngr-up-row::-webkit-scrollbar{display:none}
   .ngr-up-card{flex:0 0 80%;scroll-snap-align:start}
   .ngr-up-card .im{height:220px}
