@@ -1528,7 +1528,10 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 
 /* ===== Desktop layout (Dec 22): full width, light top, bigger content. Phone unchanged. ===== */
 @media (min-width:1024px){
-  .ngr-wrap{max-width:1800px;padding-left:clamp(24px,2.4vw,44px);padding-right:clamp(24px,2.4vw,44px)}
+  .ngr-wrap{max-width:1520px;padding-left:max(32px,4vw);padding-right:max(32px,4vw)}
+  .ngr-topadd{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
+  .ngr-main .activity-list:not(.ngr-all) .activity-item:nth-child(n+9){display:none!important}
+  .ngr-showall.ngr-need8{display:block;margin-top:14px}
   .ngr-top{background:#fff;color:#151716;border-bottom:1px solid #E6E9E5}
   .ngr-logo{color:#151716}
   .ngr-top .user-avatar{background:#E6F5EB;color:#237A40}
@@ -1644,7 +1647,6 @@ html.ngr-signed body{overscroll-behavior-y:contain}
               <h1 id="ngrHeadline">Your scans</h1>
               <p><span class="ngr-up" id="ngrDelta" hidden></span> <span id="ngrDsub"></span></p>
             </div>
-            <svg class="ngr-card3d" viewBox="0 0 230 145" aria-hidden="true"><defs><linearGradient id="ngrCg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A31"/><stop offset="1" stop-color="#0B110D"/></linearGradient><linearGradient id="ngrCs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="4" y="6" width="222" height="136" rx="16" fill="#08100B"/><rect width="222" height="136" rx="16" fill="url(#ngrCg)" stroke="#3D5245"/><rect width="222" height="60" rx="16" fill="url(#ngrCs)"/><path d="M30 56a14 14 0 0 1 0 22M40 48a26 26 0 0 1 0 38M50 40a38 38 0 0 1 0 54" stroke="#5CD07F" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="132" y="34" width="62" height="62" rx="6" fill="#fff"/><g fill="#111"><rect x="138" y="40" width="16" height="16"/><rect x="172" y="40" width="16" height="16"/><rect x="138" y="74" width="16" height="16"/><rect x="160" y="60" width="8" height="8"/><rect x="172" y="74" width="7" height="7"/><rect x="181" y="83" width="7" height="7"/><rect x="160" y="44" width="6" height="6"/></g><text x="22" y="122" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#fff">NGTAPZ</text></svg>
             <div class="chart-period">
               <button class="period-btn" data-days="1" type="button">1 day</button>
               <button class="period-btn" data-days="7" type="button">7 days</button>
@@ -3710,6 +3712,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var sync = function () {
       var n = list.querySelectorAll('.activity-item').length;
       more.classList.toggle('ngr-need', n > 6);
+      more.classList.toggle('ngr-need8', n > 8);
       more.textContent = list.classList.contains('ngr-all') ? 'Show less' : 'Show all ' + n + ' scans';
     };
     more.addEventListener('click', function () { list.classList.toggle('ngr-all'); sync(); });
