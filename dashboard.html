@@ -1575,6 +1575,78 @@ html.ngr-signed body{overscroll-behavior-y:contain}
   .ngr-main .activity-item:nth-child(2){border-top:0!important}
   .ngr-main .activity-item:nth-child(even){border-left:1px solid #E6E9E5!important}
 }
+
+/* ===== Upsell: Complete your setup (mockup v3, Dec 22) ===== */
+.ngr-upsell{margin-top:44px}
+.ngr-up-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ngr-up-head h2{font:800 clamp(22px,2.6vw,28px) 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;margin:0;color:#151716}
+.ngr-up-head p{margin:4px 0 0;color:#5E6560;font-size:14px}
+.ngr-up-head .sp{flex:1}
+.ngr-up-prog{display:flex;align-items:center;gap:10px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#237A40}
+.ngr-up-prog i{display:block;width:120px;height:8px;border-radius:4px;background:#E3E9E4;overflow:hidden}
+.ngr-up-prog i b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3ABF66,#1F7A3D)}
+.ngr-up-hide{border:1px solid #E3E6E2;background:#fff;border-radius:999px;min-height:40px;padding:0 16px;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#5E6560;cursor:pointer}
+.ngr-up-own{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#237A40;background:#F4FBF6;border:1px solid #CDEBD6;border-radius:999px;padding:5px 12px 5px 6px}
+.ngr-up-own img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.ngr-up-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.ngr-up-tile{display:flex;flex-direction:column;border:1.5px solid #E3E6E2;background:#fff;border-radius:22px;overflow:hidden;cursor:pointer;position:relative;transition:box-shadow .2s,border-color .2s}
+.ngr-up-tile:hover{box-shadow:0 16px 30px -22px rgba(16,24,20,.55)}
+.ngr-up-tile.on{border-color:#151716;box-shadow:0 18px 34px -22px rgba(16,24,20,.7)}
+.ngr-up-tile .im{height:200px;background:#fff;border-bottom:1px solid #EEF0ED;display:flex;align-items:center;justify-content:center}
+.ngr-up-tile .im img{width:100%;height:100%;object-fit:contain;padding:10px}
+.ngr-up-tile .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ngr-up-tile b{font:800 17px/1.25 'Plus Jakarta Sans',sans-serif;color:#151716}
+.ngr-up-tile p{margin:0;font-size:14px;line-height:1.45;color:#5E6560}
+.ngr-up-tile .row{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.ngr-up-tile .row strong{font:800 18px 'Plus Jakarta Sans',sans-serif;color:#151716}
+.ngr-up-tile .row .sp{flex:1}
+.ngr-up-tile .tag{position:absolute;top:12px;left:12px;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#151716;color:#fff}
+.ngr-up-tile .tag.own{background:#2E9D52}
+.ngr-up-hero{display:grid;grid-template-columns:minmax(0,1fr);border-radius:26px;overflow:hidden;background:#101713;color:#fff;box-shadow:0 24px 48px -26px rgba(16,24,20,.7)}
+.ngr-up-photo{position:relative;min-height:180px;background:#1A231E}
+.ngr-up-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.ngr-up-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,23,19,0) 55%,rgba(16,23,19,.85))}
+.ngr-up-photo span{position:absolute;left:18px;bottom:16px;z-index:1;font:700 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+.ngr-up-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(600px 300px at 100% 0%,rgba(46,157,82,.28),transparent 60%)}
+.ngr-up-eyebrow{font:700 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8FE0A8}
+.ngr-up-body h3{font:800 clamp(22px,2vw,28px)/1.15 'Plus Jakarta Sans',sans-serif;margin:-6px 0 0;letter-spacing:-.015em}
+.ngr-up-stat{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+.ngr-up-stat strong{flex:none;min-width:2ch;font:800 34px/1 'Plus Jakarta Sans',sans-serif;color:#fff;letter-spacing:-.02em}
+.ngr-up-stat div{font-size:14px;line-height:1.45;color:#C9D6CD}
+.ngr-up-stat div em{display:block;font-style:normal;font-weight:700;color:#fff}
+.ngr-up-feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14px;color:#DCE7DF}
+.ngr-up-feat li{display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+.ngr-up-feat li::before{content:'';width:20px;height:20px;flex:none;border-radius:50%;background:#2E9D52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.ngr-up-buy{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:4px;border-top:1px solid rgba(255,255,255,.1)}
+.ngr-up-price{padding-top:12px;font:800 20px 'Plus Jakarta Sans',sans-serif}
+.ngr-up-price small{display:block;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#9FB1A5;letter-spacing:.02em}
+.ngr-amz{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:50px;padding:0 24px;border-radius:999px;background:#FFD814;border:1px solid #FCD200;color:#0F1111;font:700 16px 'Plus Jakarta Sans',sans-serif;text-decoration:none;box-shadow:0 2px 5px rgba(213,217,217,.3),0 10px 22px -12px rgba(255,216,20,.8);white-space:nowrap}
+.ngr-amz:hover{background:#F7CA00}
+.ngr-amz img{height:20px;width:auto;margin-top:5px}
+.ngr-amz.sm{min-height:36px;padding:0 14px;font-size:13px;margin:0}
+.ngr-amz.sm img{height:15px;margin-top:4px}
+.ngr-up-note{font-size:12px;color:#9FB1A5;margin-top:12px}
+.ngr-up-alt{font-size:14px;color:#C9D6CD}
+.ngr-up-alt a{color:#8FE0A8;font-weight:700;text-decoration:none}
+.ngr-up-off{display:flex;align-items:center;gap:10px;color:#8A918C;font-size:14px;padding:12px 0}
+.ngr-up-off button{border:0;background:none;color:#237A40;font-weight:700;cursor:pointer;font-size:14px;padding:6px}
+.ngr-more{display:inline-flex;align-items:center;gap:6px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#0F1111;text-decoration:none;margin-top:-4px;align-self:flex-start;background:#FFF7D1;border:1px solid #FCE58A;border-radius:999px;padding:5px 12px}
+.ngr-more img{height:13px;margin-top:3px}
+@media (max-width:640px){
+  .ngr-up-tiles{grid-template-columns:minmax(0,1fr)}
+  .ngr-up-tile{flex-direction:row}
+  .ngr-up-tile .im{width:120px;height:auto;min-height:150px;flex:none}
+  .ngr-up-tile .tx{padding:12px 14px 14px}
+  .ngr-up-tile .tag{top:10px;left:auto;right:10px;font-size:10px;padding:4px 8px}
+  .ngr-up-tile .tag~.tx{padding-top:34px}
+  .ngr-up-photo{min-height:160px}
+  .ngr-amz{width:100%}
+}
+@media (min-width:860px){
+  .ngr-up-hero{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .ngr-up-photo{min-height:100%}
+  .ngr-up-body{padding:24px 28px}
+}
 </style>
 </head>
 <body>
@@ -1726,6 +1798,7 @@ html.ngr-signed body{overscroll-behavior-y:contain}
         <div class="activity-header"><h2 class="activity-title">Recent activity</h2></div>
         <div id="activityList" class="activity-list"></div>
       </section>
+      <section class="ngr-upsell" id="ngrUpsell" hidden></section>
     </main>
   </div>
 </div>
@@ -3629,6 +3702,110 @@ document.addEventListener('DOMContentLoaded', function() {
     var pts = v.map(function (n, i) { return (i * 100 / 13).toFixed(1) + ',' + (34 - n / mx * 30).toFixed(1); }).join(' ');
     return '<svg class="ngr-spark" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#2E9D52" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
   }
+
+  // ===== Upsell: "Complete your setup" (Dec 22). Buttons open each NGOODIEZ Amazon listing; prices hidden for now. =====
+  var AMZ_LOGO = 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg';
+  function amzBtn(href, small) { return '<a class="ngr-amz' + (small ? ' sm' : '') + '" href="' + href + '" target="_blank" rel="noopener sponsored">Buy on <img src="' + AMZ_LOGO + '" alt="Amazon"></a>'; }
+  var NGR_SHOP = {
+    stand:  { name: 'Google Review Stand', thumb: 'https://m.media-amazon.com/images/I/71p4TbQe1IL._AC_SL600_.jpg', photo: 'https://m.media-amazon.com/images/I/81dOvoGREpL._AC_SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSFWLGN3', price: '$XX', step: 'Google reviews' },
+    review: { name: 'Google Review Cards', thumb: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL1500_.jpg', photo: 'https://m.media-amazon.com/images/I/71AekdaSOXL._SL1254_.jpg', link: 'https://www.amazon.com/dp/B0HSTBN3FM', price: '$XX', step: 'Google reviews' },
+    social: { name: 'Social Media Cards', thumb: 'https://m.media-amazon.com/images/I/81PdIi68nVL._SL1500_.jpg', photo: 'https://m.media-amazon.com/images/I/718T1s7icZL._SL1254_.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT', price: '$XX', step: 'Social followers' },
+    menu:   { name: 'NFC Menu Cards', thumb: '/assets/upsell/menu-card.jpg', photo: '/assets/upsell/menu-card.jpg', link: 'https://www.amazon.com/dp/B0HS8QJDP1', price: '$XX', step: 'Digital menu' }
+  };
+  // Why each one matters: outcomes only (customers already know how tap and scan work)
+  var NGR_WHY = {
+    stand:  { line: 'Get more Google reviews from every guest at the counter.', why: ['New customers read your reviews before they choose you', 'More recent reviews help you show up in Google Maps', 'It asks every guest, all day, even when your staff are busy'] },
+    review: { line: 'Ask for a review at the table, right when guests are happiest.', why: ['Your staff hand one over with the bill, when the meal went well', 'It reminds guests to review you before they forget', 'Fits in a pocket, a bill folder or a takeaway bag'] },
+    social: { line: 'Turn today\'s guests into followers who come back.', why: ['A follower sees your specials and events after they leave', 'Instagram, TikTok, Facebook and Snapchat, one tap each', 'Every new follower is free marketing for your next post'] }
+  };
+  function kindOf(c) {
+    var k = linkKind(c.destinationUrl);
+    if (k === 'google' || c.cardType === 'review') return 'google';
+    if (c.cardType === 'menu') return 'menu';
+    if (c.cardType === 'social' || /instagram|tiktok|facebook|snapchat/.test(k)) return 'social';
+    return 'menu';
+  }
+  function scans30(c) {
+    var by = (c.stats && c.stats.byDate) || {}, t = 0;
+    for (var i = 0; i < 30; i++) { var d = new Date(); d.setDate(d.getDate() - i); t += by[dkey(d)] || 0; }
+    return t;
+  }
+  var ngrUpPick = null;
+  function upsell() {
+    var box = $('ngrUpsell'), cards = window.ngtCards || [];
+    if (!box) return;
+    if (!cards.length) { box.hidden = true; return; }
+    box.hidden = false;
+    if (store('ngr_upsell_hidden')) {
+      box.innerHTML = '<div class="ngr-up-off">Product ideas are hidden. <button type="button" id="ngrUpShow">Show them</button></div>';
+      $('ngrUpShow').onclick = function () { store('ngr_upsell_hidden', 0); upsell(); };
+      return;
+    }
+    var has = { menu: 0, google: 0, social: 0 }, by = { menu: 0, google: 0, social: 0 }, top = null;
+    cards.forEach(function (c) {
+      if (!c.destinationUrl) return;
+      var k = kindOf(c), n = scans30(c);
+      has[k]++; by[k] += n;
+      if (!top || n > top.n) top = { c: c, n: n, k: k };
+    });
+    var total = by.menu + by.google + by.social;
+    // The three every business needs. Menu cards they already use show as owned.
+    var tiles = [
+      { key: 'stand', fam: 'google', title: 'Google Review Stand' },
+      { key: 'review', fam: 'google', title: 'Google Review Cards' },
+      { key: 'social', fam: 'social', title: 'Social Media Cards' }
+    ];
+    var owned = (has.menu ? 1 : 0) + (has.google ? 1 : 0) + (has.social ? 1 : 0);
+    // Recommended: reviews first (they bring new customers), then social
+    var def = !has.google ? 'stand' : !has.social ? 'social' : 'stand';
+    var pickKey = ngrUpPick || def;
+    var P = NGR_SHOP[pickKey], W = NGR_WHY[pickKey];
+    var src = has.menu ? 'menu' : has.google ? 'google' : 'social';
+    var srcWord = { menu: 'menu scans', google: 'review card taps', social: 'social card taps' }[src];
+    var heroH = { stand: 'Turn ' + (src === 'menu' ? 'menu visits' : 'those visits') + ' into Google reviews', review: 'Ask every happy table for a review', social: 'Turn happy guests into followers' }[pickKey];
+    var heroSub = {
+      stand: 'Each one is a guest with their phone already out. A stand at the counter asks them for a review before they leave.',
+      review: 'That is a lot of happy guests. A review card with the bill makes asking easy for your staff.',
+      social: 'Those guests liked you enough to scan. A social card lets them follow you, so they see your next special.'
+    }[pickKey];
+    var heroTag = { stand: 'At the counter', review: 'With the bill', social: 'Next to the bill' }[pickKey];
+    var tileHtml = tiles.map(function (x) {
+      var p = NGR_SHOP[x.key], own = has[x.fam] && (x.fam === 'social' || x.key === 'review'), on = x.key === pickKey;
+      var tag = own ? '<span class="tag own">You use these</span>' : (x.key === def ? '<span class="tag">Recommended for you</span>' : '');
+      return '<div class="ngr-up-tile' + (on ? ' on' : '') + '" data-k="' + x.key + '">' + tag +
+        '<div class="im"><img src="' + p.thumb + '" alt=""></div>' +
+        '<div class="tx"><b>' + x.title + '</b><p>' + esc(NGR_WHY[x.key].line) + '</p>' +
+        '<div class="row">' + amzBtn(p.link, true) + '</div></div></div>';
+    }).join('');
+    box.innerHTML =
+      '<div class="ngr-up-head"><div><h2>Complete your setup</h2><p>Every business needs these three: reviews at the counter, reviews at the table, and followers.</p>' +
+      (has.menu ? '<span class="ngr-up-own"><img src="' + NGR_SHOP.menu.thumb + '" alt="">Menu cards: ' + has.menu + ' in use \u00b7 ' + fmt(by.menu) + ' scans in 30 days</span>' : '') +
+      '</div><span class="sp"></span>' +
+      '<span class="ngr-up-prog">' + owned + ' of 3 set up<i><b style="width:' + Math.round(owned / 3 * 100) + '%"></b></i></span>' +
+      '<button type="button" class="ngr-up-hide" id="ngrUpHide">Hide</button></div>' +
+      '<div class="ngr-up-tiles">' + tileHtml + '</div>' +
+      '<div class="ngr-up-hero"><div class="ngr-up-photo"><img src="' + P.photo + '" alt="' + esc(P.name) + '"><span>' + heroTag + '</span></div>' +
+      '<div class="ngr-up-body"><div class="ngr-up-eyebrow">Why you need it</div><h3>' + heroH + '</h3>' +
+      ((by[src] || total) >= 10 ? '<div class="ngr-up-stat"><strong>' + fmt(by[src] || total) + '</strong><div><em>' + srcWord + ' in the last 30 days</em>' + heroSub + '</div></div>' : '') +
+      '<ul class="ngr-up-feat">' + W.why.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<div class="ngr-up-buy"><div class="ngr-up-price"><small>Sold on Amazon</small>' + esc(P.name) + '</div><span class="sp" style="flex:1"></span>' + amzBtn(P.link) + '</div>' +
+      '</div></div>';
+    box.querySelectorAll('.ngr-up-tile').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a')) return; ngrUpPick = t.getAttribute('data-k'); upsell(); }; });
+    $('ngrUpHide').onclick = function () { store('ngr_upsell_hidden', 1); upsell(); };
+  }
+  // "Reorder on Amazon" on the busiest card of each type
+  function reorderLinks() {
+    var cards = window.ngtCards || [], best = {};
+    cards.forEach(function (c) { if (!c.destinationUrl) return; var k = kindOf(c), n = scans30(c); if (n >= 10 && (!best[k] || n > best[k].n)) best[k] = { id: c.cardId, n: n }; });
+    var map = { menu: 'menu', google: 'review', social: 'social' };
+    Object.keys(best).forEach(function (k) {
+      var it = document.querySelector('.ngr-main .card-list-item[data-card="' + best[k].id + '"]');
+      if (!it || it.querySelector('.ngr-more')) return;
+      var a = document.createElement('a'); a.className = 'ngr-more'; a.href = NGR_SHOP[map[k]].link; a.target = '_blank'; a.rel = 'noopener sponsored';
+      a.innerHTML = 'Your busiest card \u00b7 Get more on <img src="' + AMZ_LOGO + '" alt="Amazon">';
+      var acts = it.querySelector('.card-list-actions'); if (acts) it.insertBefore(a, acts); else it.appendChild(a);
+    });
+  }
   function decorate() {
     var cards = window.ngtCards || [];
     var byId = {}; cards.forEach(function (c) { byId[c.cardId] = c; });
@@ -3669,6 +3846,7 @@ document.addEventListener('DOMContentLoaded', function() {
     hookToggle();
     applyFolders();
     pin();
+    try { upsell(); reorderLinks(); } catch (e) {}
     document.documentElement.classList.add('ngr-signed');
   }
   var orig = window.ngtAfterRender;
