@@ -1349,6 +1349,147 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 .ngt-item.ngt-flash{animation:ngtFlash 1.6s ease-out}
 @keyframes ngtFlash{0%,30%{background:#FEF3F2;border-color:#D93025;box-shadow:0 0 0 3px rgba(217,48,37,.25)}100%{box-shadow:0 0 0 0 rgba(217,48,37,0)}}
 @media (prefers-reduced-motion: reduce){.ngt-shake{animation:none}}
+
+/* ===== Dashboard redesign (Dec 2026): depth, 3D icon tiles, dark hero chart. Visual only. ===== */
+.dashboard-wrapper{padding:0!important;min-height:100vh;background:#F3F4F2}
+.ngr-wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw);box-sizing:border-box}
+.ngr-wrap *{min-width:0}
+/* top bar */
+.ngr-top{background:#0F1512;color:#fff}
+.ngr-bar{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.ngr-logo{display:flex;align-items:center;gap:10px;font:800 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;color:#fff}
+.ngr-logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,#62DA8C,#1E7C3F);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(46,157,82,.8)}
+.ngr-sp{flex:1}
+.ngr-top .user-badge{background:transparent;border:0;padding:0;display:flex;align-items:center;gap:10px;box-shadow:none}
+.ngr-top .user-avatar{width:34px;height:34px;border-radius:50%;background:#2A3A30;color:#BFE9CC;display:grid;place-items:center;font-weight:700;box-shadow:none}
+.ngr-top .user-email{color:#C9D2CC;font-size:14px}
+.ngr-top .logout-btn{background:transparent;border:1px solid #34413A;color:#E3E9E5;border-radius:999px;padding:9px 16px;min-height:44px;font:600 14px 'Plus Jakarta Sans',sans-serif;box-shadow:none}
+.ngr-top .logout-btn:hover{background:#1C2620;color:#fff}
+@media (max-width:640px){.ngr-top .user-email{display:none}}
+#loadingState{padding:80px 16px}
+/* hero */
+.ngr-hero{background:radial-gradient(900px 420px at 85% -10%,rgba(46,157,82,.35),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(37,125,224,.18),transparent 60%),linear-gradient(180deg,#0F1512,#16201A);color:#fff;padding-bottom:88px}
+.ngr-herocard.chart-card{background:transparent!important;box-shadow:none!important;border:0!important;padding:18px 0 0!important;margin:0!important;border-radius:0!important}
+.ngr-herocard .chart-header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;margin:0}
+.ngr-hl{flex:1 1 360px}
+.ngr-hl h1{font:800 clamp(28px,4.4vw,46px)/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 8px;color:#fff;max-width:18ch}
+.ngr-hl p{margin:0;color:#A9B6AE;font-size:15px}
+.ngr-up{display:inline-flex;align-items:center;gap:4px;background:#1E3A28;color:#8FE0A8;border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px}
+.ngr-up.down{background:#3A2420;color:#FFB4A0}
+.ngr-card3d{width:180px;flex:none;margin:-8px 10px -4px 0;transform:perspective(900px) rotateY(-24deg) rotateX(14deg) rotateZ(6deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));pointer-events:none}
+@media (max-width:1100px){.ngr-card3d{display:none}}
+.ngr-herocard .chart-period{display:flex;gap:4px;background:#1C2620;border-radius:999px;padding:4px;flex-wrap:wrap;width:auto;overflow:visible}
+.ngr-herocard .period-btn{border:0;background:transparent;color:#B9C4BD;border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px 'Plus Jakarta Sans',sans-serif;box-shadow:none}
+.ngr-herocard .period-btn.active{background:#fff;color:#0F1512}
+.ngr-herocard .period-btn:hover:not(.active){color:#fff}
+.ngr-herocard .ngt-chart-select{background:#1C2620;border:1px solid #34413A;color:#fff;min-height:44px;max-width:240px}
+.ngr-herocard .custom-range-row{flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#B9C4BD;margin:0;padding:0;background:transparent}
+.ngr-herocard .custom-range-row.hidden{display:none}
+.ngr-herocard .custom-date-input{background:#1C2620;border:1px solid #34413A;color:#fff;border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px;color-scheme:dark}
+.ngr-herocard .custom-range-apply{background:linear-gradient(180deg,#3ABF66,#23803F);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+.ngr-chart.chart-container{height:clamp(220px,32vw,320px)!important;margin-top:22px;position:relative}
+.ngr-main{padding-bottom:60px}
+/* key numbers */
+.ngr-main .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:-64px 0 0;position:relative}
+.ngr-main .stat-card{background:linear-gradient(180deg,#fff,#F7F8F6);border:0;border-radius:20px;padding:18px 20px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 12px 28px -14px rgba(16,24,20,.28),0 30px 60px -40px rgba(16,24,20,.35);transition:transform .15s,box-shadow .15s}
+.ngr-main .stat-card:hover,.ngr-main .ngr-pan:hover,.ngr-main .card-list-item:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 4px rgba(16,24,20,.08),0 22px 40px -16px rgba(16,24,20,.35)}
+.ngr-main .stat-label{display:flex;align-items:center;gap:10px;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#5E6560;margin:0;text-transform:none;letter-spacing:0}
+.ngr-main .stat-value{font:800 clamp(28px,3.4vw,38px)/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin-top:12px;color:#151716}
+.ngr-main .stat-value.ngr-country{font-size:clamp(22px,2.6vw,28px)!important;overflow-wrap:anywhere}
+.ngr-sub{font-size:13px;color:#8A918C;margin-top:2px}
+.ngr-sub.warn{color:#B25E00;font-weight:600}
+.ngr-ic,.ngr-main .card-group-icon,.ngr-main .card-list-platform,.ngr-act-ic{--g1:#62DA8C;--g2:#1E7C3F;--gs:rgba(46,157,82,.55);width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--g1),var(--g2))!important;color:#fff;display:grid!important;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.18),0 10px 18px -8px var(--gs);position:relative;overflow:hidden;font-style:normal}
+.ngr-ic::after,.ngr-main .card-group-icon::after,.ngr-main .card-list-platform::after,.ngr-act-ic::after{content:'';position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));border-radius:14px 14px 40% 40%;pointer-events:none}
+.ngr-ic svg,.ngr-main .card-group-icon svg,.ngr-main .card-list-platform svg,.ngr-act-ic svg{position:relative;z-index:1;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.2))}
+.ngr-blue,.ngr-act-ic.ios{--g1:#6FB2FF;--g2:#1C5FC2;--gs:rgba(37,125,224,.55)}
+.ngr-gold{--g1:#FFD36E;--g2:#D38A06;--gs:rgba(227,160,30,.55)}
+.ngr-coral,.ngr-act-ic.android{--g1:#FF9A7A;--g2:#D9472A;--gs:rgba(230,90,60,.5)}
+.ngr-act-ic.desktop{--g1:#4A5650;--g2:#161B18;--gs:rgba(0,0,0,.45)}
+.ngr-main .card-list-platform,.ngr-main .group-review .card-group-icon{--g1:#FFFFFF;--g2:#E4E8E5;--gs:rgba(0,0,0,.22)}
+.ngr-main .group-social .card-group-icon{--g1:#FFE1EE;--g2:#F5B5D2;--gs:rgba(193,53,132,.4)}
+.ngr-main .group-menu .card-group-icon{--g1:#D9F5E3;--g2:#9FDCB5;--gs:rgba(46,157,82,.45)}
+@media (max-width:860px){.ngr-main .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* panels */
+.ngr-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:960px){.ngr-row3{grid-template-columns:minmax(0,1fr)}}
+.ngr-main .ngr-pan.chart-card{background:linear-gradient(180deg,#fff,#F7F8F6)!important;border:0;border-radius:20px!important;padding:20px!important;margin:0;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 12px 28px -14px rgba(16,24,20,.28),0 30px 60px -40px rgba(16,24,20,.35)!important;transition:transform .15s,box-shadow .15s}
+.ngr-pan h2{font:700 17px 'Plus Jakarta Sans',sans-serif;margin:0 0 4px;color:#151716}
+.ngr-p{font-size:13px;color:#8A918C;margin:0 0 14px}
+.ngr-donut.chart-container{height:250px!important}
+.ngr-bars.chart-container{height:230px!important}
+.ngr-top5{display:grid;gap:12px}
+.ngr-top5 .r{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;color:#151716}
+.ngr-top5 .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ngr-top5 .t{height:14px;background:#EEF0ED;border-radius:7px;box-shadow:inset 0 2px 3px rgba(0,0,0,.08)}
+.ngr-top5 .t span{display:block;height:100%;min-width:6px;border-radius:7px;background:linear-gradient(180deg,#6BDB93,#2E9D52 55%,#1F7A3D);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px -3px rgba(46,157,82,.6)}
+.ngr-top5 .n{text-align:right;font-weight:700}
+.ngr-top5 .none{font-size:14px;color:#8A918C;margin:0}
+/* your cards */
+.ngr-cards.cards-sidebar{background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:34px;border:0;position:static;max-height:none;overflow:visible}
+.ngr-cards .cards-section-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px;padding:0;border:0}
+.ngr-cards .cards-section-title{font:800 clamp(22px,2.6vw,28px) 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;margin:0;flex:1;color:#151716}
+.ngr-count{font-size:15px;font-weight:600;color:#8A918C;letter-spacing:0;margin-left:6px}
+.ngr-cards .add-card-btn,.ngr-cards .ngt-head-actions .add-card-btn{background:linear-gradient(180deg,#3ABF66,#23803F);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 20px;font:700 15px 'Plus Jakarta Sans',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -8px rgba(46,157,82,.8);display:inline-flex;align-items:center}
+.ngr-cards .ngt-tools{gap:10px;margin:0 0 16px;align-items:center}
+.ngr-cards .ngt-tool-btn{min-height:46px;border-radius:14px;border:1px solid #E3E6E2;background:#fff;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px -2px rgba(0,0,0,.15)}
+.ngr-cards .ngt-search input{min-height:46px;border-radius:14px;border:1px solid #E3E6E2;font-size:16px;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.ngr-main .card-group{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;margin:22px 0 0;padding:0;overflow:visible}
+.ngr-main .card-group:hover{box-shadow:none!important;transform:none}
+.ngr-main .card-group-header{padding:0 0 12px;background:transparent!important;cursor:default;pointer-events:none}
+.ngr-main .card-group-left{gap:10px;align-items:center}
+.ngr-main .card-group-icon{width:36px;height:36px;border-radius:11px}
+.ngr-main .card-group-icon svg{width:20px;height:20px}
+.ngr-main .card-group-info h3{font:700 16px 'Plus Jakarta Sans',sans-serif;margin:0;color:#151716}
+.ngr-main .card-group-meta{font-size:14px;color:#8A918C}
+.ngr-main .card-group-right .expand-icon{display:none}
+.ngr-main .card-count-badge{background:#fff!important;color:#5E6560!important;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ngr-main .card-group-content{max-height:none!important;overflow:visible!important;display:block!important;padding:0!important;opacity:1!important}
+.ngr-main .card-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:0!important;max-height:none!important;overflow:visible!important}
+.ngr-main .card-list-item{background:linear-gradient(180deg,#fff,#F7F8F6)!important;border:2px solid transparent!important;border-radius:20px!important;padding:16px!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px!important;position:relative;margin:0!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 12px 28px -14px rgba(16,24,20,.28)!important;transition:transform .15s,box-shadow .15s,border-color .12s}
+.ngr-main .card-list-info{display:flex;align-items:flex-start;gap:12px;flex:none;width:100%;padding-right:64px}
+.ngr-main .card-list-platform{width:44px;height:44px;border-radius:14px}
+.ngr-main .card-list-platform svg{width:26px;height:26px}
+.ngr-main .card-list-details h4{font:700 16px/1.25 'Plus Jakarta Sans',sans-serif;margin:0;color:#151716;overflow-wrap:anywhere}
+.ngr-main .card-list-code{display:inline-block;margin-top:4px;font:700 12px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.08em;background:#EEF0ED;color:#5E6560;border-radius:6px;padding:4px 6px}
+.ngr-main .ngt-nolink,.ngr-pill{position:absolute;top:16px;right:16px;font:700 12px 'Plus Jakarta Sans',sans-serif;border-radius:999px;padding:4px 9px;white-space:nowrap;margin:0}
+.ngr-main .ngt-nolink{background:#FFF3E2!important;color:#B25E00!important}
+.ngr-pill{background:#E6F5EB;color:#237A40}
+.ngr-main .card-list-stats{display:flex;align-items:flex-end;gap:12px;width:100%;margin:0;justify-content:flex-start}
+.ngr-main .card-list-stat{text-align:left}
+.ngr-main .card-list-stat-value{font:800 28px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#151716}
+.ngr-main .card-list-stat-label{font-size:12px;color:#8A918C;font-weight:600;margin-top:4px;text-transform:none;letter-spacing:0}
+.ngr-spark{flex:1;height:38px;display:block}
+.ngr-url{font-size:13px;color:#8A918C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.ngr-main .card-list-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:0}
+.ngr-main .card-mini-btn{border:1px solid #E3E6E2!important;background:#fff!important;color:#151716!important;border-radius:11px!important;min-height:40px;font:600 13px 'Plus Jakarta Sans',sans-serif!important;padding:6px 4px!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px -2px rgba(0,0,0,.15)!important;flex:initial!important}
+.ngr-main .card-mini-btn:hover{background:#E6F5EB!important;color:#237A40!important}
+.ngr-main .card-mini-btn.primary{background:linear-gradient(180deg,#3ABF66,#23803F)!important;color:#fff!important;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 12px -6px rgba(46,157,82,.8)!important}
+.ngr-main .ngt-check-wrap{position:absolute;top:14px;right:14px;z-index:2}
+body.ngt-selecting .ngr-main .ngt-nolink,body.ngt-selecting .ngr-pill{visibility:hidden}
+body.ngt-selecting .ngr-main .card-list-item.ngt-picked{border-color:#2E9D52!important;background:#F3FBF5!important}
+.ngr-main .card-list-item.ngt-hide,.ngr-main .card-group.ngt-hide{display:none!important}
+/* activity */
+.ngr-main .activity-section{background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:34px;border:0}
+.ngr-main .activity-header{padding:0;margin-bottom:14px;border:0}
+.ngr-main .activity-title{font:800 clamp(22px,2.6vw,28px) 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;margin:0;color:#151716}
+.ngr-main .activity-list{display:block!important;background:linear-gradient(180deg,#fff,#F7F8F6);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 12px 28px -14px rgba(16,24,20,.28);padding:0!important;max-height:none}
+.ngr-main .activity-item{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px!important;border:0!important;border-top:1px solid #E6E9E5!important;border-radius:0!important;background:transparent!important;margin:0!important}
+.ngr-main .activity-item:first-child{border-top:0!important}
+.ngr-main .activity-item:hover{transform:none;background:#FAFBFA!important}
+.ngr-act-ic{width:40px;height:40px;border-radius:12px}
+.ngr-main .activity-text{font-size:15px;color:#151716}
+.ngr-main .activity-text strong{color:#151716;font-weight:700}
+.ngr-main .activity-meta{font-size:13px;color:#8A918C;display:block;margin-top:2px}
+.ngr-main .activity-time{font-size:13px;color:#8A918C;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ngr-main .stat-card,.ngr-main .ngr-pan,.ngr-main .card-list-item{transition:none}.ngr-main .stat-card:hover,.ngr-main .ngr-pan:hover,.ngr-main .card-list-item:hover{transform:none}}
+@media (max-width:640px){
+  .ngr-main .card-list{grid-template-columns:minmax(0,1fr)}
+  .ngr-herocard .chart-period{width:100%;justify-content:space-between}
+  .ngr-herocard .period-btn{flex:1;padding:8px 6px}
+  .ngr-herocard .ngt-chart-select{max-width:none;width:100%}
+}
+/* modals: a little more depth */
+.ngz-modal-box{border-radius:22px!important;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)!important}
 </style>
 </head>
 <body>
@@ -1391,160 +1532,116 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 
 <!-- DASHBOARD SECTION -->
 <div id="dashboardSection" class="dashboard-wrapper hidden">
-  <div class="dashboard-container">
-    
-    <!-- Header -->
-    <div class="dashboard-header">
-      <div class="header-left">
-        <div class="header-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></div>
-        <div class="header-title">
-          <h1>Analytics Dashboard</h1>
-          <p>Track your NFC card performance in real-time</p>
+  <header class="ngr-top">
+    <div class="ngr-wrap ngr-bar">
+      <div class="ngr-logo"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.4" fill="#fff"/></svg></i>NGTAPZ</div>
+      <div class="ngr-sp"></div>
+      <div class="user-badge">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <span class="user-email" id="userEmail">user@email.com</span>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div id="loadingState" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Loading your analytics...</p>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div id="dashboardContent" class="hidden">
+
+    <section class="ngr-hero">
+      <div class="ngr-wrap">
+        <div class="chart-card ngr-herocard">
+          <div class="chart-header">
+            <div class="ngr-hl">
+              <h1 id="ngrHeadline">Your scans</h1>
+              <p><span class="ngr-up" id="ngrDelta" hidden></span> <span id="ngrDsub"></span></p>
+            </div>
+            <svg class="ngr-card3d" viewBox="0 0 230 145" aria-hidden="true"><defs><linearGradient id="ngrCg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A31"/><stop offset="1" stop-color="#0B110D"/></linearGradient><linearGradient id="ngrCs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="4" y="6" width="222" height="136" rx="16" fill="#08100B"/><rect width="222" height="136" rx="16" fill="url(#ngrCg)" stroke="#3D5245"/><rect width="222" height="60" rx="16" fill="url(#ngrCs)"/><path d="M30 56a14 14 0 0 1 0 22M40 48a26 26 0 0 1 0 38M50 40a38 38 0 0 1 0 54" stroke="#5CD07F" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="132" y="34" width="62" height="62" rx="6" fill="#fff"/><g fill="#111"><rect x="138" y="40" width="16" height="16"/><rect x="172" y="40" width="16" height="16"/><rect x="138" y="74" width="16" height="16"/><rect x="160" y="60" width="8" height="8"/><rect x="172" y="74" width="7" height="7"/><rect x="181" y="83" width="7" height="7"/><rect x="160" y="44" width="6" height="6"/></g><text x="22" y="122" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#fff">NGTAPZ</text></svg>
+            <div class="chart-period">
+              <button class="period-btn" data-days="1" type="button">1 day</button>
+              <button class="period-btn" data-days="7" type="button">7 days</button>
+              <button class="period-btn active" data-days="30" type="button">30 days</button>
+              <button class="period-btn" data-days="custom" type="button">Custom</button>
+            </div>
+            <div id="customRangeRow" class="custom-range-row hidden">
+              <input type="date" id="customStartDate" class="custom-date-input" aria-label="From">
+              <span class="custom-range-sep">to</span>
+              <input type="date" id="customEndDate" class="custom-date-input" aria-label="To">
+              <button id="applyCustomRange" class="custom-range-apply" type="button">Apply</button>
+            </div>
+          </div>
+          <div class="chart-container ngr-chart">
+            <canvas id="scansChart"></canvas>
+          </div>
         </div>
       </div>
-      <div class="header-right">
-        <div class="user-badge">
-          <div class="user-avatar" id="userAvatar">U</div>
-          <span class="user-email" id="userEmail">user@email.com</span>
-        </div>
-        <button class="logout-btn" id="logoutBtn">Logout</button>
-      </div>
-    </div>
+    </section>
 
-    <!-- Loading State -->
-    <div id="loadingState" class="loading-container">
-      <div class="loading-spinner"></div>
-      <p class="loading-text">Loading your analytics...</p>
-    </div>
-
-    <!-- Dashboard Content -->
-    <div id="dashboardContent" class="hidden">
-      
+    <main class="ngr-wrap ngr-main">
       <!-- Stats -->
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></div>
-            <div class="stat-trend">Active</div>
-          </div>
-          <div class="stat-label">Total Cards</div>
-          <div class="stat-value" id="statTotalCards">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></div>
-            <div class="stat-trend">All time</div>
-          </div>
-          <div class="stat-label">Total Scans</div>
+          <div class="stat-label"><i class="ngr-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a4.2 4.2 0 0 1 0 6M12.5 6.5a8 8 0 0 1 0 11M16 4a11.5 11.5 0 0 1 0 16"/><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg></i>Total scans</div>
           <div class="stat-value" id="statTotalScans">0</div>
+          <div class="ngr-sub">All your cards, all time</div>
         </div>
         <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
-            <div class="stat-trend">Average</div>
-          </div>
-          <div class="stat-label">Scans per Card</div>
+          <div class="stat-label"><i class="ngr-ic ngr-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="15" height="11" rx="2.5"/><path d="M3 12.5h15M7 5h11.5A2.5 2.5 0 0 1 21 7.5V15"/></svg></i>Cards</div>
+          <div class="stat-value" id="statTotalCards">0</div>
+          <div class="ngr-sub" id="ngrCardsSub">Your active cards</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="ngr-ic ngr-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M10 20V7M15 20v-9M20 20V4"/></svg></i>Scans per card</div>
           <div class="stat-value" id="statAvgScans">0</div>
+          <div class="ngr-sub">Average, all time</div>
         </div>
         <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-            <div class="stat-trend">Top</div>
-          </div>
-          <div class="stat-label">Top Country</div>
-          <div class="stat-value" id="statTopCountry" style="font-size: 1.75rem;">-</div>
+          <div class="stat-label"><i class="ngr-ic ngr-coral"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></i>Top country</div>
+          <div class="stat-value ngr-country" id="statTopCountry">-</div>
+          <div class="ngr-sub" id="ngrCountrySub">Where most scans come from</div>
         </div>
       </div>
 
-      <!-- Main Grid: Charts + Cards Sidebar -->
-      <div class="main-grid">
-        
-        <!-- Charts Column -->
-        <div class="charts-column">
-          <div class="chart-card">
-            <div class="chart-header">
-              <div class="chart-title">
-                <span class="chart-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
-                Scans Over Time
-              </div>
-              <div class="chart-period">
-                <button class="period-btn" data-days="1">1 Day</button>
-                <button class="period-btn" data-days="7">7 Days</button>
-                <button class="period-btn active" data-days="30">30 Days</button>
-                <button class="period-btn" data-days="custom">Custom</button>
-              </div>
-              <div id="customRangeRow" class="custom-range-row hidden">
-                <input type="date" id="customStartDate" class="custom-date-input">
-                <span class="custom-range-sep">to</span>
-                <input type="date" id="customEndDate" class="custom-date-input">
-                <button id="applyCustomRange" class="custom-range-apply">Apply</button>
-              </div>
-            </div>
-            <div class="chart-container">
-              <canvas id="scansChart"></canvas>
-            </div>
-          </div>
-
-          <div class="charts-row">
-            <div class="chart-card">
-              <div class="chart-header">
-                <div class="chart-title">
-                  <span class="chart-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-                  Devices
-                </div>
-              </div>
-              <div class="chart-container">
-                <canvas id="devicesChart"></canvas>
-              </div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-header">
-                <div class="chart-title">
-                  <span class="chart-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-                  Locations
-                </div>
-              </div>
-              <div class="chart-container">
-                <canvas id="locationsChart"></canvas>
-              </div>
-            </div>
-          </div>
+      <div class="ngr-row3">
+        <div class="chart-card ngr-pan">
+          <h2>Devices</h2><p class="ngr-p">What people scanned with</p>
+          <div class="chart-container ngr-donut"><canvas id="devicesChart"></canvas></div>
         </div>
-
-        <!-- Cards Sidebar (Grouped) -->
-        <div class="cards-sidebar">
-          <div class="cards-section-header">
-            <h2 class="cards-section-title">Your Cards</h2>
-            <a href="/activation.html" class="add-card-btn">+ Add Card</a>
-          </div>
-          
-          <div id="cardGroups">
-            <!-- Card groups will be populated here -->
-          </div>
-          
-          <div id="emptyState" class="empty-state hidden">
-            <div class="empty-state-icon">💳</div>
-            <h3>No Cards Yet</h3>
-            <p>Activate your first NFC card to start tracking</p>
-            <a href="/activation.html" class="add-card-btn">Activate a Card</a>
-          </div>
+        <div class="chart-card ngr-pan">
+          <h2>Locations</h2><p class="ngr-p">Where scans came from</p>
+          <div class="chart-container ngr-bars"><canvas id="locationsChart"></canvas></div>
         </div>
-
+        <div class="chart-card ngr-pan">
+          <h2>Top cards</h2><p class="ngr-p">Most scanned, all time</p>
+          <div class="ngr-top5" id="ngrTop"></div>
+        </div>
       </div>
+
+      <!-- Your cards -->
+      <section class="cards-sidebar ngr-cards">
+        <div class="cards-section-header">
+          <h2 class="cards-section-title">Your cards <span class="ngr-count" id="ngrCount"></span></h2>
+          <a href="/activation.html" class="add-card-btn">+ Add Card</a>
+        </div>
+        <div id="cardGroups"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No cards yet</h3>
+          <p>Activate your first NFC card to start tracking</p>
+          <a href="/activation.html" class="add-card-btn">Activate a card</a>
+        </div>
+      </section>
 
       <!-- Activity -->
-      <div class="activity-section">
-        <div class="activity-header">
-          <div class="activity-title">
-            <span>🔔</span>
-            Recent Activity
-          </div>
-        </div>
+      <section class="activity-section">
+        <div class="activity-header"><h2 class="activity-title">Recent activity</h2></div>
         <div id="activityList" class="activity-list"></div>
-      </div>
-
-    </div>
-
+      </section>
+    </main>
   </div>
 </div>
 
@@ -1838,6 +1935,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (scansChart) scansChart.destroy();
+    var ngrFill = function (c) {
+      var area = c.chart.chartArea;
+      if (!area) return 'rgba(46, 157, 82, 0.25)';
+      var g = c.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+      g.addColorStop(0, 'rgba(46, 157, 82, 0.55)'); g.addColorStop(1, 'rgba(46, 157, 82, 0)');
+      return g;
+    };
     scansChart = new Chart(ctx, {
       type: 'line',
       data: {
@@ -1845,28 +1949,35 @@ document.addEventListener('DOMContentLoaded', function() {
         datasets: [{
           label: 'Scans',
           data: values,
-          borderColor: '#2E9D52',
-          backgroundColor: 'rgba(46, 157, 82, 0.1)',
+          borderColor: '#5CD07F',
+          backgroundColor: ngrFill,
           fill: true,
           tension: 0.4,
           borderWidth: 3,
-          pointBackgroundColor: '#2E9D52',
-          pointBorderColor: '#fff',
-          pointBorderWidth: 2,
-          pointRadius: 4,
-          pointHoverRadius: 7
+          pointRadius: values.length > 12 ? 0 : 4,
+          pointBackgroundColor: '#5CD07F',
+          pointBorderColor: '#0F1512',
+          pointBorderWidth: 3,
+          pointHoverRadius: 7,
+          pointHitRadius: 20
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: { backgroundColor: '#fff', titleColor: '#151716', bodyColor: '#151716', padding: 10, cornerRadius: 12, displayColors: false, titleFont: { family: 'Plus Jakarta Sans', weight: '600' }, bodyFont: { family: 'Plus Jakarta Sans', weight: '700', size: 15 }, callbacks: { label: function (c) { return c.parsed.y + (c.parsed.y === 1 ? ' scan' : ' scans'); } } }
+        },
         scales: {
-          y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
-          x: { grid: { display: false } }
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.08)' }, border: { display: false }, ticks: { color: '#8E9C93', precision: 0, font: { family: 'Plus Jakarta Sans' } } },
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: '#8E9C93', maxRotation: 0, autoSkipPadding: 14, font: { family: 'Plus Jakarta Sans' } } }
         }
-      }
+      },
+      plugins: [{ id: 'ngrGlow', beforeDatasetDraw: function (ch) { ch.ctx.save(); ch.ctx.shadowColor = 'rgba(92, 208, 127, 0.55)'; ch.ctx.shadowBlur = 14; }, afterDatasetDraw: function (ch) { ch.ctx.restore(); } }]
     });
+    if (window.ngrAfterChart) window.ngrAfterChart(byDate, values, days, customStart, customEnd);
   }
   
   function renderDevicesChart(byDevice) {
@@ -1874,7 +1985,13 @@ document.addEventListener('DOMContentLoaded', function() {
     
     var labels = Object.keys(byDevice);
     var values = Object.values(byDevice);
-    var colors = ['#1D1D1F', '#2E9D52', '#A1A1A6', '#D2D2D7'];
+    var ngrPairs = [['#6FB2FF', '#1C5FC2'], ['#FFB07E', '#D9561E'], ['#4FE0C1', '#00866B'], ['#C7CCC9', '#8A918C']];
+    var colors = function (c) {
+      var pair = ngrPairs[c.dataIndex % ngrPairs.length], area = c.chart.chartArea;
+      if (!area) return pair[1];
+      var g = c.chart.ctx.createLinearGradient(area.left, area.top, area.right, area.bottom);
+      g.addColorStop(0, pair[0]); g.addColorStop(1, pair[1]); return g;
+    };
     
     if (labels.length === 0) {
       labels = ['No data'];
@@ -1890,18 +2007,29 @@ document.addEventListener('DOMContentLoaded', function() {
         datasets: [{
           data: values,
           backgroundColor: colors,
-          borderWidth: 0,
-          hoverOffset: 10
+          borderWidth: 3,
+          borderColor: '#fff',
+          borderRadius: 6,
+          hoverOffset: 8
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '60%',
+        cutout: '66%',
+        layout: { padding: 6 },
         plugins: {
-          legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } }
+          legend: { position: 'bottom', labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', color: '#151716', font: { family: 'Plus Jakarta Sans', size: 13, weight: '600' } } },
+          tooltip: { backgroundColor: '#151716', padding: 10, cornerRadius: 10 }
         }
-      }
+      },
+      plugins: [{ id: 'ngrCenter', afterDraw: function (ch) {
+        var a = ch.chartArea; if (!a) return;
+        var t = values.reduce(function (x, y) { return x + y; }, 0), cx = (a.left + a.right) / 2, cy = (a.top + a.bottom) / 2, x = ch.ctx;
+        x.save(); x.textAlign = 'center'; x.fillStyle = '#151716'; x.font = '800 26px Plus Jakarta Sans, sans-serif';
+        x.fillText(labels[0] === 'No data' ? '0' : t.toLocaleString(), cx, cy + 4);
+        x.fillStyle = '#8A918C'; x.font = '600 12px Plus Jakarta Sans, sans-serif'; x.fillText('scans', cx, cy + 22); x.restore();
+      } }]
     });
   }
   
@@ -1924,17 +2052,25 @@ document.addEventListener('DOMContentLoaded', function() {
         labels: labels,
         datasets: [{
           data: values,
-          backgroundColor: 'rgba(29, 29, 31, 0.85)',
-          borderRadius: 8
+          backgroundColor: function (c) {
+            var area = c.chart.chartArea;
+            if (!area) return '#2E9D52';
+            var g = c.chart.ctx.createLinearGradient(area.left, 0, area.right, 0);
+            g.addColorStop(0, '#1F7A3D'); g.addColorStop(1, '#6BDB93'); return g;
+          },
+          borderRadius: 8,
+          borderSkipped: false,
+          barThickness: 16
         }]
       },
       options: {
+        indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: '#151716', padding: 10, cornerRadius: 10 } },
         scales: {
-          y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
-          x: { grid: { display: false } }
+          x: { beginAtZero: true, grid: { color: '#EEF0ED' }, border: { display: false }, ticks: { color: '#8A918C', precision: 0, font: { family: 'Plus Jakarta Sans' } } },
+          y: { grid: { display: false }, border: { display: false }, ticks: { color: '#151716', font: { family: 'Plus Jakarta Sans', weight: '600' } } }
         }
       }
     });
@@ -1981,7 +2117,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '<div class="card-group-info">' +
               '<h3>' + group.name + '</h3>' +
               '<div class="card-group-meta">' +
-                '<span>📊 ' + group.scans + ' scans</span>' +
+                '<span>' + group.scans.toLocaleString() + (group.scans === 1 ? ' scan' : ' scans') + '</span>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -2154,15 +2290,21 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     
+    var ngrNames = {};
+    cards.forEach(function (c) { ngrNames[c.cardId] = c.name; });
+    var ngrE = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
     container.innerHTML = recentScans.map(function(scan) {
+      var dev = scan.deviceType || '';
+      var kind = dev === 'iOS' ? 'ios' : dev === 'Android' ? 'android' : dev === 'Desktop' ? 'desktop' : 'ios';
+      var ic = kind === 'desktop' ? '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>' : '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>';
+      var ngrOk = function (x) { return x && String(x).toLowerCase() !== 'unknown'; };
+      var place = [scan.city, scan.country].filter(ngrOk).join(', ');
+      var nm = ngrNames[scan.cardId];
       return '<div class="activity-item">' +
-        '<div class="activity-icon">' + getDeviceIcon(scan.deviceType) + '</div>' +
+        '<div class="ngr-act-ic ' + kind + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' + ic + '</svg></div>' +
         '<div class="activity-details">' +
-          '<div class="activity-text">Card <strong>' + scan.cardId + '</strong> scanned</div>' +
-          '<div class="activity-meta">' +
-            '<span>📍 ' + scan.city + ', ' + scan.country + '</span>' +
-            '<span>📱 ' + scan.deviceType + '</span>' +
-          '</div>' +
+          '<div class="activity-text"><strong>' + ngrE(nm || ('Card ' + scan.cardId)) + '</strong> was scanned</div>' +
+          '<div class="activity-meta">' + ngrE([ngrOk(dev) ? dev : '', place].filter(Boolean).join(' · ')) + '</div>' +
         '</div>' +
         '<div class="activity-time">' + getTimeAgo(scan.timestamp) + '</div>' +
       '</div>';
@@ -3265,5 +3407,96 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 })();
 </script>
+<script>
+/* ===== Dashboard redesign helpers (Dec 2026): headline, top cards, tile extras. Display only. ===== */
+(function () {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return (n || 0).toLocaleString('en-US'); }
+  function dkey(d) { return d.toISOString().split('T')[0]; }
+  function sumRange(byDate, start, end) {
+    var t = 0, c = new Date(start);
+    while (c <= end) { t += byDate[dkey(c)] || 0; c.setDate(c.getDate() + 1); }
+    return t;
+  }
+  // Big headline over the scans chart, with the change from the period before
+  window.ngrAfterChart = function (byDate, values, days, cs, ce) {
+    try {
+      byDate = byDate || {};
+      var total = (values || []).reduce(function (a, b) { return a + (b || 0); }, 0);
+      var sel = $('ngtChartCard'), who = '';
+      if (sel && sel.value) {
+        var c = (window.ngtCards || []).filter(function (x) { return x.cardId === sel.value; })[0];
+        if (c) who = ' on ' + (c.name || c.cardId);
+      }
+      var span, label, prevStart, prevEnd;
+      if (cs && ce) {
+        span = Math.round((ce - cs) / 864e5) + 1; label = 'in this date range';
+        prevEnd = new Date(cs); prevEnd.setDate(prevEnd.getDate() - 1);
+      } else {
+        span = days || 30; label = span <= 1 ? 'today' : 'in the last ' + span + ' days';
+        prevEnd = new Date(); prevEnd.setDate(prevEnd.getDate() - span);
+      }
+      prevStart = new Date(prevEnd); prevStart.setDate(prevStart.getDate() - span + 1);
+      var prev = sumRange(byDate, prevStart, prevEnd);
+      $('ngrHeadline').textContent = fmt(total) + ' scan' + (total === 1 ? '' : 's') + who + ' ' + label;
+      var d = $('ngrDelta'), sub = $('ngrDsub');
+      if (prev > 0) {
+        var ch = Math.round((total - prev) / prev * 100);
+        d.hidden = false; d.textContent = (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch) + '%';
+        d.className = 'ngr-up' + (ch < 0 ? ' down' : '');
+        sub.textContent = span <= 1 ? 'vs yesterday' : 'vs the ' + span + ' days before';
+      } else {
+        d.hidden = true;
+        sub.textContent = total ? 'Your first scans in this range' : 'Scans show here as people tap or scan your cards';
+      }
+    } catch (e) {}
+  };
+  function spark(card) {
+    var by = (card.stats && card.stats.byDate) || {}, v = [];
+    for (var i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); v.push(by[dkey(d)] || 0); }
+    var mx = Math.max.apply(null, v.concat([1]));
+    var pts = v.map(function (n, i) { return (i * 100 / 13).toFixed(1) + ',' + (34 - n / mx * 30).toFixed(1); }).join(' ');
+    return '<svg class="ngr-spark" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#2E9D52" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  }
+  function decorate() {
+    var cards = window.ngtCards || [];
+    var byId = {}; cards.forEach(function (c) { byId[c.cardId] = c; });
+    document.querySelectorAll('.ngr-main .card-list-item[data-card]').forEach(function (it) {
+      var c = byId[it.getAttribute('data-card')]; if (!c) return;
+      if (c.destinationUrl && !it.querySelector('.ngr-pill')) { var p = document.createElement('span'); p.className = 'ngr-pill'; p.textContent = 'Live'; it.appendChild(p); }
+      var st = it.querySelector('.card-list-stats');
+      if (st && !st.querySelector('.ngr-spark')) st.insertAdjacentHTML('beforeend', spark(c));
+      if (!it.querySelector('.ngr-url')) {
+        var u = document.createElement('div'); u.className = 'ngr-url';
+        u.textContent = c.destinationUrl ? String(c.destinationUrl).replace(/^https?:\/\//, '') : 'Add a link so this card opens something';
+        var acts = it.querySelector('.card-list-actions');
+        if (acts) it.insertBefore(u, acts); else it.appendChild(u);
+      }
+    });
+    var noLink = cards.filter(function (c) { return !c.destinationUrl; }).length;
+    var cs = $('ngrCardsSub');
+    if (cs) { cs.textContent = !cards.length ? 'No cards yet' : noLink ? noLink + ' still need a link' : 'All have a link'; cs.className = 'ngr-sub' + (noLink ? ' warn' : ''); }
+    var cn = $('ngrCount'); if (cn) cn.textContent = cards.length ? cards.length + (cards.length === 1 ? ' card' : ' cards') : '';
+    var top = cards.filter(function (c) { return (c.scans || 0) > 0; }).sort(function (a, b) { return (b.scans || 0) - (a.scans || 0); }).slice(0, 5);
+    var mx = top.length ? top[0].scans : 1;
+    var tp = $('ngrTop');
+    if (tp) tp.innerHTML = top.length ? top.map(function (c) {
+      var nm = c.name || c.cardId;
+      return '<div class="r"><span class="nm" title="' + esc(nm) + '">' + esc(nm) + '</span><div class="t"><span style="width:' + (c.scans / mx * 100).toFixed(1) + '%"></span></div><span class="n">' + fmt(c.scans) + '</span></div>';
+    }).join('') : '<p class="none">Your most scanned cards show here.</p>';
+    var tc = $('statTopCountry'), csub = $('ngrCountrySub');
+    if (tc && csub) csub.textContent = tc.textContent && tc.textContent !== '-' ? 'Where most scans come from' : 'No scans yet';
+  }
+  var orig = window.ngtAfterRender;
+  window.ngtAfterRender = function () {
+    var r;
+    if (orig) r = orig.apply(this, arguments);
+    try { decorate(); } catch (e) {}
+    return r;
+  };
+})();
+</script>
+
 </body>
 </html>
