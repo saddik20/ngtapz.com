@@ -1623,7 +1623,7 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6E2;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(16,24,20,.5);position:relative}
 .ngr-up-card .im{position:relative;height:250px;background:#fff;border-bottom:1px solid #EEF0ED}
 .ngr-up-card .im img{width:100%;height:100%;object-fit:contain;padding:40px 12px 10px}
-.ngr-up-card.wide .im img{padding:42px 10px 8px;object-fit:contain}
+.ngr-up-card.wide .im img{padding:42px 6px 8px;object-fit:contain}
 .ngr-up-card .im{overflow:hidden}
 .ngr-up-card .im.duo{display:flex;align-items:center}
 .ngr-up-card .im.duo img{width:50%;padding:38px 4px 8px}
@@ -3790,7 +3790,7 @@ document.addEventListener('DOMContentLoaded', function() {
               black: { img: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSTBN3FM?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' },
               white: { img: 'https://m.media-amazon.com/images/I/71FFlgM5dFL._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSSV88GJ' } } },
     social: { name: 'Social Media Cards', line: 'Turn guests into followers, on the spot.', tag: 'Get more followers', wide: 1, v: {
-              black: { img: '/preview-assets/social-cards.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
+              black: { img: '/preview-assets/social-cards-v2.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
     menu:   { name: 'NFC Menu Cards', v: { black: { img: '/preview-assets/menu-card.jpg', link: 'https://www.amazon.com/dp/B0HS8QJDP1?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } }
   };
   ['stand', 'review', 'social', 'menu'].forEach(function (k) { NGR_SHOP[k].link = NGR_SHOP[k].v.black.link; NGR_SHOP[k].thumb = NGR_SHOP[k].v.black.img; });
