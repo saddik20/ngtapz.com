@@ -921,6 +921,22 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .paper .stain{left:30px;top:40px;width:44px;height:44px;border-width:4px}
 }
 @media (prefers-reduced-motion:reduce){.ba-new{display:none}}
+
+/* ===== risk-free line and best seller tag ===== */
+.rf{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--ink-2);font-size:.78rem;line-height:1.3}
+.rf svg{width:18px;height:18px;flex:none;color:var(--green)}
+.rf span{display:flex;flex-direction:column}
+.rf b{color:var(--ink);font-weight:700;font-size:.8rem}
+.rf small{font-size:.74rem}
+.band-copy .rf,.fd-txt .rf{margin-top:14px}
+.bs-tag{position:absolute;left:12px;top:12px;z-index:3;font-size:.72rem;font-weight:800;letter-spacing:.03em;color:#7A4A00;background:linear-gradient(150deg,#FFE29A,#FFC94D);border-radius:999px;padding:5px 11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 12px -6px rgba(211,138,6,.7)}
+@media (max-width:620px){
+  .rf{gap:6px;font-size:.68rem;margin-top:8px}
+  .rf svg{width:15px;height:15px}
+  .rf b{font-size:.68rem}
+  .rf small{font-size:.64rem}
+  .bs-tag{left:8px;top:8px;font-size:.6rem;padding:3px 8px}
+}
 /* ===== type scale: web standard, matches the dashboard ===== */
 h1,.hero-copy h1{font-size:clamp(1.875rem,1.1rem + 2.6vw,3rem);line-height:1.08;letter-spacing:-.03em}
 h2,.sec-head h2,.shop-head h2,#how h2,#dashboard h2,.places h2,.faq-grid h2{font-size:clamp(1.625rem,1.1rem + 1.5vw,2.25rem);line-height:1.12;letter-spacing:-.025em}
@@ -1036,7 +1052,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
           <small>Start with</small>
           <h3 id="recName">Google Review Stand</h3>
           <p id="recWhy">Sits on the counter where every customer pays, so you don't have to hand anything out.</p>
-          <div class="fd-row"><a class="btn btn-ink" id="recBuy" href="https://www.amazon.com/dp/B0HSFWLGN3" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" id="recMore" href="/products/google-review-stands-black/">See details</a></div>
+          <div class="fd-row"><a class="btn btn-ink" id="recBuy" href="https://www.amazon.com/dp/B0HSFWLGN3" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" id="recMore" href="/products/google-review-stands-black/">See details</a></div><p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </div>
     </div>
@@ -1051,6 +1067,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <h2>Get more reviews<br>where customers pay.</h2>
       <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
       <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
+      <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
     </div>
     <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
@@ -1070,6 +1087,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <h2>Turn visits<br>into followers.</h2>
       <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
       <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
+      <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
     </div>
     <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
@@ -1089,6 +1107,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <h2>Your menu<br>on every table.</h2>
       <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
       <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
+      <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
     </div>
     <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
@@ -1109,7 +1128,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
     </div>
     <div class="shop-grid">
       <article class="tile" id="menu-black" data-product="menu" data-finish="black">
-        <a class="tile-media" href="/products/menu-cards-black/" data-page aria-label="Black Menu Cards, see details"><img data-img src="/assets/t/menu-black-3-800.webp" srcset="/assets/t/menu-black-3-300.webp 300w, /assets/t/menu-black-3-480.webp 480w, /assets/t/menu-black-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black NFC menu card" loading="lazy">
+        <a class="tile-media" href="/products/menu-cards-black/" data-page aria-label="Black Menu Cards, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/menu-black-3-800.webp" srcset="/assets/t/menu-black-3-300.webp 300w, /assets/t/menu-black-3-480.webp 480w, /assets/t/menu-black-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-black/" data-page>Black Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
@@ -1122,11 +1141,12 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="menu-white" data-product="menu" data-finish="white">
-        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="White Menu Cards, see details"><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white NFC menu card" loading="lazy">
+        <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="White Menu Cards, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-white/" data-page>White Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
@@ -1139,6 +1159,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1155,6 +1176,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1171,6 +1193,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1186,6 +1209,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1201,6 +1225,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1216,6 +1241,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
