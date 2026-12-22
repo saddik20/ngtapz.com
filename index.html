@@ -855,50 +855,72 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){.band-rings i,.band-chip i{animation:none!important}}
 
-/* ===== real results (placeholder numbers) ===== */
-.results{padding:10px 0}
-.rs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#fff;border-radius:36px;padding:clamp(28px,4vw,52px);box-shadow:0 1px 2px rgba(16,24,20,.05),0 40px 70px -46px rgba(16,24,20,.4)}
-.rs .band-tag{color:#B86F00}
-.rs-copy>p{margin:12px 0 20px}
-.rs-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rs-n{border-radius:20px;padding:16px 18px;background:#F4F6F3}
-.rs-n.now{background:linear-gradient(135deg,#EAF7EF,#D7F0E1)}
-.rs-n small{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.35}
-.rs-n b{display:block;font-family:var(--display);font-size:2.4rem;letter-spacing:-.03em;margin-top:6px}
-.rs-n b.ph{color:#B0B0B8;border:2px dashed #E0A400;border-radius:12px;padding:0 10px;display:inline-block}
-.rs-flag{margin-top:14px;font-size:.82rem;font-weight:600;color:#8A5A00;background:#FFF5D6;border-radius:12px;padding:8px 12px}
-.rs-ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rs-f{margin:0;border-radius:24px;padding:14px 14px 16px;position:relative}
-.rs-f.before{background:#F1F2F0}
-.rs-f.after{background:linear-gradient(135deg,#FFF7E3,#FFE7B3)}
-.rs-lab{position:absolute;left:14px;top:14px;z-index:3;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff;border-radius:999px;padding:4px 10px;color:var(--ink-2)}
-.rs-f.after .rs-lab{background:var(--ink);color:#fff}
-.rs-scene{position:relative;height:260px}
-.rs-phone{position:absolute;right:10%;top:26px;width:118px;height:224px;border-radius:22px;background:#0E1110;padding:5px;box-shadow:0 24px 40px -22px rgba(16,24,20,.5)}
-.before .rs-phone{left:50%;right:auto;margin-left:-59px;filter:saturate(.4)}
-.rs-scr{height:100%;border-radius:17px;overflow:hidden;background:#fff}
-.rs-scr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.rs-search{padding:24px 10px 10px;display:flex;flex-direction:column;gap:7px}
-.rs-sb{display:flex;align-items:center;gap:6px;font-size:.66rem;color:var(--ink-2);border:1px solid #E2E5E1;border-radius:999px;padding:6px 8px}
-.rs-sb svg{width:11px;height:11px}
-.rs-search i{height:16px;border-radius:5px;background:#EEF0ED}
-.rs-search i.s{width:70%}
-.rs-stand{position:absolute;left:6%;bottom:10px;height:170px;width:auto;filter:drop-shadow(0 20px 22px rgba(16,24,20,.3))}
-.rs-f figcaption{font-size:.86rem;line-height:1.45;color:#4A514C;margin-top:8px}
-@media (max-width:860px){.rs{grid-template-columns:1fr}}
+
+/* ===== before and after scenes inside the bands ===== */
+.ba{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;height:auto;align-items:end}
+.ba-p{margin:0;position:relative;border-radius:24px;padding:12px 12px 14px;background:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.ba-a{background:#fff;box-shadow:0 1px 2px rgba(16,24,20,.06),0 30px 50px -30px rgba(16,24,20,.45)}
+.ba-b{filter:saturate(.35);opacity:.92}
+.ba-lab{position:absolute;left:12px;top:12px;z-index:6;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#fff;color:var(--ink-2);box-shadow:0 2px 6px rgba(16,24,20,.08)}
+.ba-a .ba-lab{background:var(--ink);color:#fff}
+.ba-stage{position:relative;height:300px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(16,24,20,.04))}
+.ba-b .ba-stage{height:230px}
+.ba .band-prod{position:absolute;left:50%;bottom:62px;height:180px;width:auto;max-width:80%;transform:translateX(-50%);filter:drop-shadow(0 22px 24px rgba(16,24,20,.3))}
+.band-soc .ba .band-prod{height:200px;bottom:56px}
+.band-men .ba .band-prod{height:150px;bottom:44px}
+.ba .band-rings{left:50%;top:38%}
+.ba figcaption{font-size:.84rem;line-height:1.45;color:#4A514C;margin-top:10px;padding:0 4px}
+/* mock listing and profile */
+.lst,.prof{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 10px 24px -14px rgba(16,24,20,.4);font-size:.8rem}
+.ba-b .lst,.ba-b .prof{top:50%;bottom:auto;transform:translateY(-50%)}
+.lst b,.prof b{display:block;color:var(--ink);font-size:.86rem}
+.lst-r{display:flex;align-items:center;gap:6px;margin:2px 0}
+.lst-r em{font-style:normal;font-weight:700;color:var(--ink)}
+.lst-st{display:flex;gap:1px;color:#F5B301}
+.lst-st svg{width:13px;height:13px}
+.lst small,.prof small{color:var(--ink-2)}
+.lst small span,.prof-n span{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.live .ba-count{color:#1E7C3F}
+.prof{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px}
+.prof-av{grid-row:1/3;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FEDA75,#D62976 55%,#4F5BD5);padding:2px;box-shadow:inset 0 0 0 3px #fff}
+.prof-n{display:flex;align-items:baseline;gap:5px;grid-column:2}
+.prof-n span{font-size:1.05rem}
+.prof-btn{grid-row:1/3;grid-column:3;font-size:.72rem;font-weight:700;color:#fff;background:#3B82F6;border-radius:8px;padding:6px 10px}
+.prof-btn.on{background:#EEF0ED;color:var(--ink)}
+.ba-new{position:absolute;right:10px;top:-12px;font-style:normal;font-size:.7rem;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:3px 9px;box-shadow:0 6px 14px -6px rgba(46,157,82,.8);opacity:0;transform:translateY(6px) scale(.9)}
+.ba-new.pop{animation:baPop 1.6s var(--ease-out)}
+@keyframes baPop{0%{opacity:0;transform:translateY(6px) scale(.9)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+/* menu: table, paper QR vs card */
+.ba-table{background:linear-gradient(180deg,#F3EDE4 0%,#E2D3BE 100%)}
+.ba-table::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(120,84,40,.05) 0 2px,transparent 2px 14px);pointer-events:none}
+.paper{position:absolute;left:50%;top:54%;width:120px;padding:10px 10px 14px;background:#F7F3EA;transform:translate(-50%,-50%) rotate(-7deg);box-shadow:0 10px 16px -10px rgba(60,40,20,.5);clip-path:polygon(0 0,100% 0,100% 82%,86% 100%,0 100%);text-align:center;color:#4b4b4b}
+.paper small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a746a;margin-bottom:6px}
+.paper .qr{width:84px;height:84px;color:#3a3a3a;opacity:.75}
+.paper .stain{position:absolute;left:44px;top:58px;width:62px;height:62px;border-radius:50%;border:5px solid rgba(140,90,40,.28);box-shadow:inset 0 0 12px rgba(140,90,40,.18);background:rgba(160,110,50,.08)}
+.paper .tape{position:absolute;left:-10px;top:-6px;width:46px;height:16px;background:rgba(255,255,240,.7);transform:rotate(-30deg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 @media (max-width:620px){
-  .rs{border-radius:26px;padding:22px 16px}
-  .rs-n{padding:12px 14px}
-  .rs-n b{font-size:1.9rem}
-  .rs-ba{gap:8px}
-  .rs-f{padding:10px 10px 12px;border-radius:18px}
-  .rs-scene{height:200px}
-  .rs-phone{width:90px;height:172px;border-radius:17px;padding:4px;top:30px}
-  .before .rs-phone{margin-left:-45px}
-  .rs-scr{border-radius:13px}
-  .rs-stand{height:118px}
-  .rs-f figcaption{font-size:.76rem}
+  .ba{gap:8px}
+  .ba-p{padding:8px 8px 10px;border-radius:18px}
+  .ba-lab{left:8px;top:8px;font-size:.6rem;padding:3px 8px}
+  .ba-stage{height:220px}
+  .ba-b .ba-stage{height:180px}
+  .ba .band-prod{height:120px;bottom:64px}
+  .band-soc .ba .band-prod{height:130px}
+  .band-men .ba .band-prod{height:104px;bottom:34px}
+  .lst,.prof{left:6px;right:6px;bottom:6px;padding:7px 8px;font-size:.66rem;border-radius:11px}
+  .lst b,.prof b{font-size:.7rem}
+  .lst-st svg{width:9px;height:9px}
+  .prof{grid-template-columns:auto 1fr;gap:2px 6px}
+  .prof-av{width:26px;height:26px}
+  .prof-btn{display:none}
+  .prof-n span{font-size:.84rem}
+  .ba figcaption{font-size:.72rem;margin-top:6px}
+  .paper{width:86px;padding:7px 7px 10px}
+  .paper .qr{width:60px;height:60px}
+  .paper small{font-size:.5rem}
+  .paper .stain{left:30px;top:40px;width:44px;height:44px;border-width:4px}
 }
+@media (prefers-reduced-motion:reduce){.ba-new{display:none}}
 /* ===== type scale: web standard, matches the dashboard ===== */
 h1,.hero-copy h1{font-size:clamp(1.875rem,1.1rem + 2.6vw,3rem);line-height:1.08;letter-spacing:-.03em}
 h2,.sec-head h2,.shop-head h2,#how h2,#dashboard h2,.places h2,.faq-grid h2{font-size:clamp(1.625rem,1.1rem + 1.5vw,2.25rem);line-height:1.12;letter-spacing:-.025em}
@@ -1030,13 +1052,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
       <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
     </div>
-    <div class="band-art" aria-hidden="true">
-      <div class="band-glow"></div>
-      <div class="band-floor"></div>
-      <div class="band-rings"><i></i><i></i><i></i></div>
-      <img class="band-prod" src="/assets/stand-black.webp" width="607" height="900" alt="NGOODIEZ black Google review stand" loading="lazy" decoding="async">
-      <div class="band-phone"><div class="band-scr"><img src="/assets/screen-review.webp" alt="" loading="lazy" decoding="async"></div></div>
-      <span class="band-chip"><i></i>Review form opens</span>
+    <div class="band-art ba" aria-hidden="true">
+      <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
+        <div class="ba-stage"><div class="lst"><b>Your café</b><div class="lst-r"><em>4.6</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span>40</span> reviews</small></div></div>
+        <figcaption>Customers had to search for you to leave a review.</figcaption></figure>
+      <figure class="ba-p ba-a"><span class="ba-lab">After</span>
+        <div class="ba-stage"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/r/stand-black-300.webp" width="300" height="445" alt="" loading="lazy" decoding="async">
+        <div class="lst live"><b>Your café</b><div class="lst-r"><em>4.8</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span class="ba-count" data-from="40" data-to="200">200</span> reviews</small><i class="ba-new">+1 review</i></div></div>
+        <figcaption>One tap at the register opens the review form.</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -1048,13 +1071,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
       <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
     </div>
-    <div class="band-art" aria-hidden="true">
-      <div class="band-glow"></div>
-      <div class="band-floor"></div>
-      <div class="band-rings"><i></i><i></i><i></i></div>
-      <img class="band-prod" src="/assets/social-set.webp" width="590" height="900" alt="NGOODIEZ social media tap card set" loading="lazy" decoding="async">
-      <div class="band-phone"><div class="band-scr"><img src="/assets/screen-social.webp" alt="" loading="lazy" decoding="async"></div></div>
-      <span class="band-chip"><i></i>Profile opens</span>
+    <div class="band-art ba" aria-hidden="true">
+      <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
+        <div class="ba-stage"><div class="prof"><i class="prof-av"></i><b>@yourcafe</b><div class="prof-n"><span>312</span><small>followers</small></div><span class="prof-btn">Follow</span></div></div>
+        <figcaption>Your profile is hard to find in a busy room.</figcaption></figure>
+      <figure class="ba-p ba-a"><span class="ba-lab">After</span>
+        <div class="ba-stage"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/social-set.webp" width="590" height="900" alt="" loading="lazy" decoding="async">
+        <div class="prof live"><i class="prof-av"></i><b>@yourcafe</b><div class="prof-n"><span class="ba-count" data-from="312" data-to="2400">2,400</span><small>followers</small></div><span class="prof-btn on">Following</span><i class="ba-new">+1 follower</i></div></div>
+        <figcaption>One tap on the card opens your profile, ready to follow.</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -1066,46 +1090,13 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
       <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
     </div>
-    <div class="band-art" aria-hidden="true">
-      <div class="band-glow"></div>
-      <div class="band-floor"></div>
-      <div class="band-rings"><i></i><i></i><i></i></div>
-      <img class="band-prod" src="/assets/menu-black.webp" width="894" height="900" alt="NGOODIEZ black NFC menu card" loading="lazy" decoding="async">
-      <div class="band-phone"><div class="band-scr"><img src="/assets/screen-menu.webp" alt="" loading="lazy" decoding="async"></div></div>
-      <span class="band-chip"><i></i>Menu opens</span>
-    </div>
-  </div></div>
-</section>
-
-<!-- REAL RESULTS (test copy: numbers are placeholders) -->
-<section class="results" id="results">
-  <div class="wrap"><div class="rs">
-    <div class="rs-copy">
-      <span class="band-tag"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>Real results</span>
-      <h2>Real results from a real café.</h2>
-      <p>The same counter, before and after the review stand.</p>
-      <div class="rs-nums">
-        <div class="rs-n"><small>Google reviews before the stand</small><b class="ph">??</b></div>
-        <div class="rs-n now"><small>Google reviews now</small><b class="ph">??</b></div>
-      </div>
-      <p class="rs-flag">Test copy: waiting on the real review counts. Nothing goes live until they're in.</p>
-    </div>
-    <div class="rs-ba" aria-hidden="true">
-      <figure class="rs-f before">
-        <span class="rs-lab">Before</span>
-        <div class="rs-scene">
-          <div class="rs-phone"><div class="rs-scr rs-search"><div class="rs-sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>café near me</div><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div>
-        </div>
-        <figcaption>Customers had to search for you, then find the review button.</figcaption>
-      </figure>
-      <figure class="rs-f after">
-        <span class="rs-lab">After</span>
-        <div class="rs-scene">
-          <img class="rs-stand" src="/assets/r/stand-black-300.webp" width="300" height="445" alt="" loading="lazy" decoding="async">
-          <div class="rs-phone"><div class="rs-scr"><img src="/assets/screen-review.webp" alt="" loading="lazy" decoding="async"></div></div>
-        </div>
-        <figcaption>One tap on the stand opens the review form.</figcaption>
-      </figure>
+    <div class="band-art ba" aria-hidden="true">
+      <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
+        <div class="ba-stage ba-table"><div class="paper"><small>Scan for menu</small><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="currentColor" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h3v1H8zM9 6h1v3H9zM11 8h2v2h-2zM8 10h2v1H8zM0 9h3v1H0zM4 9h2v2H4zM14 9h3v1h-3zM18 8h3v2h-3zM9 13h3v2H9zM13 12h2v3h-2zM16 12h2v2h-2zM19 13h2v3h-2zM9 17h2v4H9zM12 16h3v2h-3zM16 16h3v1h-3zM13 19h4v2h-4zM18 18h3v3h-3z"/></svg><i class="stain"></i><i class="tape"></i></div></div>
+        <figcaption>Paper QR codes stain, peel and need reprinting.</figcaption></figure>
+      <figure class="ba-p ba-a"><span class="ba-lab">After</span>
+        <div class="ba-stage ba-table"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/r/menu-white-300.webp" width="300" height="302" alt="" loading="lazy" decoding="async"></div>
+        <figcaption>A wipe-clean card. Change the menu anytime, same card.</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -1893,14 +1884,31 @@ if (hasGsap && !reduce) {
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   bands.forEach(b => {
-    const prod = b.querySelector('.band-prod'), ph = b.querySelector('.band-phone'), chip = b.querySelector('.band-chip');
-    gsap.fromTo(prod, { y: 60, rotate: -4 }, { y: -20, rotate: 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
-    gsap.fromTo(ph, { y: 90, rotate: 12 }, { y: -30, rotate: 4, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    const after = b.querySelector('.ba-a'), before = b.querySelector('.ba-b');
+    gsap.fromTo(after, { y: 50 }, { y: -16, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    gsap.fromTo(before, { y: 20 }, { y: 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
     gsap.from(b.querySelectorAll('.band-tag, .band-copy h2, .band-copy p, .band-row'), { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: b, start: 'top 78%', once: true } });
-    gsap.from(chip, { scale: .6, opacity: 0, duration: .6, ease: 'back.out(2.4)', delay: .5, scrollTrigger: { trigger: b, start: 'top 70%', once: true } });
   });
-  const rs = document.querySelector('.rs');
-  if (rs) gsap.from(rs.querySelectorAll('.rs-f'), { y: 40, opacity: 0, duration: .9, stagger: .15, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: rs, start: 'top 75%', once: true } });
+})();
+
+/* ===== before and after: numbers count up when the band scrolls in, then tick ===== */
+(function(){
+  const els = [...document.querySelectorAll('.ba-count')]; if (!els.length) return;
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return; // final numbers already in the markup
+  els.forEach(el => el.textContent = fmt(+el.dataset.from));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target; if (!e.isIntersecting) { clearInterval(el.__t); return; }
+    const from = +el.dataset.from, to = +el.dataset.to, card = el.closest('.lst,.prof'), pop = card && card.querySelector('.ba-new');
+    const tick = () => { if (!pop) return; el.textContent = fmt(+el.textContent.replace(/,/g, '') + 1); pop.classList.remove('pop'); void pop.offsetWidth; pop.classList.add('pop'); };
+    if (!el.__done) {
+      el.__done = true; const o = { v: from }, d = 2.4;
+      if (window.gsap) gsap.to(o, { v: to, duration: d, ease: 'power2.out', onUpdate: () => el.textContent = fmt(o.v), onComplete: () => { tick(); el.__t = setInterval(tick, 3200); } });
+      else { el.textContent = fmt(to); }
+    } else { clearInterval(el.__t); el.__t = setInterval(tick, 3200); }
+  }), { threshold: .5 });
+  els.forEach(el => io.observe(el));
 })();
 </script>
 </body>
