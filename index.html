@@ -596,83 +596,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 .proof b{font-family:var(--display);font-size:1.35rem;color:#1E7C3F;white-space:nowrap;letter-spacing:-.02em}
 .proof span{font-size:.92rem;color:#3E5146}
 @media (max-width:620px){.proof{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px}.proof b{font-size:1.15rem}.proof span{font-size:.82rem}}
-/* how it works: animated scenes */
-.step .num{margin-bottom:18px}
-.sv{position:relative;height:150px;border-radius:20px;background:linear-gradient(180deg,#fff,#F7F8F6);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(16,24,20,.06),0 12px 26px -16px rgba(16,24,20,.3);margin-bottom:22px;overflow:hidden}
-.sv b,.sv small,.sv em{font-style:normal}
-/* 1: phone meets card */
-.sv-card{position:absolute;left:22%;top:50%;width:92px;height:58px;margin:-29px 0 0 -46px;border-radius:10px;background:linear-gradient(150deg,#2B332E,#0F1512);color:#62DA8C;display:grid;place-items:center;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transform:rotate(-8deg)}
-.sv-card i{position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 50%)}
-.sv-card svg{width:26px;height:26px}
-.sv-ring{position:absolute;left:22%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid #2E9D52;opacity:0}
-.sv-phone{position:absolute;left:62%;top:14px;width:70px;height:124px;border-radius:16px;background:#0d0f0e;padding:4px;box-shadow:0 14px 24px -12px rgba(0,0,0,.5)}
-.sv-scr{height:100%;border-radius:12px;background:#fff;padding:14px 7px 6px;display:flex;flex-direction:column;gap:5px}
-.sv-scr b{font-size:.5rem;font-weight:800;color:#151716;line-height:1.1}
-.sv-scr i{height:7px;border-radius:3px;background:#EEF1ED}
-.sv-scr i.s{width:60%}
-.sv-scr em{margin-top:auto;font-size:.48rem;font-weight:700;color:#fff;background:#2E9D52;border-radius:6px;text-align:center;padding:4px 0}
-.sv-tap .sv-scr>*{opacity:0}
-.play .sv-phone{animation:svTap 3.6s var(--ease-in-out) infinite}
-.play .sv-ring{animation:svRing 3.6s ease-out infinite}
-.play .sv-ring.r2{animation-delay:.25s}
-.play .sv-tap .sv-scr>*{animation:svShow 3.6s ease infinite}
-@keyframes svTap{0%,12%{transform:translateX(0) rotate(0)}35%,55%{transform:translateX(-54%) rotate(-6deg)}80%,100%{transform:translateX(0) rotate(0)}}
-@keyframes svRing{0%,30%{opacity:0;transform:scale(.6)}38%{opacity:.9}62%,100%{opacity:0;transform:scale(1.8)}}
-@keyframes svShow{0%,45%{opacity:0}55%,92%{opacity:1}100%{opacity:0}}
-/* 2: search and pick */
-.sv-pick{padding:22px 18px 0;display:flex;flex-direction:column;gap:12px}
-.sv-search{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid #2E9D52;box-shadow:0 0 0 4px rgba(46,157,82,.12);font-size:.8rem;font-weight:600;color:#151716}
-.sv-search svg{width:15px;height:15px;color:#5E6560;flex:none}
-.sv-type{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid #2E9D52;width:14ch;max-width:14ch}
-.sv-res{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #E6E9E5;font-size:.74rem}
-.sv-res b{display:block;font-size:.76rem;color:#151716}
-.sv-res small{color:#8A918C;font-size:.66rem}
-.sv-g{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid #E6E9E5;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#4285F4;flex:none}
-.sv-g.ig{background:linear-gradient(135deg,#FEDA75,#D62976 55%,#4F5BD5);border:0}
-.sv-ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#2E9D52;color:#fff;display:grid;place-items:center}
-.sv-ok svg{width:12px;height:12px}
-.sv-res.r2{display:none}
-.play .sv-type{animation:svType 4.2s steps(14) infinite,svCaret .7s step-end infinite}
-.play .sv-pick .sv-res:not(.r2){animation:svPick 4.2s ease infinite}
-.play .sv-ok{animation:svOk 4.2s ease infinite}
-@keyframes svType{0%{width:0}35%,100%{width:14ch}}
-@keyframes svCaret{50%{border-color:transparent}}
-@keyframes svPick{0%,38%{border-color:#E6E9E5;box-shadow:none;transform:none}48%,92%{border-color:#2E9D52;box-shadow:0 8px 18px -10px rgba(46,157,82,.6);transform:translateY(-1px)}100%{border-color:#E6E9E5}}
-@keyframes svOk{0%,45%{transform:scale(0)}52%,92%{transform:scale(1)}100%{transform:scale(0)}}
-/* 3: live, counter and link change */
-.sv-live{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.sv-stat,.sv-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E6E9E5}
-.sv-stat small,.sv-link small{font-size:.66rem;color:#8A918C;width:64px;flex:none}
-.sv-roll{height:26px;overflow:hidden;display:block}
-.sv-roll b{display:block;height:26px;line-height:26px;font-size:1.25rem;font-weight:800;color:#151716;font-variant-numeric:tabular-nums}
-.sv-stat em{margin-left:auto;font-size:.62rem;font-weight:700;color:#1E7C3F;background:#E3F3E8;border-radius:999px;padding:3px 8px;display:flex;align-items:center;gap:5px}
-.sv-stat em::before{content:'';width:6px;height:6px;border-radius:50%;background:#2E9D52}
-.sv-flip{height:18px;overflow:hidden;display:block;flex:1;min-width:0}
-.sv-flip b{display:block;height:18px;line-height:18px;font-size:.74rem;font-weight:700;color:#151716;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sv-flip b+b{color:#1E7C3F}
-.sv-edit{font-style:normal;font-size:.64rem;font-weight:700;border:1px solid #E3E6E2;border-radius:8px;padding:3px 8px;color:#151716;flex:none}
-.play .sv-roll b{animation:svRoll 6s steps(1) infinite}
-.play .sv-flip b{animation:svFlip 6s var(--ease-in-out) infinite}
-.play .sv-edit{animation:svEdit 6s ease infinite}
-@keyframes svRoll{0%{transform:translateY(0)}25%{transform:translateY(-26px)}50%{transform:translateY(-52px)}75%,100%{transform:translateY(-78px)}}
-@keyframes svFlip{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-18px)}100%{transform:translateY(0)}}
-@keyframes svEdit{0%,30%{background:#fff;color:#151716}36%,44%{background:#151716;color:#fff}50%,100%{background:#fff;color:#151716}}
-.play .sv-stat em::before{animation:svDot 1.2s ease infinite}
-@keyframes svDot{50%{opacity:.25}}
-@media (max-width:620px){
-  .sv{height:118px;margin:8px 0 12px;border-radius:16px}
-  .sv-phone{top:8px;width:58px;height:102px}
-  .sv-pick{padding:10px 12px 0;gap:6px}
-  .sv-pick .sv-res.r2{display:none}
-  .sv-live{padding:10px 12px;gap:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  .sv *,.sv *::before{animation:none!important}
-  .sv-tap .sv-scr>*{opacity:1}
-  .sv-type{border-right:0}
-  .sv-roll b:last-child,.sv-flip b:last-child{position:relative}
-  .sv-roll b:not(:last-child),.sv-flip b:not(:last-child){display:none}
-}
 /* dashboard preview: same look as the live dashboard */
 .dash.nd{background:#F4F6F3;border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 50px 90px -40px rgba(16,24,20,.4)}
 .nd-top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid #E6E9E5}
@@ -718,6 +641,178 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .nd .donut svg{width:56px;height:56px}
 }
 
+/* ===== how it works: one phone, three steps ===== */
+.hiw .sec-head{margin-bottom:36px}
+.hiw-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.hiw-steps{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.hiw-step{position:relative;border-radius:20px;background:transparent;transition:background-color .35s ease,box-shadow .35s ease}
+.hiw-step button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:flex-start;width:100%;padding:20px 22px 22px;border-radius:20px}
+.hiw-step button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.hiw-n{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 1rem var(--display);background:#fff;border:2px solid var(--line);color:var(--ink-2);transition:all .35s ease}
+.hiw-t b{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:-.02em;line-height:1.25;color:var(--ink-2);transition:color .35s ease}
+.hiw-t span{display:block;font-size:.95rem;line-height:1.5;color:var(--ink-2);margin-top:6px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease-out),opacity .35s ease}
+.hiw-step.on{background:#fff;box-shadow:0 1px 2px rgba(16,24,20,.06),0 18px 36px -22px rgba(16,24,20,.35)}
+.hiw-step.on .hiw-n{background:var(--green);border-color:var(--green);color:#fff}
+.hiw-step.on .hiw-t b{color:var(--ink)}
+.hiw-step.on .hiw-t span{max-height:6em;opacity:1}
+.hiw-bar{position:absolute;left:74px;right:22px;bottom:12px;height:3px;border-radius:3px;background:#EEF1ED;overflow:hidden;opacity:0;transition:opacity .3s ease}
+.hiw-bar i{position:absolute;inset:0;background:var(--green);transform-origin:left;transform:scaleX(0)}
+.hiw-step.on .hiw-bar{opacity:1}
+.hiw-stage{position:relative;height:560px;border-radius:32px;background:linear-gradient(180deg,#F3F6F2,#EAF0EA);overflow:hidden;isolation:isolate}
+.hiw-glow{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(98,218,140,.35),rgba(98,218,140,0));z-index:-1}
+.hiw-phone{--pw:250px;position:absolute;left:50%;top:50%;width:var(--pw);height:calc(var(--pw)*2.04);margin:calc(var(--pw)*-1.02) 0 0 calc(var(--pw)*-.5);border-radius:calc(var(--pw)*.16);background:#0E1110;padding:calc(var(--pw)*.035);box-shadow:inset 0 0 0 1.5px #2b302d,0 40px 70px -30px rgba(16,24,20,.55),0 10px 20px -12px rgba(16,24,20,.35);z-index:3}
+.hiw-isl{position:absolute;left:50%;top:calc(var(--pw)*.06);width:28%;height:calc(var(--pw)*.075);margin-left:-14%;border-radius:999px;background:#000;z-index:5}
+.hiw-scr{position:relative;height:100%;border-radius:calc(var(--pw)*.13);background:#fff;overflow:hidden;font-size:calc(var(--pw)*.052)}
+.hs{position:absolute;inset:0;padding:3.6em 1.15em 1.2em;display:flex;flex-direction:column;gap:.75em;opacity:0;visibility:hidden}
+.hs.on{opacity:1;visibility:visible}
+.hs b,.hs small,.hs em{font-style:normal}
+.hs-idle{align-items:center;justify-content:center;gap:1em;color:var(--ink-2)}
+.hs-tapic{width:4.2em;height:4.2em;border-radius:50%;display:grid;place-items:center;background:#EEF6F0;color:var(--green)}
+.hs-tapic svg{width:2em;height:2em}
+.hs-idle small{font-size:.95em;font-weight:600}
+.hs-bar{display:flex;align-items:center;gap:.5em;font-weight:800;font-size:.9em;letter-spacing:.02em;color:var(--ink);padding-bottom:.6em;border-bottom:1px solid #EEF1ED}
+.hs-logo{width:1.5em;height:1.5em;border-radius:.45em;background:linear-gradient(150deg,#62DA8C,#1E7C3F)}
+.hs-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:.4em;font-size:.72em;font-weight:700;color:#1E7C3F;background:#E3F3E8;border-radius:999px;padding:.3em .8em}
+.hs-chip i{width:.55em;height:.55em;border-radius:50%;background:var(--green)}
+.hs-h{font-family:var(--display);font-size:1.35em;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.hs-row{display:flex;justify-content:space-between;align-items:center;padding:.7em .85em;border-radius:.8em;background:#F4F6F3;font-size:.82em}
+.hs-row small{color:var(--ink-2)}
+.hs-row b{color:var(--ink)}
+.hs-btn{margin-top:auto;text-align:center;font-weight:700;font-size:.95em;color:#fff;background:var(--green);border-radius:.8em;padding:.85em 0;box-shadow:0 8px 16px -8px rgba(46,157,82,.8)}
+.hs-search{display:flex;align-items:center;gap:.5em;padding:.65em .8em;border-radius:.8em;border:1.5px solid var(--green);box-shadow:0 0 0 .3em rgba(46,157,82,.12);font-size:.85em;font-weight:600;color:var(--ink);min-height:2.9em}
+.hs-search svg{width:1.1em;height:1.1em;color:var(--ink-2);flex:none}
+.hs-caret{width:2px;height:1.1em;background:var(--green);animation:hsCaret .8s step-end infinite}
+@keyframes hsCaret{50%{opacity:0}}
+.hs-res{display:flex;align-items:center;gap:.65em;padding:.6em .7em;border-radius:.8em;border:1.5px solid #EAEDE9;font-size:.8em;background:#fff;transition:border-color .3s ease,box-shadow .3s ease}
+.hs-res b{display:block;color:var(--ink);font-size:1em;line-height:1.2}
+.hs-res small{color:var(--ink-2);font-size:.85em}
+.hs-res.pick{border-color:var(--green);box-shadow:0 8px 18px -10px rgba(46,157,82,.7)}
+.hs-g{width:2.2em;height:2.2em;border-radius:.6em;border:1px solid #E6E9E5;display:grid;place-items:center;font-weight:800;color:#4285F4;flex:none}
+.hs-g.ig{border:0;background:linear-gradient(135deg,#FEDA75,#D62976 55%,#4F5BD5)}
+.hs-g.mn{border:0;background:#E3F3E8;color:var(--green)}
+.hs-g.mn svg{width:1.2em;height:1.2em}
+.hs-ok{margin-left:auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;transform:scale(0)}
+.hs-ok svg{width:.9em;height:.9em}
+.hs-save{background:var(--ink);box-shadow:none}
+.hs-livechip{margin-left:auto;display:inline-flex;align-items:center;gap:.4em;font-size:.8em;color:#1E7C3F;background:#E3F3E8;border-radius:999px;padding:.25em .7em}
+.hs-livechip i{width:.55em;height:.55em;border-radius:50%;background:var(--green);animation:ndPulse 1.4s ease infinite}
+.hs-big{position:relative;padding:.8em .9em .4em;border-radius:.9em;background:linear-gradient(180deg,#EAF7EF,#fff);border:1px solid #D8EEDF}
+.hs-big small{font-size:.75em;color:var(--ink-2)}
+.hs-count{display:block;font-family:var(--display);font-size:2.4em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.hs-big svg{display:block;width:100%;height:2.6em;margin-top:.2em}
+.hs-spark{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round}
+.hs-feed{list-style:none;margin:0;padding:0;display:grid;gap:.4em}
+.hs-feed li{display:flex;align-items:center;gap:.55em;padding:.45em .6em;border-radius:.7em;background:#F4F6F3;font-size:.72em}
+.hs-feed li i{width:.6em;height:.6em;border-radius:50%;background:var(--green);flex:none}
+.hs-feed li b{color:var(--ink)}
+.hs-feed li small{margin-left:auto;color:var(--ink-2)}
+.hs-link{margin-top:auto;display:flex;align-items:center;gap:.5em;padding:.65em .75em;border-radius:.8em;border:1.5px solid #EAEDE9;font-size:.74em}
+.hs-link small{color:var(--ink-2);flex:none}
+.hs-url{position:relative;flex:1;min-width:0;height:1.3em;overflow:hidden}
+.hs-url b{position:absolute;left:0;top:0;white-space:nowrap;color:var(--ink);line-height:1.3em}
+.hs-url b+b{color:#1E7C3F;transform:translateY(110%)}
+.hs-edit{font-weight:700;border:1px solid #DDE1DC;border-radius:.6em;padding:.2em .7em;color:var(--ink);background:#fff;flex:none}
+.hs-dot{position:absolute;width:2.6em;height:2.6em;margin:-1.3em 0 0 -1.3em;border-radius:50%;background:rgba(29,29,31,.22);border:2px solid rgba(255,255,255,.9);opacity:0;pointer-events:none;z-index:9}
+.hiw-card{position:absolute;left:12%;top:58%;width:120px;height:auto;z-index:4;border-radius:10px;filter:drop-shadow(0 24px 26px rgba(16,24,20,.35));transform:rotate(-12deg)}
+.hiw-nfc{display:none}
+.hiw-rings{position:absolute;left:50%;top:20%;width:0;height:0;z-index:5}
+.hiw-rings i{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:2.5px solid var(--green);opacity:0}
+.hiw-toast{position:absolute;left:50%;bottom:26px;transform:translate(-50%,20px);display:flex;align-items:center;gap:10px;background:#151716;color:#fff;font-weight:600;font-size:.88rem;border-radius:999px;padding:10px 16px 10px 10px;box-shadow:0 18px 30px -14px rgba(0,0,0,.5);opacity:0;z-index:6;white-space:nowrap}
+.hiw-toast i{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.hiw-toast svg{width:13px;height:13px}
+@keyframes ndPulse{0%{box-shadow:0 0 0 0 rgba(46,157,82,.55)}70%{box-shadow:0 0 0 .55em rgba(46,157,82,0)}100%{box-shadow:0 0 0 0 rgba(46,157,82,0)}}
+@media (max-width:860px){
+  .hiw-grid{grid-template-columns:1fr;gap:20px}
+  .hiw-stage{order:-1}
+}
+@media (max-width:620px){
+  .hiw .sec-head{margin-bottom:20px}
+  .hiw-stage{height:430px;border-radius:24px}
+  .hiw-phone{--pw:196px}
+  .hiw-glow{width:360px;height:360px;margin:-180px 0 0 -180px}
+  .hiw-card{width:84px;left:6%;top:60%}
+  .hiw-toast{font-size:.8rem;bottom:16px}
+  .hiw-steps{gap:6px}
+  .hiw-step button{padding:14px 14px 18px;gap:12px}
+  .hiw-n{width:30px;height:30px;font-size:.88rem}
+  .hiw-t b{font-size:1.05rem}
+  .hiw-t span{font-size:.88rem}
+  .hiw-bar{left:56px;right:14px;bottom:9px}
+}
+@media (prefers-reduced-motion:reduce){.hs-caret,.hs-livechip i,.nd-live i,.nd-pt{animation:none!important}}
+
+/* ===== dashboard preview: comes alive ===== */
+.nd-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#1E7C3F;background:#E3F3E8;border-radius:999px;padding:3px 10px}
+.nd-live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:ndPulse 1.4s ease infinite}
+.chart{position:relative}
+.nd-pt{position:absolute;right:-5px;top:calc(14.67% - 5px);width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff;animation:ndPulse 1.4s ease infinite;opacity:0;transition:opacity .4s ease}
+#dash.on .nd-pt{opacity:1}
+#dash.scrub .bars li i::after{transition:none}
+.nd-feed ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.nd-feed li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--stone);font-size:.76rem;overflow:hidden}
+.nd-feed li .gi{width:26px;height:26px;border-radius:8px}
+.nd-feed li .gi svg{width:14px;height:14px}
+.nd-feed li span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.nd-feed li span b{color:var(--ink);font-size:.78rem}
+.nd-feed li span small{color:var(--ink-2);font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd-feed li em{margin-left:auto;font-style:normal;color:var(--ink-2);font-size:.66rem;white-space:nowrap}
+.nd-feed li.new{background:#E7F5EC}
+.nd-bump{color:var(--green)!important;transition:color .6s ease}
+@media (max-width:620px){
+  .nd-feed li{padding:4px 8px;gap:8px;font-size:.64rem}
+  .nd-feed li .gi{width:22px;height:22px}
+  .nd-feed li span b{font-size:.66rem}
+  .nd-feed li span small,.nd-feed li em{font-size:.56rem}
+  .nd-live{font-size:.6rem;padding:2px 8px}
+}
+
+
+/* ===== card finder ===== */
+.finder{padding:8px 0 8px}
+.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:linear-gradient(180deg,#F3F6F2,#EDF2EC);border-radius:32px;padding:clamp(24px,3.5vw,44px)}
+.fd-q p{margin:10px 0 22px;color:var(--ink-2)}
+.fd-chips{display:flex;flex-wrap:wrap;gap:10px}
+.fd-chips button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 8px;border-radius:999px;background:#fff;font-weight:600;font-size:.95rem;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,20,.06),0 10px 20px -14px rgba(16,24,20,.35);transition:transform .16s var(--ease-out),box-shadow .25s ease,background-color .2s ease,color .2s ease}
+.fd-chips button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.fd-chips button:active{transform:scale(.96)}
+.fd-chips button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 14px 26px -14px rgba(16,24,20,.6)}
+.fd-chips .ico{--g1:#62DA8C;--g2:#1E7C3F;--gs:rgba(46,157,82,.55);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 6px 12px -6px var(--gs)}
+.fd-chips .ico.i-gold{--g1:#FFD36E;--g2:#D38A06;--gs:rgba(227,160,30,.55)}
+.fd-chips .ico.i-coral{--g1:#FF9A7A;--g2:#D9472A;--gs:rgba(230,90,60,.5)}
+.fd-chips .ico svg{width:18px;height:18px}
+.fd-rec{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:18px;box-shadow:0 1px 2px rgba(16,24,20,.06),0 24px 44px -26px rgba(16,24,20,.45)}
+.fd-img{border-radius:18px;background:radial-gradient(80% 70% at 50% 40%,#EEF6F0,#E3ECE4);aspect-ratio:1}
+.fd-img img{width:100%;height:100%;object-fit:contain}
+.fd-txt small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.fd-txt h3{margin:4px 0 6px}
+.fd-txt p{font-size:.92rem;line-height:1.5;margin-bottom:14px}
+.fd-row{display:flex;flex-wrap:wrap;gap:8px}
+.fd-row .btn{height:44px;padding:0 18px;font-size:.9rem}
+.fd-rec.swap{animation:fdIn .4s var(--ease-out)}
+@keyframes fdIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@media (max-width:860px){.fd{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .finder{padding:4px 0}
+  .fd{border-radius:24px;padding:20px 16px;gap:18px}
+  .fd-q p{margin:6px 0 14px;font-size:.92rem}
+  .fd-chips{gap:8px}
+  .fd-chips button{height:44px;padding:0 14px 0 6px;font-size:.88rem;gap:8px}
+  .fd-chips .ico{width:30px;height:30px}
+  .fd-chips .ico svg{width:15px;height:15px}
+  .fd-rec{grid-template-columns:104px 1fr;gap:14px;padding:12px;border-radius:20px}
+  .fd-txt p{font-size:.84rem;margin-bottom:10px}
+  .fd-row .btn{height:40px;padding:0 14px;font-size:.84rem}
+}
+@media (prefers-reduced-motion:reduce){.fd-rec.swap{animation:none}}
+/* ===== type scale: web standard, matches the dashboard ===== */
+h1,.hero-copy h1{font-size:clamp(1.875rem,1.1rem + 2.6vw,3rem);line-height:1.08;letter-spacing:-.03em}
+h2,.sec-head h2,.shop-head h2,#how h2,#dashboard h2,.places h2,.faq-grid h2{font-size:clamp(1.625rem,1.1rem + 1.5vw,2.25rem);line-height:1.12;letter-spacing:-.025em}
+.panel h2{font-size:clamp(1.5rem,1.1rem + 1.1vw,2rem)}
+h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
+.marquee span{font-size:clamp(1.5rem,1rem + 2vw,2.5rem)}
+.hero-copy p{font-size:clamp(.95rem,.9rem + .25vw,1.0625rem)}
+.sec-head p,.shop-head p,.lede{font-size:clamp(.95rem,.9rem + .2vw,1.0625rem)}
+@media (max-width:620px){.hero-copy h1{font-size:1.75rem;line-height:1.12}.hero-copy{padding-bottom:28px}}
 </style>
 </head>
 <body>
@@ -805,6 +900,32 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 </section>
 
 <!-- PRODUCTS -->
+<!-- FINDER: what do you need most -->
+<section class="finder" id="finder">
+  <div class="wrap">
+    <div class="fd">
+      <div class="fd-q">
+        <h2>What do you need most?</h2>
+        <p>Pick one and we'll show you where to start.</p>
+        <div class="fd-chips" role="group" aria-label="What do you need most?">
+          <button type="button" data-need="rev" aria-pressed="true"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>More reviews</button>
+          <button type="button" data-need="soc" aria-pressed="false"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/></svg></i>More followers</button>
+          <button type="button" data-need="men" aria-pressed="false"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></i>A menu on every table</button>
+        </div>
+      </div>
+      <div class="fd-rec" id="rec" aria-live="polite">
+        <div class="fd-img"><img id="recImg" src="/assets/t/stand-black-1-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div>
+        <div class="fd-txt">
+          <small>Start with</small>
+          <h3 id="recName">Google Review Stand</h3>
+          <p id="recWhy">Sits on the counter where every customer pays, so you don't have to hand anything out.</p>
+          <div class="fd-row"><a class="btn btn-ink" id="recBuy" href="https://www.amazon.com/dp/B0HSFWLGN3" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" id="recMore" href="/products/google-review-stands-black/">See details</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="shop" id="products">
   <div class="wrap">
     <div class="shop-head">
@@ -928,19 +1049,58 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="sec" id="how" style="padding-top:24px">
+<section class="sec hiw" id="how">
   <div class="wrap">
     <div class="sec-head">
       <h2>Set up once.<br>Change it whenever.</h2>
     </div>
-    <div class="steps" id="steps">
-      <div class="track"><i id="trackFill"></i></div>
-      <div class="step"><div class="num">1</div><div class="sv sv-tap" aria-hidden="true"><div class="sv-card"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/></svg></div><span class="sv-ring"></span><span class="sv-ring r2"></span><div class="sv-phone"><div class="sv-scr"><b>Set up your card</b><i></i><i class="s"></i><em>Activate</em></div></div></div><h3>Tap or scan your card</h3><p>Your phone opens the setup page. Nothing to download.</p></div>
-      <div class="step"><div class="num">2</div><div class="sv sv-pick" aria-hidden="true"><div class="sv-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sv-type">Sunrise Bakery</span></div><div class="sv-res"><span class="sv-g">G</span><div><b>Sunrise Bakery</b><small>Google review page</small></div><span class="sv-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="sv-res r2"><span class="sv-g ig"></span><div><b>Instagram profile</b><small>Social card</small></div></div></div><h3>Choose the page</h3><p>Search your business for a review card, or add your profile or menu.</p></div>
-      <div class="step"><div class="num">3</div><div class="sv sv-live" aria-hidden="true"><div class="sv-stat"><small>Scans today</small><span class="sv-roll"><b>24</b><b>25</b><b>26</b><b>27</b></span><em>Live</em></div><div class="sv-link"><small>Card opens</small><span class="sv-flip"><b>sunrisebakery.com/menu</b><b>sunrisebakery.com/holiday-menu</b></span><i class="sv-edit">Edit</i></div></div><h3>It's live</h3><p>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</p></div>
+    <div class="hiw-grid" id="hiw">
+      <ol class="hiw-steps">
+        <li class="hiw-step on"><button type="button" data-go="0"><span class="hiw-n">1</span><span class="hiw-t"><b>Tap or scan your card</b><span>Your phone opens the setup page. Nothing to download.</span></span></button><i class="hiw-bar"><i></i></i></li>
+        <li class="hiw-step"><button type="button" data-go="1"><span class="hiw-n">2</span><span class="hiw-t"><b>Choose the page</b><span>Search your business for a review card, or add your profile or menu.</span></span></button><i class="hiw-bar"><i></i></i></li>
+        <li class="hiw-step"><button type="button" data-go="2"><span class="hiw-n">3</span><span class="hiw-t"><b>It's live</b><span>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</span></span></button><i class="hiw-bar"><i></i></i></li>
+      </ol>
+      <div class="hiw-stage" aria-hidden="true">
+        <div class="hiw-glow"></div>
+        <img class="hiw-card" src="/assets/card-google-black.webp" alt="" width="432" height="728" loading="lazy" decoding="async">
+        <div class="hiw-nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <div class="hiw-rings"><i></i><i></i><i></i></div>
+        <div class="hiw-phone">
+          <div class="hiw-isl"></div>
+          <div class="hiw-scr">
+            <div class="hs hs-idle on"><span class="hs-tapic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><small>Hold near a card</small></div>
+            <div class="hs hs-setup">
+              <div class="hs-bar"><i class="hs-logo"></i>NGTAPZ</div>
+              <span class="hs-chip"><i></i>Card found</span>
+              <b class="hs-h">Set up your card</b>
+              <div class="hs-row"><small>Card</small><b>NG-7K2Q</b></div>
+              <div class="hs-row"><small>Type</small><b>Google review card</b></div>
+              <span class="hs-btn" data-press>Activate</span>
+            </div>
+            <div class="hs hs-pick">
+              <div class="hs-bar"><i class="hs-logo"></i>NGTAPZ</div>
+              <b class="hs-h">Choose the page</b>
+              <div class="hs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="hs-typed"></span><i class="hs-caret"></i></div>
+              <div class="hs-res r1"><span class="hs-g">G</span><span><b>Sunrise Bakery</b><small>★ 4.8 · Google review page</small></span><i class="hs-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></div>
+              <div class="hs-res"><span class="hs-g ig"></span><span><b>@sunrisebakery</b><small>Instagram profile</small></span></div>
+              <div class="hs-res"><span class="hs-g mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></span><span><b>Sunrise Bakery menu</b><small>Website link</small></span></div>
+              <span class="hs-btn hs-save" data-press>Save</span>
+            </div>
+            <div class="hs hs-live">
+              <div class="hs-bar"><i class="hs-logo"></i>NGTAPZ<span class="hs-livechip"><i></i>Live</span></div>
+              <div class="hs-big"><small>Scans today</small><b class="hs-count">24</b><svg viewBox="0 0 200 50" preserveAspectRatio="none"><path class="hs-spark" d="M0 44 C20 40 30 42 50 34 S80 36 100 26 S140 22 160 14 L200 6"/></svg></div>
+              <ul class="hs-feed"></ul>
+              <div class="hs-link"><small>Card opens</small><span class="hs-url"><b>sunrisebakery.com/menu</b><b>sunrisebakery.com/holiday-menu</b></span><span class="hs-edit" data-press>Edit</span></div>
+            </div>
+            <i class="hs-dot"></i>
+          </div>
+        </div>
+        <div class="hiw-toast"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><span>Saved. Same card, new page.</span></div>
+      </div>
     </div>
   </div>
 </section>
+
 
 <!-- DASHBOARD -->
 <section class="dash-band" id="dashboard">
@@ -962,7 +1122,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         <div class="nd-top"><span class="nd-logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/><circle cx="5.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></i>NGTAPZ</span><span class="nd-sp"></span><span class="nd-add">+ Add cards</span><span class="nd-av">S</span></div>
         <div class="nd-hero">
           <div class="nd-hh">
-            <div class="nd-hl"><b><span data-count="312">312</span> scans in the last 30 days</b><small><em>▲ 9%</em> vs the 30 days before</small></div>
+            <div class="nd-hl"><b><span data-count="312">312</span> scans in the last 30 days</b><small><em>▲ 9%</em> vs the 30 days before <span class="nd-live"><i></i>Live</span></small></div>
             <div class="d-period" role="group" aria-label="Period"><button type="button" data-p="1">1 day</button><button type="button" data-p="7">7 days</button><button type="button" data-p="30" aria-pressed="true">30 days</button></div>
           </div>
           <div class="chart">
@@ -971,6 +1131,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
               <path id="areaP" fill="url(#g)" d="M0 130 C40 122 60 118 90 108 S150 112 180 92 S240 84 270 66 S330 52 360 34 L400 22 L400 150 L0 150 Z"/>
               <path class="lineP" id="lineP" d="M0 130 C40 122 60 118 90 108 S150 112 180 92 S240 84 270 66 S330 52 360 34 L400 22"/>
             </svg>
+            <i class="nd-pt"></i>
           </div>
         </div>
         <div class="dash-body">
@@ -997,6 +1158,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
                 <li><span>Other</span><i style="--w:8%"></i><b>8%</b></li>
               </ul>
             </div>
+          </div>
+          <div class="d-card nd-feed">
+            <div class="d-card-h"><strong>Recent activity</strong></div>
+            <ul id="ndFeed"><li><span class="gi gi-review"><svg viewBox="0 0 24 24" fill="#F5B301"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span><span><b>Check presenter</b><small>iPhone · Seattle, US</small></span><em>2m ago</em></li><li><span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Instagram</b><small>iPhone · Austin, US</small></span><em>5m ago</em></li><li><span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></span><span><b>Table 4</b><small>Android · Toronto, CA</small></span><em>9m ago</em></li></ul>
           </div>
           <div class="d-card d-cards">
             <div class="d-card-h"><strong>Your cards</strong><span class="add">+ Add card</span></div>
@@ -1100,11 +1265,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="/assets/catalog.js?v=7"></script>
-<script>(function(){var els=document.querySelectorAll('.sv');if(!els.length)return;
-if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('play')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('play',en.isIntersecting)})},{threshold:.3});
-els.forEach(function(e){io.observe(e)});})();
-</script>
 <script>
 /* ---------- Amazon links and images live in /assets/catalog.js ---------- */
 const CAT = window.NG_CATALOG;
@@ -1359,47 +1519,182 @@ if (hasGsap && !reduce) {
 
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    const stepEls = document.querySelectorAll('.step');
-    if (innerWidth <= 620) {
-      const stepsBox = document.getElementById('steps');
-      const placeTrack = () => {
-        const nums = stepsBox.querySelectorAll('.num');
-        const box = stepsBox.getBoundingClientRect();
-        const a = nums[0].getBoundingClientRect(), b = nums[nums.length - 1].getBoundingClientRect();
-        stepsBox.style.setProperty('--t0', (a.top - box.top + a.height / 2) + 'px');
-        stepsBox.style.setProperty('--th', (b.top - a.top) + 'px');
-      };
-      placeTrack(); addEventListener('resize', placeTrack);
-      if (document.fonts) document.fonts.ready.then(placeTrack);
-      gsap.to('#trackFill', { scaleY: 1, ease: 'none',
-        scrollTrigger: { trigger: '#steps', start: 'top 70%', end: 'bottom 55%', scrub: .6,
-          onUpdate: self => stepEls.forEach((s, i) => s.classList.toggle('reached', self.progress >= i / 2 - .02)) } });
-    } else if (innerWidth > 860) {
-      gsap.to('#trackFill', { scaleX: 1, ease: 'none',
-        scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 65%', scrub: .6,
-          onUpdate: self => document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('reached', self.progress >= i / 2 - .02)) } });
-    } else {
-      document.querySelectorAll('.step').forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 80%', once: true, onEnter: () => s.classList.add('reached') }));
-    }
     gsap.from('.tile', { y: 28, opacity: 0, duration: .8, stagger: .06, ease: 'expo.out', clearProps: 'transform,opacity',
       scrollTrigger: { trigger: '.shop-grid', start: 'top 85%', once: true } });
-    document.querySelectorAll('.bars li i').forEach(el => el.style.setProperty('--s', 0));
-    const line = document.getElementById('lineP');
-    const len = line.getTotalLength();
-    gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
-    ScrollTrigger.create({ trigger: '#dash', start: 'top 72%', once: true, onEnter: () => {
-      gsap.to(line, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.out', onComplete: () => gsap.set(line, { clearProps: 'strokeDasharray,strokeDashoffset' }) });
-      document.querySelectorAll('.bars li i').forEach((el, i) => setTimeout(() => el.style.setProperty('--s', 1), 200 + i * 80));
-      document.querySelectorAll('#dash [data-count]').forEach(el => {
-        const end = +el.dataset.count, o = { v: 0 };
-        gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v).toLocaleString() });
-      });
-    } });
   }
 } else {
   staticScene('review');
-  document.querySelectorAll('.step').forEach(s => s.classList.add('reached'));
 }
+/* ===== how it works: one phone plays the three steps ===== */
+(function(){
+  const box = document.getElementById('hiw'); if (!box) return;
+  const steps = [...box.querySelectorAll('.hiw-step')];
+  const bars = steps.map(s => s.querySelector('.hiw-bar i'));
+  const scr = box.querySelector('.hiw-scr');
+  const S = n => box.querySelector('.hs-' + n);
+  const card = box.querySelector('.hiw-card'), rings = box.querySelectorAll('.hiw-rings i');
+  const dot = box.querySelector('.hs-dot'), toast = box.querySelector('.hiw-toast');
+  const typed = box.querySelector('.hs-typed'), res = box.querySelectorAll('.hs-res'), ok = box.querySelector('.hs-ok');
+  const save = box.querySelector('.hs-save'), count = box.querySelector('.hs-count'), feed = box.querySelector('.hs-feed');
+  const spark = box.querySelector('.hs-spark'), urls = box.querySelectorAll('.hs-url b'), edit = box.querySelector('.hs-edit');
+  const NAME = 'Sunrise Bakery';
+  const FEED = [['Front counter','iPhone · just now'],['Front counter','Android · 1m ago'],['Front counter','iPhone · 3m ago']];
+  const setStep = i => steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  const screen = n => box.querySelectorAll('.hs').forEach(h => h.classList.toggle('on', h.classList.contains('hs-' + n)));
+  const fill = (i, v) => bars.forEach((b, k) => b.style.transform = 'scaleX(' + (k === i ? v : 0) + ')');
+  const feedRow = (a, b) => { const li = document.createElement('li'); li.innerHTML = '<i></i><b>' + a + '</b><small>' + b + '</small>'; return li; };
+  function finalState(i){
+    setStep(i); fill(i, 1); screen(['setup','pick','live'][i]);
+    typed.textContent = NAME; res[0].classList.add('pick'); ok.style.transform = 'scale(1)'; save.textContent = 'Saved';
+    count.textContent = '27'; feed.innerHTML = ''; FEED.forEach(f => feed.appendChild(feedRow(f[0], f[1])));
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || reduce) {
+    finalState(0);
+    steps.forEach((s, i) => s.querySelector('button').addEventListener('click', () => finalState(i)));
+    return;
+  }
+  const W = () => scr.getBoundingClientRect();
+  const at = (el, fx, fy) => { const r = el.getBoundingClientRect(), b = W(); return { left: (r.left - b.left + r.width * (fx ?? .5)) + 'px', top: (r.top - b.top + r.height * (fy ?? .5)) + 'px' }; };
+  const press = (tl, el, t) => {
+    tl.call(() => { const p = at(el); dot.style.left = p.left; dot.style.top = p.top; }, null, t)
+      .fromTo(dot, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: 'power2.out' }, t)
+      .to(el, { scale: .94, duration: .12, ease: 'power2.out' }, t + .12)
+      .to(el, { scale: 1, duration: .4, ease: 'back.out(3)' }, t + .26)
+      .to(dot, { scale: 1.5, opacity: 0, duration: .35, ease: 'power2.out' }, t + .3);
+  };
+  const len = spark.getTotalLength();
+  const phoneEl = box.querySelector('.hiw-phone');
+  function cardTarget(){
+    const s = box.querySelector('.hiw-stage').getBoundingClientRect(), p = phoneEl.getBoundingClientRect(), c = card.getBoundingClientRect();
+    const cx = c.left + c.width / 2 - gsap.getProperty(card, 'x'), cy = c.top + c.height / 2 - gsap.getProperty(card, 'y');
+    return { x: p.left + p.width * .5 - cx, y: p.top + p.height * .16 - cy };
+  }
+  const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power3.out' } });
+  // reset
+  tl.call(() => { setStep(0); screen('idle'); typed.textContent = ''; res.forEach(r => r.classList.remove('pick'));
+      gsap.set(ok, { scale: 0 }); save.textContent = 'Save'; count.textContent = '24'; feed.innerHTML = '';
+      gsap.set(urls[0], { y: 0 }); gsap.set(urls[1], { y: '110%' }); gsap.set(toast, { opacity: 0, y: 20 });
+      gsap.set(spark, { strokeDasharray: len, strokeDashoffset: len }); }, null, 0)
+    .addLabel('s0', 0)
+    .fromTo(bars[0], { scaleX: 0 }, { scaleX: 1, duration: 4.6, ease: 'none' }, 0)
+    // card glides to the top of the phone, phone reads it
+    .to(card, { x: () => cardTarget().x, y: () => cardTarget().y, rotate: -24, scale: .9, duration: 1.1, ease: 'power3.inOut' }, .3)
+    .fromTo(rings, { scale: .3, opacity: .9 }, { scale: 1.7, opacity: 0, duration: 1.1, stagger: .15, ease: 'power2.out' }, 1.25)
+    .call(() => screen('setup'), null, 1.45)
+    .fromTo(S('setup').children, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .07 }, 1.45)
+    .to(card, { x: 0, y: 0, rotate: -12, scale: 1, duration: 1, ease: 'power3.inOut' }, 2.3);
+  press(tl, S('setup').querySelector('.hs-btn'), 3.5);
+  // step 2: search and pick
+  tl.addLabel('s1', 4.6)
+    .call(() => { setStep(1); screen('pick'); }, null, 4.6)
+    .fromTo(bars[1], { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none' }, 4.6)
+    .fromTo(S('pick').children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .05 }, 4.6)
+    .to({ n: 0 }, { n: NAME.length, duration: 1.1, ease: 'none', onUpdate() { typed.textContent = NAME.slice(0, Math.round(this.targets()[0].n)); } }, 5.1)
+    .fromTo(res, { opacity: .35 }, { opacity: 1, duration: .3, stagger: .08 }, 5.6);
+  press(tl, res[0], 6.6);
+  tl.call(() => res[0].classList.add('pick'), null, 6.8)
+    .to(ok, { scale: 1, duration: .4, ease: 'back.out(3)' }, 6.85);
+  press(tl, save, 7.8);
+  tl.call(() => save.textContent = 'Saved', null, 8.05)
+    .to(toast, { opacity: 1, y: 0, duration: .5, ease: 'back.out(2)' }, 8.1)
+    .to(toast, { opacity: 0, y: 10, duration: .35, ease: 'power2.in' }, 9.3)
+  // step 3: live
+    .addLabel('s2', 9.6)
+    .call(() => { setStep(2); screen('live'); }, null, 9.6)
+    .fromTo(bars[2], { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none' }, 9.6)
+    .fromTo(S('live').children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .06 }, 9.6)
+    .to(spark, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out' }, 9.9);
+  FEED.slice().reverse().forEach((f, i) => {
+    const t = 10.3 + i * .75;
+    tl.call(() => { const li = feedRow(f[0], f[1]); feed.prepend(li); while (feed.children.length > 3) feed.lastChild.remove();
+      count.textContent = 25 + i; gsap.from(li, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: .45, ease: 'power3.out' });
+      gsap.fromTo(count, { scale: 1.12 }, { scale: 1, duration: .4, ease: 'back.out(3)' }); }, null, t);
+  });
+  press(tl, edit, 13);
+  tl.to(urls[0], { y: '-110%', duration: .5, ease: 'power3.inOut' }, 13.3)
+    .to(urls[1], { y: 0, duration: .5, ease: 'power3.inOut' }, 13.3)
+    .to({}, { duration: 2.3 }, 13.8);
+  steps.forEach((s, i) => s.querySelector('button').addEventListener('click', () => {
+    started = true; tl.pause(0); if (i) tl.seek('s' + i, false); tl.play();
+  }));
+  let started = false;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!started) { started = true; tl.restart(); } else tl.play(); } else tl.pause(); }, { threshold: .35 }).observe(box);
+})();
+
+/* ===== dashboard preview: rises with the scroll, then stays live ===== */
+(function(){
+  const dash = document.getElementById('dash'); if (!dash) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counts = [...dash.querySelectorAll('[data-count]')];
+  const line = document.getElementById('lineP'), area = document.getElementById('areaP');
+  const barEls = [...dash.querySelectorAll('.bars li i')];
+  const arcs = [...dash.querySelectorAll('.donut .arc')];
+  const arcVals = arcs.map(a => a.getAttribute('stroke-dasharray').split(' ').map(Number));
+  const donutNum = dash.querySelector('.donut text');
+  const feed = document.getElementById('ndFeed');
+  const total = counts.find(c => c.closest('.nd-stat') && /Total/.test(c.closest('.nd-stat').textContent));
+  const hero = counts.find(c => c.closest('.nd-hl'));
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const ICON = { review: '<span class="gi gi-review"><svg viewBox="0 0 24 24" fill="#F5B301"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span>',
+    social: '<span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span>',
+    menu: '<span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></span>' };
+  const EVENTS = [['review','Front counter','iPhone · Chicago, US'],['social','Instagram','Android · Austin, US'],['menu','Table 4','iPhone · Toronto, CA'],['review','Check presenter','iPhone · Miami, US'],['social','TikTok','Android · Denver, US'],['review','Front counter','Android · Chicago, US']];
+  const row = (e, when) => { const li = document.createElement('li'); li.innerHTML = ICON[e[0]] + '<span><b>' + e[1] + '</b><small>' + e[2] + '</small></span><em>' + when + '</em>'; return li; };
+  function setP(p){
+    counts.forEach(el => el.textContent = fmt(+el.dataset.count * p));
+    if (line.__len) line.style.strokeDashoffset = line.__len * (1 - p);
+    area.style.opacity = p;
+    barEls.forEach(el => el.style.setProperty('--s', p));
+    arcs.forEach((a, i) => { const v = arcVals[i][0] * p; a.setAttribute('stroke-dasharray', v + ' ' + (100 - v)); });
+    if (donutNum) donutNum.textContent = fmt(798 * p);
+  }
+  let live = 0, timer = null, k = 0;
+  const bump = el => { if (!el) return; el.textContent = fmt(+el.textContent.replace(/,/g, '') + 1); el.classList.add('nd-bump'); setTimeout(() => el.classList.remove('nd-bump'), 700); };
+  function tick(){
+    const e = EVENTS[k++ % EVENTS.length];
+    feed.querySelectorAll('li').forEach(li => { li.classList.remove('new'); const em = li.querySelector('em'); if (em.textContent === 'just now') em.textContent = '1m ago'; });
+    const li = row(e, 'just now'); li.classList.add('new'); feed.prepend(li);
+    while (feed.children.length > 3) feed.lastChild.remove();
+    if (window.gsap) gsap.from(li, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: .5, ease: 'power3.out' });
+    bump(total); bump(hero);
+    if (donutNum) donutNum.textContent = total.textContent;
+    dash.querySelectorAll('.ci').forEach(ci => { if (ci.querySelector('.cid').firstChild.textContent.trim() === e[1]) {
+      const b = ci.querySelector('b'); const n = +b.firstChild.textContent + 1; b.firstChild.textContent = n;
+      const g = ci.closest('.grp').querySelector('.gt small'); g.textContent = (+g.textContent.split(' ')[0] + 1) + ' scans'; } });
+  }
+  const startLive = () => { if (live) return; live = 1; dash.classList.add('on'); timer = setInterval(tick, 2600); };
+  const stopLive = () => { live = 0; clearInterval(timer); };
+  if (reduce || !window.gsap || !window.ScrollTrigger) { setP(1); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  line.__len = line.getTotalLength(); line.style.strokeDasharray = line.__len;
+  dash.classList.add('scrub'); setP(0);
+  let done = false;
+  ScrollTrigger.create({ trigger: dash, start: 'top 88%', end: 'top 30%', scrub: .6,
+    onUpdate: s => { if (done) return; const p = gsap.parseEase('power1.out')(s.progress); setP(p);
+      if (s.progress > .995) { done = true; setP(1); dash.classList.remove('scrub'); line.style.strokeDasharray = ''; line.style.strokeDashoffset = ''; line.__len = 0; startLive(); } } });
+  new IntersectionObserver(([en]) => { if (!done) return; en.isIntersecting ? startLive() : stopLive(); }, { threshold: .15 }).observe(dash);
+})();
+
+/* ===== card finder ===== */
+(function(){
+  const C = window.NG_CATALOG, rec = document.getElementById('rec'); if (!C || !rec) return;
+  const link = a => C.placed ? C.placed(a, 'home') : C.url(a);
+  const REC = {
+    rev: { n: 'Google Review Stand', w: "Sits on the counter where every customer pays, so you don't have to hand anything out.", a: C.AMAZON.stands.black[1], i: '/assets/t/stand-black-1-480.webp', p: '/products/google-review-stands-black/' },
+    soc: { n: 'Social Media Cards', w: 'Instagram, Facebook, TikTok and Snapchat. The set of 6 adds two Google review cards.', a: C.AMAZON.social[6], i: '/assets/t/social-6-480.webp', p: '/products/social-media-cards/?set=6' },
+    men: { n: 'Menu Cards, 3-pack', w: 'Glossy cards with a 3M adhesive back. Stick one on each table and change the menu anytime.', a: C.AMAZON.menu.black[3], i: '/assets/t/menu-black-3-480.webp', p: '/products/menu-cards-black/?pack=3' }
+  };
+  const set = k => { const r = REC[k];
+    document.getElementById('recImg').src = r.i; document.getElementById('recName').textContent = r.n;
+    document.getElementById('recWhy').textContent = r.w; document.getElementById('recBuy').href = link(r.a);
+    document.getElementById('recMore').href = r.p; };
+  set('rev');
+  document.querySelectorAll('[data-need]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-need]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    set(b.dataset.need); rec.classList.remove('swap'); void rec.offsetWidth; rec.classList.add('swap');
+  }));
+})();
 </script>
 </body>
 </html>
