@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Analytics Dashboard | NGTAPZ</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Google Places Autocomplete — used only when editing a Google Review card's destination -->
@@ -1433,17 +1433,24 @@ body.ngt-selecting #ngtSelectBtn{background:#1D1D1F;color:#fff;border-color:#1D1
 .ngr-cards .ngt-tools{gap:10px;margin:0 0 16px;align-items:center}
 .ngr-cards .ngt-tool-btn{min-height:46px;border-radius:14px;border:1px solid #E3E6E2;background:#fff;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px -2px rgba(0,0,0,.15)}
 .ngr-cards .ngt-search input{min-height:46px;border-radius:14px;border:1px solid #E3E6E2;font-size:16px;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
-.ngr-main .card-group{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;margin:22px 0 0;padding:0;overflow:visible}
+.ngr-main .card-group{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;margin:12px 0 0;padding:0;overflow:visible}
 .ngr-main .card-group:hover{box-shadow:none!important;transform:none}
-.ngr-main .card-group-header{padding:0 0 12px;background:transparent!important;cursor:default;pointer-events:none}
+.ngr-main .card-group-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px!important;background:linear-gradient(180deg,#fff,#F7F8F6)!important;border-radius:18px;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 10px 24px -14px rgba(16,24,20,.28);min-height:64px;-webkit-tap-highlight-color:transparent;user-select:none}
+.ngr-main .card-group-header:hover{background:#fff!important}
+.ngr-main .card-group.expanded .card-group-header{margin-bottom:12px}
 .ngr-main .card-group-left{gap:10px;align-items:center}
 .ngr-main .card-group-icon{width:36px;height:36px;border-radius:11px}
 .ngr-main .card-group-icon svg{width:20px;height:20px}
 .ngr-main .card-group-info h3{font:700 16px 'Plus Jakarta Sans',sans-serif;margin:0;color:#151716}
 .ngr-main .card-group-meta{font-size:14px;color:#8A918C}
-.ngr-main .card-group-right .expand-icon{display:none}
+.ngr-main .card-group-right{display:flex;align-items:center;gap:10px}
+.ngr-main .card-group-right .expand-icon{display:grid!important;place-items:center;width:30px;height:30px;border-radius:50%;background:#EEF0ED!important;color:transparent!important;font-size:0;position:relative;transition:transform .2s}
+.ngr-main .card-group-right .expand-icon::before{content:'';width:8px;height:8px;border-right:2.5px solid #151716;border-bottom:2.5px solid #151716;transform:translateY(-2px) rotate(45deg)}
+.ngr-main .card-group.expanded .expand-icon{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.ngr-main .card-group-right .expand-icon{transition:none}}
 .ngr-main .card-count-badge{background:#fff!important;color:#5E6560!important;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.ngr-main .card-group-content{max-height:none!important;overflow:visible!important;display:block!important;padding:0!important;opacity:1!important}
+.ngr-main .card-group-content{max-height:none!important;overflow:visible!important;display:none!important;padding:0!important;opacity:1!important}
+.ngr-main .card-group.expanded .card-group-content{display:block!important}
 .ngr-main .card-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:0!important;max-height:none!important;overflow:visible!important}
 .ngr-main .card-list-item{background:linear-gradient(180deg,#fff,#F7F8F6)!important;border:2px solid transparent!important;border-radius:20px!important;padding:16px!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px!important;position:relative;margin:0!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 12px 28px -14px rgba(16,24,20,.28)!important;transition:transform .15s,box-shadow .15s,border-color .12s}
 .ngr-main .card-list-info{display:flex;align-items:flex-start;gap:12px;flex:none;width:100%;padding-right:64px}
@@ -1491,6 +1498,29 @@ body.ngt-selecting .ngr-main .card-list-item.ngt-picked{border-color:#2E9D52!imp
 }
 /* modals: a little more depth */
 .ngz-modal-box{border-radius:22px!important;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)!important}
+
+/* ===== Phone fixes (Dec 22) ===== */
+.ngr-top{padding-top:env(safe-area-inset-top)}
+.login-wrapper{padding-top:max(24px,env(safe-area-inset-top))!important}
+.ngr-topadd{display:none;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#fff;background:linear-gradient(180deg,#3ABF66,#23803F);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(46,157,82,.8);cursor:pointer}
+@media (max-width:640px){.ngr-topadd{display:inline-flex;align-items:center}.ngr-top .logout-btn{padding:8px 12px}}
+.ngr-pin{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 0 10px;margin:0 0 8px;background:rgba(243,244,242,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ngr-pin .ngt-search{flex:1 1 auto;min-width:0;margin:0}
+.ngr-pinadd{flex:none;border:0;border-radius:14px;min-height:46px;padding:0 16px;font:700 15px 'Plus Jakarta Sans',sans-serif;color:#fff;background:linear-gradient(180deg,#3ABF66,#23803F);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -8px rgba(46,157,82,.8);cursor:pointer;white-space:nowrap}
+.ngt-selectbar{top:calc(env(safe-area-inset-top) + 76px)!important}
+.ngr-main .card-list-stats .ngr-week{border-left:1px solid #E6E9E5;padding-left:14px;margin-left:4px}
+.ngr-main .card-list-stats .ngr-week .card-list-stat-value{font-size:22px;color:#237A40}
+.ngr-showall{display:none;width:100%;margin-top:10px;min-height:48px;border-radius:14px;border:1px solid #E3E6E2;background:#fff;font:700 15px 'Plus Jakarta Sans',sans-serif;color:#151716;cursor:pointer;box-shadow:0 2px 4px -2px rgba(0,0,0,.15)}
+@media (max-width:640px){
+  .ngr-main .activity-list:not(.ngr-all) .activity-item:nth-child(n+7){display:none!important}
+  .ngr-showall.ngr-need{display:block}
+}
+html.ngr-signed{overscroll-behavior-y:contain}
+html.ngr-signed body{overscroll-behavior-y:contain}
+.ngr-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);z-index:9500;transform:translate(-50%,-80px);background:#151716;color:#fff;border-radius:999px;padding:9px 16px;font:700 14px 'Plus Jakarta Sans',sans-serif;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);pointer-events:none;transition:transform .15s,opacity .15s;opacity:0;display:flex;align-items:center;gap:8px}
+.ngr-ptr i{width:14px;height:14px;border-radius:50%;border:2.5px solid #5CD07F;border-top-color:transparent}
+.ngr-ptr.go i{animation:spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.ngr-ptr{transition:none}.ngr-ptr.go i{animation:none}}
 </style>
 </head>
 <body>
@@ -1537,6 +1567,7 @@ body.ngt-selecting .ngr-main .card-list-item.ngt-picked{border-color:#2E9D52!imp
     <div class="ngr-wrap ngr-bar">
       <div class="ngr-logo"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.4" fill="#fff"/></svg></i>NGTAPZ</div>
       <div class="ngr-sp"></div>
+      <button type="button" class="ngr-topadd" id="ngrTopAdd">+ Add cards</button>
       <div class="user-badge">
         <div class="user-avatar" id="userAvatar">U</div>
         <span class="user-email" id="userEmail">user@email.com</span>
@@ -2324,6 +2355,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
     return icons[p] || icons.other;
   }
+  window.ngrPlatformIcon = getPlatformIcon;
   
   function getPlatformName(p) {
     var names = { google: 'Google Review', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', snapchat: 'Snapchat', menu: 'Digital Menu', other: 'Custom Link' };
@@ -3409,7 +3441,7 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 <script>
-/* ===== Dashboard redesign helpers (Dec 2026): headline, top cards, tile extras. Display only. ===== */
+/* ===== Dashboard redesign helpers (Dec 2026): headline, top cards, tile extras, phone fixes. Display only. ===== */
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
@@ -3453,24 +3485,112 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     } catch (e) {}
   };
-  function spark(card) {
-    var by = (card.stats && card.stats.byDate) || {}, v = [];
-    for (var i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); v.push(by[dkey(d)] || 0); }
-    var mx = Math.max.apply(null, v.concat([1]));
-    var pts = v.map(function (n, i) { return (i * 100 / 13).toFixed(1) + ',' + (34 - n / mx * 30).toFixed(1); }).join(' ');
-    return '<svg class="ngr-spark" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#2E9D52" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  // What a link really is, from its address (display only)
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } }
+  function linkKind(u) {
+    var h = hostOf(u), path = '';
+    try { path = new URL(u).pathname.toLowerCase(); } catch (e) {}
+    if (!h) return '';
+    if (/(^|\.)instagram\.com$/.test(h)) return 'instagram';
+    if (/(^|\.)tiktok\.com$/.test(h)) return 'tiktok';
+    if (/(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(h)) return 'facebook';
+    if (/(^|\.)snapchat\.com$/.test(h)) return 'snapchat';
+    if (h === 'g.page' || h === 'goo.gl' || h === 'maps.app.goo.gl' || /^(search|maps|business)\.google\.[a-z.]+$/.test(h) || (/^google\.[a-z.]+$/.test(h) && /maps|review|search/.test(path))) return 'google';
+    return 'web';
   }
+  function cleanLink(u) {
+    if (!u) return 'Add a link so this card opens something';
+    var k = linkKind(u);
+    if (k === 'google') return 'Google review link';
+    var t = String(u).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+    return t || String(u);
+  }
+  var WEB_ICON = '<svg viewBox="0 0 48 48" width="24" height="24"><rect x="4" y="4" width="40" height="40" rx="11" fill="#EAF6EE"/><g fill="none" stroke="#237A40" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="11"/><path d="M13 24h22M24 13c4 4 4 18 0 22M24 13c-4 4-4 18 0 22"/></g></svg>';
+  function iconFor(c) {
+    var k = linkKind(c.destinationUrl), p = c.platform || '';
+    if (!k || k === p) return null;
+    if (k === 'web') return (p === 'menu' || p === 'other') ? null : WEB_ICON;
+    return window.ngrPlatformIcon ? window.ngrPlatformIcon(k) : null;
+  }
+  function weekScans(c) {
+    var by = (c.stats && c.stats.byDate) || {}, t = 0;
+    for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() - i); t += by[dkey(d)] || 0; }
+    return t;
+  }
+
+  // Folders open and close, and remember it
+  var OPEN_KEY = 'ngr_open_folders';
+  function openSet() { return store(OPEN_KEY) || {}; }
+  function applyFolders() {
+    var groups = document.querySelectorAll('.ngr-main .card-group');
+    var saved = openSet(), searching = $('ngtSearch') && $('ngtSearch').value.trim();
+    groups.forEach(function (g) {
+      var t = g.getAttribute('data-type');
+      var open = groups.length === 1 || !!saved[t];
+      if (!searching) g.classList.toggle('expanded', open);
+      var h = g.querySelector('.card-group-header');
+      if (h) { h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', g.classList.contains('expanded') ? 'true' : 'false'); }
+    });
+  }
+  function ngrToggle(header) {
+    var g = header.closest('.card-group');
+    g.classList.toggle('expanded');
+    var s = openSet();
+    s[g.getAttribute('data-type')] = g.classList.contains('expanded');
+    store(OPEN_KEY, s);
+    header.setAttribute('aria-expanded', g.classList.contains('expanded') ? 'true' : 'false');
+  }
+  function hookToggle() { if (window.toggleGroup !== ngrToggle) window.toggleGroup = ngrToggle; }
+  hookToggle();
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'ngtSearch' && !e.target.value.trim()) applyFolders();
+  });
+  document.addEventListener('keydown', function (e) {
+    var h = e.target && e.target.closest && e.target.closest('.ngr-main .card-group-header');
+    if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); window.toggleGroup(h); }
+  });
+
+  // Add cards: use the same Add more cards flow wherever it is pressed
+  function openAdd() {
+    var b = $('ngtAddMoreBtn');
+    if (b) b.click(); else location.href = '/activation.html';
+  }
+
+  // Search and Add cards pinned at the top while scrolling
+  function pin() {
+    var search = document.querySelector('.ngt-search'), tools = $('ngtTools');
+    if (!search || !tools || $('ngrPin')) return;
+    var bar = document.createElement('div');
+    bar.className = 'ngr-pin'; bar.id = 'ngrPin';
+    tools.parentNode.insertBefore(bar, tools);
+    bar.appendChild(search);
+    var add = document.createElement('button');
+    add.type = 'button'; add.className = 'ngr-pinadd'; add.id = 'ngrPinAdd'; add.textContent = '+ Add cards';
+    add.addEventListener('click', openAdd);
+    bar.appendChild(add);
+  }
+
   function decorate() {
     var cards = window.ngtCards || [];
     var byId = {}; cards.forEach(function (c) { byId[c.cardId] = c; });
     document.querySelectorAll('.ngr-main .card-list-item[data-card]').forEach(function (it) {
       var c = byId[it.getAttribute('data-card')]; if (!c) return;
       if (c.destinationUrl && !it.querySelector('.ngr-pill')) { var p = document.createElement('span'); p.className = 'ngr-pill'; p.textContent = 'Live'; it.appendChild(p); }
+      var ic = iconFor(c), pi = it.querySelector('.card-list-platform');
+      if (ic && pi && !pi.getAttribute('data-ngr')) { pi.innerHTML = ic; pi.setAttribute('data-ngr', '1'); }
       var st = it.querySelector('.card-list-stats');
-      if (st && !st.querySelector('.ngr-spark')) st.insertAdjacentHTML('beforeend', spark(c));
+      if (st && !st.querySelector('.ngr-week')) {
+        var w = document.createElement('div');
+        w.className = 'card-list-stat ngr-week';
+        w.innerHTML = '<div class="card-list-stat-value">' + fmt(weekScans(c)) + '</div><div class="card-list-stat-label">Last 7 days</div>';
+        st.appendChild(w);
+      }
       if (!it.querySelector('.ngr-url')) {
         var u = document.createElement('div'); u.className = 'ngr-url';
-        u.textContent = c.destinationUrl ? String(c.destinationUrl).replace(/^https?:\/\//, '') : 'Add a link so this card opens something';
+        u.textContent = cleanLink(c.destinationUrl);
+        if (c.destinationUrl) u.title = c.destinationUrl;
         var acts = it.querySelector('.card-list-actions');
         if (acts) it.insertBefore(u, acts); else it.appendChild(u);
       }
@@ -3488,6 +3608,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }).join('') : '<p class="none">Your most scanned cards show here.</p>';
     var tc = $('statTopCountry'), csub = $('ngrCountrySub');
     if (tc && csub) csub.textContent = tc.textContent && tc.textContent !== '-' ? 'Where most scans come from' : 'No scans yet';
+    hookToggle();
+    applyFolders();
+    pin();
+    document.documentElement.classList.add('ngr-signed');
   }
   var orig = window.ngtAfterRender;
   window.ngtAfterRender = function () {
@@ -3496,6 +3620,57 @@ document.addEventListener('DOMContentLoaded', function() {
     try { decorate(); } catch (e) {}
     return r;
   };
+
+  // Top-of-page Add cards button (phone)
+  var ta = $('ngrTopAdd'); if (ta) ta.addEventListener('click', openAdd);
+
+  // Recent activity: on a phone, the last 6, then Show all
+  var list = $('activityList');
+  if (list) {
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'ngr-showall'; more.id = 'ngrShowAll';
+    list.parentNode.insertBefore(more, list.nextSibling);
+    var sync = function () {
+      var n = list.querySelectorAll('.activity-item').length;
+      more.classList.toggle('ngr-need', n > 6);
+      more.textContent = list.classList.contains('ngr-all') ? 'Show less' : 'Show all ' + n + ' scans';
+    };
+    more.addEventListener('click', function () { list.classList.toggle('ngr-all'); sync(); });
+    new MutationObserver(sync).observe(list, { childList: true });
+  }
+
+  // Pull to refresh (phone, signed in, top of the page)
+  var ptr = document.createElement('div');
+  ptr.className = 'ngr-ptr'; ptr.innerHTML = '<i></i><span>Pull to refresh</span>';
+  document.body.appendChild(ptr);
+  var startY = null, pull = 0, busy = false;
+  function canPull() {
+    return document.documentElement.classList.contains('ngr-signed') && !busy && window.scrollY <= 0 &&
+      !document.querySelector('.ngz-modal-overlay.show') && !document.body.classList.contains('ngt-selecting');
+  }
+  document.addEventListener('touchstart', function (e) {
+    startY = (canPull() && e.touches.length === 1) ? e.touches[0].clientY : null; pull = 0;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (startY === null) return;
+    pull = e.touches[0].clientY - startY;
+    if (pull <= 0 || window.scrollY > 0) { ptr.style.opacity = 0; ptr.style.transform = ''; return; }
+    var y = Math.min(pull, 140) - 80;
+    ptr.style.opacity = Math.min(1, pull / 70);
+    ptr.style.transform = 'translate(-50%,' + y + 'px)';
+    ptr.querySelector('span').textContent = pull > 90 ? 'Release to refresh' : 'Pull to refresh';
+  }, { passive: true });
+  document.addEventListener('touchend', function () {
+    if (startY === null) return;
+    startY = null;
+    if (pull > 90 && canPull()) {
+      busy = true; ptr.classList.add('go');
+      ptr.querySelector('span').textContent = 'Refreshing';
+      ptr.style.transform = 'translate(-50%,0)'; ptr.style.opacity = 1;
+      setTimeout(function () { location.reload(); }, 250);
+    } else { ptr.style.opacity = 0; ptr.style.transform = ''; }
+    pull = 0;
+  }, { passive: true });
 })();
 </script>
 
