@@ -1597,6 +1597,9 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-tile .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .ngr-up-tile b{font:800 17px/1.25 'Plus Jakarta Sans',sans-serif;color:#151716}
 .ngr-up-tile p{margin:0;font-size:14px;line-height:1.45;color:#5E6560}
+.ngr-up-tile p.ngr-up-proof{font-size:13px;color:#237A40;background:#F4FBF6;border:1px solid #CDEBD6;border-radius:12px;padding:8px 10px;font-weight:600}
+.ngr-up-proofd{font-size:14px;line-height:1.45;color:#DCE7DF;border-left:3px solid #3ABF66;padding:2px 0 2px 12px}
+.ngr-up-proofd b{display:block;font:700 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8FE0A8;margin-bottom:2px}
 .ngr-up-tile .row{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
 .ngr-up-tile .row strong{font:800 18px 'Plus Jakarta Sans',sans-serif;color:#151716}
 .ngr-up-tile .row .sp{flex:1}
@@ -3714,7 +3717,7 @@ document.addEventListener('DOMContentLoaded', function() {
   };
   // Why each one matters: outcomes only (customers already know how tap and scan work)
   var NGR_WHY = {
-    stand:  { line: 'Get more Google reviews from every guest at the counter.', why: ['New customers read your reviews before they choose you', 'More recent reviews help you show up in Google Maps', 'It asks every guest, all day, even when your staff are busy'] },
+    stand:  { line: 'Get more Google reviews from every guest at the counter.', proof: 'At our own café, Moonlight in Chefchaouen, we went from about 40 to 650+ Google reviews in 7 months with this stand.', why: ['New customers read your reviews before they choose you', 'More recent reviews help you show up in Google Maps', 'It asks every guest, all day, even when your staff are busy'] },
     review: { line: 'Ask for a review at the table, right when guests are happiest.', why: ['Your staff hand one over with the bill, when the meal went well', 'It reminds guests to review you before they forget', 'Fits in a pocket, a bill folder or a takeaway bag'] },
     social: { line: 'Turn today\'s guests into followers who come back.', why: ['A follower sees your specials and events after they leave', 'Instagram, TikTok, Facebook and Snapchat, one tap each', 'Every new follower is free marketing for your next post'] }
   };
@@ -3774,7 +3777,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var tag = own ? '<span class="tag own">You use these</span>' : (x.key === def ? '<span class="tag">Recommended for you</span>' : '');
       return '<div class="ngr-up-tile' + (on ? ' on' : '') + '" data-k="' + x.key + '">' + tag +
         '<div class="im"><img src="' + p.thumb + '" alt=""></div>' +
-        '<div class="tx"><b>' + x.title + '</b><p>' + esc(NGR_WHY[x.key].line) + '</p>' +
+        '<div class="tx"><b>' + x.title + '</b><p>' + esc(NGR_WHY[x.key].line) + '</p>' + (NGR_WHY[x.key].proof ? '<p class="ngr-up-proof">' + esc(NGR_WHY[x.key].proof) + '</p>' : '') +
         '<div class="row">' + amzBtn(p.link, true) + '</div></div></div>';
     }).join('');
     box.innerHTML =
@@ -3787,7 +3790,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<div class="ngr-up-hero"><div class="ngr-up-photo"><img src="' + P.photo + '" alt="' + esc(P.name) + '"><span>' + heroTag + '</span></div>' +
       '<div class="ngr-up-body"><div class="ngr-up-eyebrow">Why you need it</div><h3>' + heroH + '</h3>' +
       ((by[src] || total) >= 10 ? '<div class="ngr-up-stat"><strong>' + fmt(by[src] || total) + '</strong><div><em>' + srcWord + ' in the last 30 days</em>' + heroSub + '</div></div>' : '') +
-      '<ul class="ngr-up-feat">' + W.why.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      (W.proof ? '<div class="ngr-up-proofd"><b>Our own result</b>' + esc(W.proof) + '</div>' : '') + '<ul class="ngr-up-feat">' + W.why.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       '<div class="ngr-up-buy"><div class="ngr-up-price"><small>Sold on Amazon</small>' + esc(P.name) + '</div><span class="sp" style="flex:1"></span>' + amzBtn(P.link) + '</div>' +
       '</div></div>';
     box.querySelectorAll('.ngr-up-tile').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a')) return; ngrUpPick = t.getAttribute('data-k'); upsell(); }; });
