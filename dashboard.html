@@ -1605,7 +1605,7 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6E2;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(16,24,20,.5);position:relative}
 .ngr-up-card .im{position:relative;height:250px;background:#fff;border-bottom:1px solid #EEF0ED}
 .ngr-up-card .im img{width:100%;height:100%;object-fit:contain;padding:40px 12px 10px}
-.ngr-up-card.wide .im img{padding:30px 0 0;object-fit:contain;transform:scale(1.32);transform-origin:center 58%}
+.ngr-up-card.wide .im img{padding:42px 10px 8px;object-fit:contain}
 .ngr-up-card .im{overflow:hidden}
 .ngr-up-card .im.duo{display:flex;align-items:center}
 .ngr-up-card .im.duo img{width:50%;padding:38px 4px 8px}
@@ -3772,7 +3772,7 @@ document.addEventListener('DOMContentLoaded', function() {
               black: { img: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSTBN3FM?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' },
               white: { img: 'https://m.media-amazon.com/images/I/71FFlgM5dFL._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSSV88GJ' } } },
     social: { name: 'Social Media Cards', line: 'Turn guests into followers, on the spot.', tag: 'Get more followers', wide: 1, v: {
-              black: { img: 'https://m.media-amazon.com/images/I/81PdIi68nVL._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
+              black: { img: '/assets/upsell/social-cards.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
     menu:   { name: 'NFC Menu Cards', v: { black: { img: '/assets/upsell/menu-card.jpg', link: 'https://www.amazon.com/dp/B0HS8QJDP1?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } }
   };
   ['stand', 'review', 'social', 'menu'].forEach(function (k) { NGR_SHOP[k].link = NGR_SHOP[k].v.black.link; NGR_SHOP[k].thumb = NGR_SHOP[k].v.black.img; });
@@ -3820,7 +3820,7 @@ document.addEventListener('DOMContentLoaded', function() {
     box.innerHTML =
       '<div class="ngr-up-head"><div><h2>Recommended for you</h2>' +
             '</div><span class="sp"></span><button type="button" class="ngr-up-hide" id="ngrUpHide">Hide</button></div>' +
-      '<div class="ngr-up-proof"><strong>3\u20135x more Google reviews</strong><span>Seen by businesses we set up, from week one.</span></div>' +
+      '<div class="ngr-up-proof"><strong>3\u20135x more Google reviews</strong><span>Seen by businesses using our stand, from week one.</span></div>' +
       '<div class="ngr-up-row">' + html + '</div>';
     $('ngrUpHide').onclick = function () { store('ngr_upsell_hidden', 1); upsell(); };
   }
