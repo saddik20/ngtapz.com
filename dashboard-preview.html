@@ -1528,6 +1528,10 @@ body.ngt-selecting .ngr-main .card-list-item.ngt-picked{border-color:#2E9D52!imp
 .ngt-selectbar{top:calc(env(safe-area-inset-top) + 76px)!important}
 .ngr-main .card-list-stats .ngr-week{border-left:1px solid #E6E9E5;padding-left:14px;margin-left:4px}
 .ngr-main .card-list-stats .ngr-week .card-list-stat-value{font-size:22px;color:#237A40}
+.ngr-main .card-list-stats .ngr-spark{min-width:60px;margin-left:10px;align-self:center}
+.stat-card.ngr-jump{cursor:pointer}
+.stat-card.ngr-jump:active{transform:scale(.98)}
+.ngr-cards{scroll-margin-top:calc(env(safe-area-inset-top) + 12px)}
 .ngr-showall{display:none;width:100%;margin-top:10px;min-height:48px;border-radius:14px;border:1px solid #E3E6E2;background:#fff;font:700 15px 'Plus Jakarta Sans',sans-serif;color:#151716;cursor:pointer;box-shadow:0 2px 4px -2px rgba(0,0,0,.15)}
 @media (max-width:640px){
   .ngr-main .activity-list:not(.ngr-all) .activity-item:nth-child(n+7){display:none!important}
@@ -3576,7 +3580,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (b) b.click(); else location.href = '/activation.html';
   }
 
-  // Search and Add cards pinned at the top while scrolling
+  // Search pinned at the top while scrolling
   function pin() {
     var search = document.querySelector('.ngt-search'), tools = $('ngtTools');
     if (!search || !tools || $('ngrPin')) return;
@@ -3584,12 +3588,15 @@ document.addEventListener('DOMContentLoaded', function() {
     bar.className = 'ngr-pin'; bar.id = 'ngrPin';
     tools.parentNode.insertBefore(bar, tools);
     bar.appendChild(search);
-    var add = document.createElement('button');
-    add.type = 'button'; add.className = 'ngr-pinadd'; add.id = 'ngrPinAdd'; add.textContent = '+ Add cards';
-    add.addEventListener('click', openAdd);
-    bar.appendChild(add);
   }
 
+  function spark(card) {
+    var by = (card.stats && card.stats.byDate) || {}, v = [];
+    for (var i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); v.push(by[dkey(d)] || 0); }
+    var mx = Math.max.apply(null, v.concat([1]));
+    var pts = v.map(function (n, i) { return (i * 100 / 13).toFixed(1) + ',' + (34 - n / mx * 30).toFixed(1); }).join(' ');
+    return '<svg class="ngr-spark" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#2E9D52" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  }
   function decorate() {
     var cards = window.ngtCards || [];
     var byId = {}; cards.forEach(function (c) { byId[c.cardId] = c; });
@@ -3605,6 +3612,7 @@ document.addEventListener('DOMContentLoaded', function() {
         w.innerHTML = '<div class="card-list-stat-value">' + fmt(weekScans(c)) + '</div><div class="card-list-stat-label">Last 7 days</div>';
         st.appendChild(w);
       }
+      if (st && !st.querySelector('.ngr-spark')) st.insertAdjacentHTML('beforeend', spark(c));
       if (!it.querySelector('.ngr-url')) {
         var u = document.createElement('div'); u.className = 'ngr-url';
         u.textContent = cleanLink(c.destinationUrl);
@@ -3638,6 +3646,20 @@ document.addEventListener('DOMContentLoaded', function() {
     try { decorate(); } catch (e) {}
     return r;
   };
+
+  // Cards count at the top: tap to jump down to your cards
+  var tc = $('statTotalCards'), tile = tc && tc.closest('.stat-card');
+  if (tile) {
+    tile.classList.add('ngr-jump');
+    tile.setAttribute('role', 'button'); tile.setAttribute('tabindex', '0');
+    tile.setAttribute('aria-label', 'Go to your cards');
+    var go = function () {
+      var sec = document.querySelector('.ngr-cards') || $('cardGroups');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    tile.addEventListener('click', go);
+    tile.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
 
   // Top-of-page Add cards button (phone)
   var ta = $('ngrTopAdd'); if (ta) ta.addEventListener('click', openAdd);
