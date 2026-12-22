@@ -946,6 +946,112 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 .sec.hiw{padding-top:clamp(40px,5vw,72px)}
 .hero-copy h1{margin-bottom:0}
 @media (min-width:621px){.hero-copy{padding-bottom:12px}}
+
+/* ===== need picker: three cards in one row ===== */
+.finder{padding:clamp(28px,4vw,56px) 0 8px}
+.tri-head{text-align:center;max-width:640px;margin:0 auto 22px}
+.tri-head p{color:var(--ink-2);margin-top:8px}
+.tri-tabs{display:none;justify-content:center;margin-top:16px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tc{border-radius:28px;padding:16px 16px 20px;background:linear-gradient(160deg,var(--t1),var(--t2));display:flex;flex-direction:column;position:relative;isolation:isolate}
+.tc.band-rev{--t1:#FFF7E3;--t2:#FFEBC2;--acc:#B86F00}
+.tc.band-soc{--t1:#FFF0F6;--t2:#F1E6FF;--acc:#B0306A}
+.tc.band-men{--t1:#ECF8F1;--t2:#D9F1E5;--acc:#1E7C3F}
+.tc-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:var(--ink);margin:2px 2px 12px}
+.tc-h .ico{--g1:#62DA8C;--g2:#1E7C3F;--gs:rgba(46,157,82,.55);width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 14px -8px var(--gs)}
+.tc-h .ico.i-gold{--g1:#FFD36E;--g2:#D38A06;--gs:rgba(227,160,30,.55)}
+.tc-h .ico.i-coral{--g1:#FF9A7A;--g2:#D9472A;--gs:rgba(230,90,60,.5)}
+.tc-h .ico svg{width:16px;height:16px}
+.tc .ba{grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.tc .ba-p{padding:7px 7px 9px;border-radius:18px}
+.tc .ba-lab{left:8px;top:8px;font-size:.6rem;padding:3px 8px}
+.tc .ba-stage,.tc .ba-b .ba-stage{height:190px;border-radius:12px}
+.tc .ba figcaption{font-size:.72rem;line-height:1.4;margin-top:7px;padding:0 2px}
+.tc .ba .band-prod{height:96px;bottom:78px}
+.tc.band-soc .ba .band-prod{height:104px;bottom:76px}
+.tc .band-rings{top:30%}
+.tc .band-rings i{width:60px;height:60px;left:-30px;top:-30px}
+.tc .lst,.tc .prof{left:6px;right:6px;bottom:6px;padding:7px 8px;font-size:.64rem;border-radius:11px}
+.tc .ba-b .lst,.tc .ba-b .prof{top:50%;bottom:auto}
+.tc .lst b,.tc .prof b{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .lst-st svg{width:9px;height:9px}
+.tc .prof{grid-template-columns:auto minmax(0,1fr);gap:2px 7px}
+.tc .prof-btn{display:none}
+.tc .prof-n span{font-size:.84rem}
+.tc .ba-new{font-size:.6rem;top:-10px}
+.ba-photo{background:#C9A27A}
+.ba-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc .band-copy{padding:16px 4px 0;display:flex;flex-direction:column;flex:1}
+.tc .band-copy h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);line-height:1.25;letter-spacing:-.01em}
+.tc .band-copy>p{margin:6px 0 14px;font-size:.9rem;line-height:1.5;color:#4A514C;max-width:none}
+.tc .band-row{margin-top:auto;gap:8px}
+.tc .band-row .btn{height:44px;padding:0 16px;font-size:.88rem}
+.tc .band-row .btn-ghost{background:rgba(255,255,255,.7)}
+/* clean avatar */
+.prof-av{display:grid;place-items:center;background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75);padding:2px;box-shadow:none}
+.prof-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#FFF8EE;color:#6B3F1D;box-shadow:inset 0 0 0 2px #fff}
+.prof-av svg{width:58%;height:58%}
+/* risk-free badge */
+.rf{display:inline-flex;align-items:center;gap:10px;margin:12px 0 0;padding:8px 12px 8px 8px;border-radius:10px;background:linear-gradient(180deg,#FFFBF2,#FFF3DA);border:1px solid #F3C96B;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(120,80,0,.08);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:#565959;align-self:flex-start;max-width:100%}
+.rf-i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:linear-gradient(180deg,#FFAC33,#FF9900);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.rf-i svg{width:20px;height:20px;color:#fff}
+.rf-i svg path:first-child{fill:rgba(255,255,255,.22);stroke:#fff;stroke-width:1.6}
+.rf span{display:flex;flex-direction:column;gap:1px}
+.rf b{color:#0F1111;font-weight:700;font-size:.84rem;letter-spacing:0}
+.rf small{font-size:.76rem;color:#565959;font-weight:400;letter-spacing:0;text-transform:none}
+.tile .rf{display:flex}
+@media (max-width:620px){
+  .rf{gap:8px;padding:6px 10px 6px 6px;margin-top:10px}
+  .rf-i{width:26px;height:26px;border-radius:7px}
+  .rf-i svg{width:17px;height:17px}
+  .rf b{font-size:.72rem}
+  .rf small{font-size:.66rem}
+}
+/* stat callout by the shop */
+.proof{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:14px 20px 14px 14px;border-radius:20px;background:linear-gradient(135deg,#FFF7E3,#FFEBC2);box-shadow:inset 0 0 0 1px rgba(211,138,6,.18)}
+.proof-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(150deg,#FFD36E,#D38A06);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 18px -10px rgba(227,160,30,.8)}
+.proof-i svg{width:22px;height:22px}
+.proof p{margin:0;display:flex;flex-direction:column;text-align:left}
+.proof b{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.15;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.proof-x{font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);font-weight:800;letter-spacing:-.03em;color:#9A5B00;line-height:1}
+.proof small{font-size:.8rem;color:#6B5A3C;margin-top:4px}
+@media (max-width:620px){.proof{gap:10px;padding:10px 14px 10px 10px;border-radius:16px}.proof-i{width:36px;height:36px;border-radius:11px}.proof-i svg{width:18px;height:18px}.proof b{font-size:.88rem}.proof small{font-size:.7rem}}
+@media (max-width:980px) and (min-width:621px){.tri{grid-template-columns:repeat(3,minmax(260px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tc{scroll-snap-align:start}}
+@media (max-width:620px){
+  .finder{padding:24px 0 4px}
+  .tri-head{margin-bottom:14px}
+  .tri-tabs{display:flex;flex-wrap:nowrap;gap:6px}
+  .tri-tabs button{height:40px;padding:0 12px 0 5px;font-size:.78rem;gap:6px;white-space:nowrap}
+  .tri-tabs .ico{width:28px;height:28px}
+  .tri-tabs .ico svg{width:14px;height:14px}
+  .tri-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 14px 26px -14px rgba(16,24,20,.6)}
+  .tri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  .tri::-webkit-scrollbar{display:none}
+  .tc{flex:0 0 88%;scroll-snap-align:center;border-radius:24px;padding:12px 12px 16px}
+  .tc .ba-stage,.tc .ba-b .ba-stage{height:170px}
+  .tc .band-copy{padding-top:12px}
+}
+
+/* ===== setup steps: simple dotted line ===== */
+.steps-sec{padding-top:clamp(40px,5vw,72px)}
+.track{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.track i{background:repeating-linear-gradient(90deg,var(--green) 0 6px,transparent 6px 12px)}
+.step h3{font-size:clamp(1.125rem,1rem + .45vw,1.375rem)}
+.step .num{margin-bottom:44px}
+@media (max-width:620px){.track{background:repeating-linear-gradient(180deg,var(--line) 0 5px,transparent 5px 10px)}.track i{background:repeating-linear-gradient(180deg,var(--green) 0 5px,transparent 5px 10px)}.step .num{margin-bottom:0}}
+
+/* ===== questions: compact two columns ===== */
+.faq-sec{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(32px,4vw,56px)}
+.faq-sec .faq-grid{grid-template-columns:1fr;gap:20px}
+.faq-sec aside{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+.faq-sec aside p{margin:0;color:var(--ink-2);font-size:.95rem}
+.faq-sec .faq-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.faq-sec details{border-radius:16px}
+.faq-sec summary{padding:15px 16px 15px 18px;font-size:.98rem;border-radius:16px}
+.faq-sec summary .pm{width:28px;height:28px}
+.faq-sec .ans p{padding:0 18px 16px}
+.faq-sec .ans p{font-size:.92rem}
+@media (max-width:760px){.faq-sec .faq-list{grid-template-columns:1fr;gap:8px}.faq-sec aside{display:block}.faq-sec aside p{margin-top:6px;font-size:.88rem}.faq-sec summary{padding:13px 14px;font-size:.92rem}}
 /* ===== type scale: web standard, matches the dashboard ===== */
 h1,.hero-copy h1{font-size:clamp(1.875rem,1.1rem + 2.6vw,3rem);line-height:1.08;letter-spacing:-.03em}
 h2,.sec-head h2,.shop-head h2,#how h2,#dashboard h2,.places h2,.faq-grid h2{font-size:clamp(1.625rem,1.1rem + 1.5vw,2.25rem);line-height:1.12;letter-spacing:-.025em}
@@ -991,7 +1097,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
   <div class="hero-panel" id="heroPanel" data-scene="review">
     <div class="glow g-review"></div><div class="glow g-social"></div><div class="glow g-menu"></div>
     <div class="hero-top">
-    <div class="hero-copy"><h1>Tap cards for Google reviews,<br class="br-d"> social media and menus</h1></div>
+    <div class="hero-copy"><h1>More reviews and followers,<br class="br-d"> one tap away.</h1></div>
     <div class="stage" id="stage" aria-label="Animation: a card taps a phone and the phone opens a page">
       <div class="phone" id="phone">
         <div class="screen">
@@ -1045,95 +1151,78 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
 <!-- FINDER: what do you need most -->
 <section class="finder" id="finder">
   <div class="wrap">
-    <div class="fd">
-      <div class="fd-q">
-        <h2>What do you need most?</h2>
-        <p>Pick one and we'll show you where to start.</p>
-        <div class="fd-chips" role="group" aria-label="What do you need most?">
-          <button type="button" data-need="rev" aria-pressed="true"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>More reviews</button>
-          <button type="button" data-need="soc" aria-pressed="false"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/></svg></i>More followers</button>
-          <button type="button" data-need="men" aria-pressed="false"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></i>A menu on every table</button>
-        </div>
-      </div>
-      <div class="fd-rec" id="rec" aria-live="polite">
-        <div class="fd-img"><img id="recImg" src="/assets/t/stand-black-1-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div>
-        <div class="fd-txt">
-          <small>Start with</small>
-          <h3 id="recName">Google Review Stand</h3>
-          <p id="recWhy">Sits on the counter where every customer pays, so you don't have to hand anything out.</p>
-          <div class="fd-row"><a class="btn btn-ink" id="recBuy" href="https://www.amazon.com/dp/B0HSFWLGN3" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" id="recMore" href="/products/google-review-stands-black/">See details</a></div><p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
-        </div>
+    <div class="tri-head">
+      <h2>What do you need most?</h2>
+      <p>Pick one and see the difference.</p>
+      <div class="fd-chips tri-tabs" role="tablist" aria-label="What do you need most?">
+        <button type="button" role="tab" data-tab="rev" aria-selected="true"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>More reviews</button>
+        <button type="button" role="tab" data-tab="soc" aria-selected="false"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></i>More followers</button>
+        <button type="button" role="tab" data-tab="men" aria-selected="false"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></i>A menu on every table</button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- PRODUCT BANDS -->
-<section class="band band-rev" data-band="rev">
-  <div class="wrap"><div class="band-in">
-    <div class="band-copy">
-      <span class="band-tag"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>Google review stands</span>
-      <h2>Get more reviews<br>where customers pay.</h2>
-      <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
-      <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
-      <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
-    </div>
-    <div class="band-art ba" aria-hidden="true">
+    <div class="tri" id="tri">
+    <article class="tc band band-rev" data-band="rev" id="tc-rev" role="tabpanel" aria-label="More reviews">
+      <div class="tc-h"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i><span>More reviews</span></div>
+      <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
-        <div class="ba-stage"><div class="lst"><b>Your café</b><div class="lst-r"><em>4.6</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span>40</span> reviews</small></div></div>
+        <div class="ba-stage"><div class="lst"><b>Maple &amp; Bean Café</b><div class="lst-r"><em>4.6</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span>40</span> reviews</small></div></div>
         <figcaption>Customers had to search for you to leave a review.</figcaption></figure>
       <figure class="ba-p ba-a"><span class="ba-lab">After</span>
         <div class="ba-stage"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/r/stand-black-300.webp" width="300" height="445" alt="" loading="lazy" decoding="async">
-        <div class="lst live"><b>Your café</b><div class="lst-r"><em>4.8</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span class="ba-count" data-from="40" data-to="200">200</span> reviews</small><i class="ba-new">+1 review</i></div></div>
+        <div class="lst live"><b>Maple &amp; Bean Café</b><div class="lst-r"><em>4.8</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span class="ba-count" data-from="40" data-to="200">200</span> reviews</small><i class="ba-new">+1 review</i></div></div>
         <figcaption>One tap at the register opens the review form.</figcaption></figure>
     </div>
-  </div></div>
-</section>
-<section class="band band-soc flip" data-band="soc">
-  <div class="wrap"><div class="band-in">
-    <div class="band-copy">
-      <span class="band-tag"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/></svg></i>Social media cards</span>
-      <h2>Turn visits<br>into followers.</h2>
-      <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
-      <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
-      <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
-    </div>
-    <div class="band-art ba" aria-hidden="true">
+      <div class="band-copy">
+        <h3>Get more reviews where customers pay.</h3>
+        <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
+        <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
+        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+      </div>
+    </article>
+    <article class="tc band band-soc" data-band="soc" id="tc-soc" role="tabpanel" aria-label="More followers">
+      <div class="tc-h"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></i><span>More followers</span></div>
+      <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
-        <div class="ba-stage"><div class="prof"><i class="prof-av"></i><b>@yourcafe</b><div class="prof-n"><span>312</span><small>followers</small></div><span class="prof-btn">Follow</span></div></div>
+        <div class="ba-stage"><div class="prof"><i class="prof-av"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.6.8-.6 1.7 0 2.5M12.5 3.5c-.6.8-.6 1.7 0 2.5"/></svg></span></i><b>@mapleandbean</b><div class="prof-n"><span>312</span><small>followers</small></div><span class="prof-btn">Follow</span></div></div>
         <figcaption>Your profile is hard to find in a busy room.</figcaption></figure>
       <figure class="ba-p ba-a"><span class="ba-lab">After</span>
         <div class="ba-stage"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/social-set.webp" width="590" height="900" alt="" loading="lazy" decoding="async">
-        <div class="prof live"><i class="prof-av"></i><b>@yourcafe</b><div class="prof-n"><span class="ba-count" data-from="312" data-to="2400">2,400</span><small>followers</small></div><span class="prof-btn on">Following</span><i class="ba-new">+1 follower</i></div></div>
+        <div class="prof live"><i class="prof-av"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.6.8-.6 1.7 0 2.5M12.5 3.5c-.6.8-.6 1.7 0 2.5"/></svg></span></i><b>@mapleandbean</b><div class="prof-n"><span class="ba-count" data-from="312" data-to="2400">2,400</span><small>followers</small></div><span class="prof-btn on">Following</span><i class="ba-new">+1 follower</i></div></div>
         <figcaption>One tap on the card opens your profile, ready to follow.</figcaption></figure>
     </div>
-  </div></div>
-</section>
-<section class="band band-men" data-band="men">
-  <div class="wrap"><div class="band-in">
-    <div class="band-copy">
-      <span class="band-tag"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></i>Menu cards</span>
-      <h2>Your menu<br>on every table.</h2>
-      <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
-      <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
-      <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
-    </div>
-    <div class="band-art ba" aria-hidden="true">
+      <div class="band-copy">
+        <h3>Turn visits into followers.</h3>
+        <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
+        <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
+        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+      </div>
+    </article>
+    <article class="tc band band-men" data-band="men" id="tc-men" role="tabpanel" aria-label="A menu on every table">
+      <div class="tc-h"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></i><span>A menu on every table</span></div>
+      <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
-        <div class="ba-stage ba-table"><div class="paper"><small>Scan for menu</small><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="currentColor" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h3v1H8zM9 6h1v3H9zM11 8h2v2h-2zM8 10h2v1H8zM0 9h3v1H0zM4 9h2v2H4zM14 9h3v1h-3zM18 8h3v2h-3zM9 13h3v2H9zM13 12h2v3h-2zM16 12h2v2h-2zM19 13h2v3h-2zM9 17h2v4H9zM12 16h3v2h-3zM16 16h3v1h-3zM13 19h4v2h-4zM18 18h3v3h-3z"/></svg><i class="stain"></i><i class="tape"></i></div></div>
-        <figcaption>Paper QR codes stain, peel and need reprinting.</figcaption></figure>
+        <div class="ba-stage ba-photo"><img src="/assets/home/ba-menu-before.webp" width="520" height="500" alt="" loading="lazy" decoding="async"></div>
+        <figcaption>Paper QR codes stain, tear and need reprinting.</figcaption></figure>
       <figure class="ba-p ba-a"><span class="ba-lab">After</span>
-        <div class="ba-stage ba-table"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/r/menu-white-300.webp" width="300" height="302" alt="" loading="lazy" decoding="async"></div>
+        <div class="ba-stage ba-photo"><img src="/assets/home/ba-menu-after.webp" width="680" height="640" alt="" loading="lazy" decoding="async"></div>
         <figcaption>A wipe-clean card. Change the menu anytime, same card.</figcaption></figure>
     </div>
-  </div></div>
+      <div class="band-copy">
+        <h3>Your menu on every table.</h3>
+        <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
+        <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
+        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+      </div>
+    </article>
+    </div>
+  </div>
 </section>
 
 <section class="shop" id="products">
   <div class="wrap">
     <div class="shop-head">
       <h2>Shop the cards</h2>
-      <p class="proof"><b>3–5x more Google reviews</b><span>Seen by businesses using our stand, from week one.</span></p>
+      <div class="proof"><i class="proof-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i><p><b><span class="proof-x">3–5x</span> more Google reviews</b><small>Seen by businesses using our stand, from week one.</small></p></div>
     </div>
     <div class="shop-grid">
       <article class="tile" id="menu-black" data-product="menu" data-finish="black">
@@ -1150,7 +1239,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1168,7 +1257,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1185,7 +1274,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1202,12 +1291,12 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="stands-black" data-product="stands" data-finish="black">
-        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Black Google Review Stands, see details"><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Black Google Review Stands, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black Google review stand" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-stands-black/" data-page>Black Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
@@ -1218,7 +1307,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1234,7 +1323,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1250,7 +1339,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1259,54 +1348,16 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="sec hiw" id="how">
+<section class="sec steps-sec" id="how">
   <div class="wrap">
     <div class="sec-head">
       <h2>Set up once.<br>Change it whenever.</h2>
     </div>
-    <div class="hiw-grid" id="hiw">
-      <ol class="hiw-steps">
-        <li class="hiw-step on"><button type="button" data-go="0"><span class="hiw-n">1</span><span class="hiw-t"><b>Tap or scan your card</b><span>Your phone opens the setup page. Nothing to download.</span></span></button><i class="hiw-bar"><i></i></i></li>
-        <li class="hiw-step"><button type="button" data-go="1"><span class="hiw-n">2</span><span class="hiw-t"><b>Choose the page</b><span>Search your business for a review card, or add your profile or menu.</span></span></button><i class="hiw-bar"><i></i></i></li>
-        <li class="hiw-step"><button type="button" data-go="2"><span class="hiw-n">3</span><span class="hiw-t"><b>It's live</b><span>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</span></span></button><i class="hiw-bar"><i></i></i></li>
-      </ol>
-      <div class="hiw-stage" aria-hidden="true">
-        <div class="hiw-glow"></div>
-        <img class="hiw-card" src="/assets/card-google-black.webp" alt="" width="432" height="728" loading="lazy" decoding="async">
-        <div class="hiw-nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
-        <div class="hiw-rings"><i></i><i></i><i></i></div>
-        <div class="hiw-phone">
-          <div class="hiw-isl"></div>
-          <div class="hiw-scr">
-            <div class="hs hs-idle on"><span class="hs-tapic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><small>Hold near a card</small></div>
-            <div class="hs hs-setup">
-              <div class="hs-bar"><i class="hs-logo"></i>NGTAPZ</div>
-              <span class="hs-chip"><i></i>Card found</span>
-              <b class="hs-h">Set up your card</b>
-              <div class="hs-row"><small>Card</small><b>NG-7K2Q</b></div>
-              <div class="hs-row"><small>Type</small><b>Google review card</b></div>
-              <span class="hs-btn" data-press>Activate</span>
-            </div>
-            <div class="hs hs-pick">
-              <div class="hs-bar"><i class="hs-logo"></i>NGTAPZ</div>
-              <b class="hs-h">Choose the page</b>
-              <div class="hs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="hs-typed"></span><i class="hs-caret"></i></div>
-              <div class="hs-res r1"><span class="hs-g">G</span><span><b>Sunrise Bakery</b><small>★ 4.8 · Google review page</small></span><i class="hs-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></div>
-              <div class="hs-res"><span class="hs-g ig"></span><span><b>@sunrisebakery</b><small>Instagram profile</small></span></div>
-              <div class="hs-res"><span class="hs-g mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></span><span><b>Sunrise Bakery menu</b><small>Website link</small></span></div>
-              <span class="hs-btn hs-save" data-press>Save</span>
-            </div>
-            <div class="hs hs-live">
-              <div class="hs-bar"><i class="hs-logo"></i>NGTAPZ<span class="hs-livechip"><i></i>Live</span></div>
-              <div class="hs-big"><small>Scans today</small><b class="hs-count">24</b><svg viewBox="0 0 200 50" preserveAspectRatio="none"><path class="hs-spark" d="M0 44 C20 40 30 42 50 34 S80 36 100 26 S140 22 160 14 L200 6"/></svg></div>
-              <ul class="hs-feed"></ul>
-              <div class="hs-link"><small>Card opens</small><span class="hs-url"><b>sunrisebakery.com/menu</b><b>sunrisebakery.com/holiday-menu</b></span><span class="hs-edit" data-press>Edit</span></div>
-            </div>
-            <i class="hs-dot"></i>
-          </div>
-        </div>
-        <div class="hiw-toast"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><span>Saved. Same card, new page.</span></div>
-      </div>
+    <div class="steps" id="steps">
+      <div class="track"><i id="trackFill"></i></div>
+      <div class="step"><div class="num">1</div><h3>Tap or scan your card</h3><p>Your phone opens the setup page. Nothing to download.</p></div>
+      <div class="step"><div class="num">2</div><h3>Choose the page</h3><p>Search your business for a review card, or add your profile or menu.</p></div>
+      <div class="step"><div class="num">3</div><h3>It's live</h3><p>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</p></div>
     </div>
   </div>
 </section>
@@ -1373,30 +1424,6 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             <div class="d-card-h"><strong>Recent activity</strong></div>
             <ul id="ndFeed"><li><span class="gi gi-review"><svg viewBox="0 0 24 24" fill="#F5B301"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span><span><b>Check presenter</b><small>iPhone · Seattle, US</small></span><em>2m ago</em></li><li><span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Instagram</b><small>iPhone · Austin, US</small></span><em>5m ago</em></li><li><span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></span><span><b>Table 4</b><small>Android · Toronto, CA</small></span><em>9m ago</em></li></ul>
           </div>
-          <div class="d-card d-cards">
-            <div class="d-card-h"><strong>Your cards</strong><span class="add">+ Add card</span></div>
-            <div class="grp open">
-              <button type="button" class="grp-h" aria-expanded="true"><span class="gi gi-review"><svg viewBox="0 0 24 24" fill="#F5B301"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span><span class="gt">Google Review Cards<small>412 scans</small></span><span class="badge">2 cards</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-              <div class="grp-c"><div>
-                <div class="ci"><span class="cid">Front counter<small>NG-7K2Q</small></span><b>268<small>scans</small></b><span class="cb">Edit</span><span class="cb dark">Test</span></div>
-                <div class="ci"><span class="cid">Check presenter<small>NG-3H8W</small></span><b>144<small>scans</small></b><span class="cb">Edit</span><span class="cb dark">Test</span></div>
-              </div></div>
-            </div>
-            <div class="grp">
-              <button type="button" class="grp-h" aria-expanded="false"><span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="gt">Social Media Cards<small>286 scans</small></span><span class="badge">3 cards</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-              <div class="grp-c"><div>
-                <div class="ci"><span class="cid">Instagram<small>NG-9P4D</small></span><b>162<small>scans</small></b><span class="cb">Edit</span><span class="cb dark">Test</span></div>
-                <div class="ci"><span class="cid">TikTok<small>NG-2M6R</small></span><b>81<small>scans</small></b><span class="cb">Edit</span><span class="cb dark">Test</span></div>
-                <div class="ci"><span class="cid">Facebook<small>NG-5T1X</small></span><b>43<small>scans</small></b><span class="cb">Edit</span><span class="cb dark">Test</span></div>
-              </div></div>
-            </div>
-            <div class="grp">
-              <button type="button" class="grp-h" aria-expanded="false"><span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></span><span class="gt">Menu Cards<small>100 scans</small></span><span class="badge">1 card</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-              <div class="grp-c"><div>
-                <div class="ci"><span class="cid">Table 4<small>NG-8C3L</small></span><b>100<small>scans</small></b><span class="cb">Edit</span><span class="cb dark">Test</span></div>
-              </div></div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -1418,7 +1445,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
 </section>
 
 <!-- FAQ -->
-<section class="sec" id="faq" style="padding-top:24px">
+<section class="sec faq-sec" id="faq">
   <div class="wrap faq-grid">
     <aside>
       <h2>Questions</h2>
@@ -1735,101 +1762,22 @@ if (hasGsap && !reduce) {
 } else {
   staticScene('review');
 }
-/* ===== how it works: one phone plays the three steps ===== */
+/* ===== setup steps: dotted line fills as you scroll ===== */
 (function(){
-  const box = document.getElementById('hiw'); if (!box) return;
-  const steps = [...box.querySelectorAll('.hiw-step')];
-  const bars = steps.map(s => s.querySelector('.hiw-bar i'));
-  const scr = box.querySelector('.hiw-scr');
-  const S = n => box.querySelector('.hs-' + n);
-  const card = box.querySelector('.hiw-card'), rings = box.querySelectorAll('.hiw-rings i');
-  const dot = box.querySelector('.hs-dot'), toast = box.querySelector('.hiw-toast');
-  const typed = box.querySelector('.hs-typed'), res = box.querySelectorAll('.hs-res'), ok = box.querySelector('.hs-ok');
-  const save = box.querySelector('.hs-save'), count = box.querySelector('.hs-count'), feed = box.querySelector('.hs-feed');
-  const spark = box.querySelector('.hs-spark'), urls = box.querySelectorAll('.hs-url b'), edit = box.querySelector('.hs-edit');
-  const NAME = 'Sunrise Bakery';
-  const FEED = [['Front counter','iPhone · just now'],['Front counter','Android · 1m ago'],['Front counter','iPhone · 3m ago']];
-  const setStep = i => steps.forEach((s, k) => s.classList.toggle('on', k === i));
-  const screen = n => box.querySelectorAll('.hs').forEach(h => h.classList.toggle('on', h.classList.contains('hs-' + n)));
-  const fill = (i, v) => bars.forEach((b, k) => b.style.transform = 'scaleX(' + (k === i ? v : 0) + ')');
-  const feedRow = (a, b) => { const li = document.createElement('li'); li.innerHTML = '<i></i><b>' + a + '</b><small>' + b + '</small>'; return li; };
-  function finalState(i){
-    setStep(i); fill(i, 1); screen(['setup','pick','live'][i]);
-    typed.textContent = NAME; res[0].classList.add('pick'); ok.style.transform = 'scale(1)'; save.textContent = 'Saved';
-    count.textContent = '27'; feed.innerHTML = ''; FEED.forEach(f => feed.appendChild(feedRow(f[0], f[1])));
-  }
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!window.gsap || reduce) {
-    finalState(0);
-    steps.forEach((s, i) => s.querySelector('button').addEventListener('click', () => finalState(i)));
-    return;
-  }
-  const W = () => scr.getBoundingClientRect();
-  const at = (el, fx, fy) => { const r = el.getBoundingClientRect(), b = W(); return { left: (r.left - b.left + r.width * (fx ?? .5)) + 'px', top: (r.top - b.top + r.height * (fy ?? .5)) + 'px' }; };
-  const press = (tl, el, t) => {
-    tl.call(() => { const p = at(el); dot.style.left = p.left; dot.style.top = p.top; }, null, t)
-      .fromTo(dot, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: 'power2.out' }, t)
-      .to(el, { scale: .94, duration: .12, ease: 'power2.out' }, t + .12)
-      .to(el, { scale: 1, duration: .4, ease: 'back.out(3)' }, t + .26)
-      .to(dot, { scale: 1.5, opacity: 0, duration: .35, ease: 'power2.out' }, t + .3);
-  };
-  const len = spark.getTotalLength();
-  const phoneEl = box.querySelector('.hiw-phone');
-  function cardTarget(){
-    const s = box.querySelector('.hiw-stage').getBoundingClientRect(), p = phoneEl.getBoundingClientRect(), c = card.getBoundingClientRect();
-    const cx = c.left + c.width / 2 - gsap.getProperty(card, 'x'), cy = c.top + c.height / 2 - gsap.getProperty(card, 'y');
-    return { x: p.left + p.width * .5 - cx, y: p.top + p.height * .16 - cy };
-  }
-  const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power3.out' } });
-  // reset
-  tl.call(() => { setStep(0); screen('idle'); typed.textContent = ''; res.forEach(r => r.classList.remove('pick'));
-      gsap.set(ok, { scale: 0 }); save.textContent = 'Save'; count.textContent = '24'; feed.innerHTML = '';
-      gsap.set(urls[0], { y: 0 }); gsap.set(urls[1], { y: '110%' }); gsap.set(toast, { opacity: 0, y: 20 });
-      gsap.set(spark, { strokeDasharray: len, strokeDashoffset: len }); }, null, 0)
-    .addLabel('s0', 0)
-    .fromTo(bars[0], { scaleX: 0 }, { scaleX: 1, duration: 4.6, ease: 'none' }, 0)
-    // card glides to the top of the phone, phone reads it
-    .to(card, { x: () => cardTarget().x, y: () => cardTarget().y, rotate: -24, scale: .9, duration: 1.1, ease: 'power3.inOut' }, .3)
-    .fromTo(rings, { scale: .3, opacity: .9 }, { scale: 1.7, opacity: 0, duration: 1.1, stagger: .15, ease: 'power2.out' }, 1.25)
-    .call(() => screen('setup'), null, 1.45)
-    .fromTo(S('setup').children, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .07 }, 1.45)
-    .to(card, { x: 0, y: 0, rotate: -12, scale: 1, duration: 1, ease: 'power3.inOut' }, 2.3);
-  press(tl, S('setup').querySelector('.hs-btn'), 3.5);
-  // step 2: search and pick
-  tl.addLabel('s1', 4.6)
-    .call(() => { setStep(1); screen('pick'); }, null, 4.6)
-    .fromTo(bars[1], { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none' }, 4.6)
-    .fromTo(S('pick').children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .05 }, 4.6)
-    .to({ n: 0 }, { n: NAME.length, duration: 1.1, ease: 'none', onUpdate() { typed.textContent = NAME.slice(0, Math.round(this.targets()[0].n)); } }, 5.1)
-    .fromTo(res, { opacity: .35 }, { opacity: 1, duration: .3, stagger: .08 }, 5.6);
-  press(tl, res[0], 6.6);
-  tl.call(() => res[0].classList.add('pick'), null, 6.8)
-    .to(ok, { scale: 1, duration: .4, ease: 'back.out(3)' }, 6.85);
-  press(tl, save, 7.8);
-  tl.call(() => save.textContent = 'Saved', null, 8.05)
-    .to(toast, { opacity: 1, y: 0, duration: .5, ease: 'back.out(2)' }, 8.1)
-    .to(toast, { opacity: 0, y: 10, duration: .35, ease: 'power2.in' }, 9.3)
-  // step 3: live
-    .addLabel('s2', 9.6)
-    .call(() => { setStep(2); screen('live'); }, null, 9.6)
-    .fromTo(bars[2], { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none' }, 9.6)
-    .fromTo(S('live').children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .06 }, 9.6)
-    .to(spark, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out' }, 9.9);
-  FEED.slice().reverse().forEach((f, i) => {
-    const t = 10.3 + i * .75;
-    tl.call(() => { const li = feedRow(f[0], f[1]); feed.prepend(li); while (feed.children.length > 3) feed.lastChild.remove();
-      count.textContent = 25 + i; gsap.from(li, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: .45, ease: 'power3.out' });
-      gsap.fromTo(count, { scale: 1.12 }, { scale: 1, duration: .4, ease: 'back.out(3)' }); }, null, t);
-  });
-  press(tl, edit, 13);
-  tl.to(urls[0], { y: '-110%', duration: .5, ease: 'power3.inOut' }, 13.3)
-    .to(urls[1], { y: 0, duration: .5, ease: 'power3.inOut' }, 13.3)
-    .to({}, { duration: 2.3 }, 13.8);
-  steps.forEach((s, i) => s.querySelector('button').addEventListener('click', () => {
-    started = true; tl.pause(0); if (i) tl.seek('s' + i, false); tl.play();
-  }));
-  let started = false;
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!started) { started = true; tl.restart(); } else tl.play(); } else tl.pause(); }, { threshold: .35 }).observe(box);
+  const box = document.getElementById('steps'); if (!box) return;
+  const stepEls = box.querySelectorAll('.step');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger) { stepEls.forEach(s => s.classList.add('reached')); const f = document.getElementById('trackFill'); if (f) f.style.transform = 'none'; return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const mark = p => stepEls.forEach((s, i) => s.classList.toggle('reached', p >= i / 2 - .02));
+  if (innerWidth <= 620) {
+    const place = () => { const n = box.querySelectorAll('.num'), r = box.getBoundingClientRect(), a = n[0].getBoundingClientRect(), b = n[n.length - 1].getBoundingClientRect();
+      box.style.setProperty('--t0', (a.top - r.top + a.height / 2) + 'px'); box.style.setProperty('--th', (b.top - a.top) + 'px'); };
+    place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
+    gsap.to('#trackFill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: box, start: 'top 70%', end: 'bottom 55%', scrub: .6, onUpdate: self => mark(self.progress) } });
+  } else if (innerWidth > 860) {
+    gsap.to('#trackFill', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: box, start: 'top 75%', end: 'bottom 65%', scrub: .6, onUpdate: self => mark(self.progress) } });
+  } else stepEls.forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 80%', once: true, onEnter: () => s.classList.add('reached') }));
+  gsap.from(stepEls, { y: 18, opacity: 0, duration: .7, stagger: .1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: box, start: 'top 82%', once: true } });
 })();
 
 /* ===== dashboard preview: rises with the scroll, then stays live ===== */
@@ -1886,24 +1834,19 @@ if (hasGsap && !reduce) {
   new IntersectionObserver(([en]) => { if (!done) return; en.isIntersecting ? startLive() : stopLive(); }, { threshold: .15 }).observe(dash);
 })();
 
-/* ===== card finder ===== */
+/* ===== need picker: tabs scroll the card row on phones ===== */
 (function(){
-  const C = window.NG_CATALOG, rec = document.getElementById('rec'); if (!C || !rec) return;
-  const link = a => C.placed ? C.placed(a, 'home') : C.url(a);
-  const REC = {
-    rev: { n: 'Google Review Stand', w: "Sits on the counter where every customer pays, so you don't have to hand anything out.", a: C.AMAZON.stands.black[1], i: '/assets/t/stand-black-1-480.webp', p: '/products/google-review-stands-black/' },
-    soc: { n: 'Social Media Cards', w: 'Instagram, Facebook, TikTok and Snapchat. The set of 6 adds two Google review cards.', a: C.AMAZON.social[6], i: '/assets/t/social-6-480.webp', p: '/products/social-media-cards/?set=6' },
-    men: { n: 'Menu Cards, 3-pack', w: 'Glossy cards with a 3M adhesive back. Stick one on each table and change the menu anytime.', a: C.AMAZON.menu.black[3], i: '/assets/t/menu-black-3-480.webp', p: '/products/menu-cards-black/?pack=3' }
-  };
-  const set = k => { const r = REC[k];
-    document.getElementById('recImg').src = r.i; document.getElementById('recName').textContent = r.n;
-    document.getElementById('recWhy').textContent = r.w; document.getElementById('recBuy').href = link(r.a);
-    document.getElementById('recMore').href = r.p; };
-  set('rev');
-  document.querySelectorAll('[data-need]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-need]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    set(b.dataset.need); rec.classList.remove('swap'); void rec.offsetWidth; rec.classList.add('swap');
-  }));
+  const row = document.getElementById('tri'); if (!row) return;
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const cards = tabs.map(t => document.getElementById('tc-' + t.dataset.tab));
+  const sel = k => tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === k));
+  tabs.forEach((t, i) => t.addEventListener('click', () => { sel(t.dataset.tab); row.scrollTo({ left: cards[i].offsetLeft - row.offsetLeft - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+  let raf = 0;
+  row.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+    const mid = row.scrollLeft + row.clientWidth / 2; let best = 0, d = 1e9;
+    cards.forEach((c, i) => { const x = c.offsetLeft - row.offsetLeft + c.offsetWidth / 2, dd = Math.abs(x - mid); if (dd < d) { d = dd; best = i; } });
+    sel(tabs[best].dataset.tab);
+  }); }, { passive: true });
 })();
 
 /* ===== product bands: buy links and scroll motion ===== */
@@ -1919,10 +1862,7 @@ if (hasGsap && !reduce) {
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   bands.forEach(b => {
-    const after = b.querySelector('.ba-a'), before = b.querySelector('.ba-b');
-    gsap.fromTo(after, { y: 50 }, { y: -16, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
-    gsap.fromTo(before, { y: 20 }, { y: 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
-    gsap.from(b.querySelectorAll('.band-tag, .band-copy h2, .band-copy p, .band-row'), { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: b, start: 'top 78%', once: true } });
+    gsap.from(b.querySelectorAll('.band-copy h3, .band-copy > p, .band-row'), { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: b, start: 'top 78%', once: true } });
   });
 })();
 
