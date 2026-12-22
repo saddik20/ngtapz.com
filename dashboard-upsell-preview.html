@@ -3699,8 +3699,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // ===== Upsell: "Complete your setup" (mockup). Prices and Amazon links are placeholders. =====
   var NGR_SHOP = {
     stand:  { name: 'Google Review Stand', img: 'https://m.media-amazon.com/images/I/71p4TbQe1IL._AC_SL600_.jpg', link: '#AMAZON_ATTRIBUTION_LINK_REVIEW_STAND', price: '$XX', short: 'Sits on the counter or table and asks every guest for a review.' },
-    review: { name: 'Google Review Cards', img: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL600_.jpg', link: '#AMAZON_ATTRIBUTION_LINK_REVIEW_CARDS', price: '$XX', short: 'Hand one over with the bill. One tap opens your review page.' },
-    social: { name: 'Social Media Cards', img: 'https://m.media-amazon.com/images/I/81PdIi68nVL._SL600_.jpg', link: '#AMAZON_ATTRIBUTION_LINK_SOCIAL_CARDS', price: '$XX', short: 'Turn guests into Instagram, TikTok or Facebook followers.' },
+    review: { name: 'Google Review Cards', img: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL1500_.jpg', link: '#AMAZON_ATTRIBUTION_LINK_REVIEW_CARDS', price: '$XX', short: 'Hand one over with the bill. One tap opens your review page.' },
+    social: { name: 'Social Media Cards', img: 'https://m.media-amazon.com/images/I/81PdIi68nVL._SL1500_.jpg', link: '#AMAZON_ATTRIBUTION_LINK_SOCIAL_CARDS', price: '$XX', short: 'Turn guests into Instagram, TikTok or Facebook followers.' },
     menu:   { name: 'NFC Menu Cards', img: '/preview-assets/menu-card.jpg', link: '#AMAZON_ATTRIBUTION_LINK_MENU_CARDS', price: '$XX', short: 'Your menu on every table, opened with one tap.' }
   };
   var NGR_BULLETS = ['Tap or scan, no app needed', 'Ready in about 60 seconds', 'Change the link anytime from this dashboard'];
@@ -3760,7 +3760,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }).slice(0, 3);
     var mini = order.map(function (p) {
       var it = NGR_SHOP[p];
-      return '<a class="ngr-up-mini" href="' + it.link + '" target="_blank" rel="noopener"><img src="' + it.img + '" alt="" loading="lazy"><div><h4>' + esc(it.name) + '</h4><p>' + esc(it.short) + '</p><div class="ft"><b>from ' + it.price + '</b><span>See on Amazon \u2192</span></div></div></a>';
+      return '<a class="ngr-up-mini" href="' + it.link + '" target="_blank" rel="noopener"><img src="' + it.img + '" alt=""><div><h4>' + esc(it.name) + '</h4><p>' + esc(it.short) + '</p><div class="ft"><b>from ' + it.price + '</b><span>See on Amazon \u2192</span></div></div></a>';
     }).join('');
     box.innerHTML =
       '<div class="ngr-up-head"><div><h2>Complete your setup</h2><p>Picked for the cards you already use</p></div><span class="sp"></span><button type="button" class="ngr-up-hide" id="ngrUpHide">Hide</button></div>' +
