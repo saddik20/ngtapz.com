@@ -3724,7 +3724,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Reviews first (they bring new customers), then followers. Cards they already use go last.
     var order = ['stand', 'review', 'social'].sort(function (a, b) { return (has[a === 'social' ? 'social' : 'google'] ? 1 : 0) - (has[b === 'social' ? 'social' : 'google'] ? 1 : 0); });
     var deal = NGR_DEAL && NGR_DEAL.ends && new Date(NGR_DEAL.ends + 'T23:59:59') >= new Date() ? NGR_DEAL : null;
-    var because = 'Recommended for your setup';
     var html = order.map(function (k, i) {
       var p = NGR_SHOP[k], col = ngrUpColor[k] && p.v[ngrUpColor[k]] ? ngrUpColor[k] : 'black', v = p.v[col];
       var owned = has[k === 'social' ? 'social' : 'google'];
@@ -3738,7 +3737,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="cta">' + amzBtn(v.link, true) + '</div></div></div>';
     }).join('');
     box.innerHTML =
-      '<div class="ngr-up-head"><div><h2>Recommended for you</h2><p>' + because + '. Goes great with your NGTAPZ cards: every business needs reviews and followers.</p>' +
+      '<div class="ngr-up-head"><div><h2>Recommended for you</h2><p>Goes great with your NGTAPZ cards. Every business needs reviews and followers.</p>' +
             '</div><span class="sp"></span><button type="button" class="ngr-up-hide" id="ngrUpHide">Hide</button></div>' +
       '<div class="ngr-up-proof"><strong>3\u20135x</strong><span>more Google reviews for businesses we set up with a review stand, starting in the first week. Guests tap at the table or checkout instead of searching Google later.</span></div>' +
       '<div class="ngr-up-row">' + html + '</div>';
