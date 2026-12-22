@@ -804,6 +804,101 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .fd-row .btn{height:40px;padding:0 14px;font-size:.84rem}
 }
 @media (prefers-reduced-motion:reduce){.fd-rec.swap{animation:none}}
+
+/* ===== product bands: composed scenes ===== */
+.band{padding:10px 0}
+.band-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,64px);border-radius:36px;padding:clamp(28px,4vw,56px);overflow:hidden;position:relative;isolation:isolate}
+.band.flip .band-copy{order:2}
+.band-rev .band-in{--t1:#FFF7E3;--t2:#FFE7B3;--acc:#B86F00;--glow:rgba(255,196,64,.55)}
+.band-soc .band-in{--t1:#FFF0F6;--t2:#EFE1FF;--acc:#B0306A;--glow:rgba(225,48,108,.35)}
+.band-men .band-in{--t1:#ECF8F1;--t2:#D4F0E3;--acc:#1E7C3F;--glow:rgba(46,157,82,.4)}
+.band-in{background:linear-gradient(135deg,var(--t1),var(--t2))}
+.band-tag{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc,var(--ink-2));margin-bottom:14px}
+.band-tag .ico,.rs .band-tag .ico{--g1:#62DA8C;--g2:#1E7C3F;--gs:rgba(46,157,82,.55);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 6px 12px -6px var(--gs)}
+.band-tag .ico.i-gold{--g1:#FFD36E;--g2:#D38A06;--gs:rgba(227,160,30,.55)}
+.band-tag .ico.i-coral{--g1:#FF9A7A;--g2:#D9472A;--gs:rgba(230,90,60,.5)}
+.band-tag .ico svg{width:17px;height:17px}
+.band-copy p{margin:14px 0 24px;max-width:28em;color:#4A514C}
+.band-row{display:flex;flex-wrap:wrap;gap:10px}
+.band-row .btn{height:48px}
+.band-art{position:relative;height:420px}
+.band-glow{position:absolute;left:50%;top:48%;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);z-index:-1}
+.band-floor{position:absolute;left:12%;right:12%;bottom:34px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,24,20,.22),transparent)}
+.band-prod{position:absolute;left:14%;bottom:52px;height:330px;width:auto;max-width:56%;object-fit:contain;filter:drop-shadow(0 30px 34px rgba(16,24,20,.28));z-index:2;will-change:transform}
+.band-men .band-prod{height:270px;bottom:60px;left:8%}
+.band-phone{position:absolute;right:10%;top:22px;width:158px;height:322px;border-radius:28px;background:#0E1110;padding:6px;box-shadow:inset 0 0 0 1.5px #2b302d,0 34px 50px -24px rgba(16,24,20,.5);z-index:3;transform:rotate(5deg);will-change:transform}
+.band-scr{height:100%;border-radius:22px;overflow:hidden;background:#fff}
+.band-scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.band-rings{position:absolute;left:52%;top:38%;width:0;height:0;z-index:4}
+.band-rings i{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;border:2.5px solid var(--acc);opacity:0}
+.band.in .band-rings i{animation:bandRing 2.8s var(--ease-out) infinite}
+.band.in .band-rings i:nth-child(2){animation-delay:.35s}
+.band.in .band-rings i:nth-child(3){animation-delay:.7s}
+@keyframes bandRing{0%{transform:scale(.4);opacity:.85}70%,100%{transform:scale(1.9);opacity:0}}
+.band-chip{position:absolute;right:4%;bottom:44px;z-index:5;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 14px 9px 10px;font-size:.82rem;font-weight:700;color:var(--ink);box-shadow:0 14px 28px -14px rgba(16,24,20,.45)}
+.band-chip i{width:10px;height:10px;border-radius:50%;background:var(--green);animation:ndPulse 1.4s ease infinite}
+@media (max-width:860px){.band-in{grid-template-columns:1fr}.band.flip .band-copy{order:0}}
+@media (max-width:620px){
+  .band{padding:6px 0}
+  .band-in{border-radius:26px;padding:24px 18px 8px;gap:4px}
+  .band-copy p{margin:8px 0 16px;font-size:.94rem}
+  .band-row .btn{height:44px;padding:0 18px;font-size:.9rem}
+  .band-art{height:300px}
+  .band-glow{width:300px;height:300px;margin:-150px 0 0 -150px}
+  .band-prod{height:220px;bottom:36px;left:6%}
+  .band-men .band-prod{height:180px;bottom:44px;left:2%}
+  .band-phone{width:112px;height:228px;border-radius:22px;padding:5px;top:14px;right:6%}
+  .band-scr{border-radius:17px}
+  .band-floor{bottom:22px}
+  .band-chip{font-size:.72rem;bottom:20px;right:2%;padding:7px 11px 7px 8px}
+  .band-rings i{width:68px;height:68px;left:-34px;top:-34px}
+}
+@media (prefers-reduced-motion:reduce){.band-rings i,.band-chip i{animation:none!important}}
+
+/* ===== real results (placeholder numbers) ===== */
+.results{padding:10px 0}
+.rs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#fff;border-radius:36px;padding:clamp(28px,4vw,52px);box-shadow:0 1px 2px rgba(16,24,20,.05),0 40px 70px -46px rgba(16,24,20,.4)}
+.rs .band-tag{color:#B86F00}
+.rs-copy>p{margin:12px 0 20px}
+.rs-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rs-n{border-radius:20px;padding:16px 18px;background:#F4F6F3}
+.rs-n.now{background:linear-gradient(135deg,#EAF7EF,#D7F0E1)}
+.rs-n small{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.35}
+.rs-n b{display:block;font-family:var(--display);font-size:2.4rem;letter-spacing:-.03em;margin-top:6px}
+.rs-n b.ph{color:#B0B0B8;border:2px dashed #E0A400;border-radius:12px;padding:0 10px;display:inline-block}
+.rs-flag{margin-top:14px;font-size:.82rem;font-weight:600;color:#8A5A00;background:#FFF5D6;border-radius:12px;padding:8px 12px}
+.rs-ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rs-f{margin:0;border-radius:24px;padding:14px 14px 16px;position:relative}
+.rs-f.before{background:#F1F2F0}
+.rs-f.after{background:linear-gradient(135deg,#FFF7E3,#FFE7B3)}
+.rs-lab{position:absolute;left:14px;top:14px;z-index:3;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff;border-radius:999px;padding:4px 10px;color:var(--ink-2)}
+.rs-f.after .rs-lab{background:var(--ink);color:#fff}
+.rs-scene{position:relative;height:260px}
+.rs-phone{position:absolute;right:10%;top:26px;width:118px;height:224px;border-radius:22px;background:#0E1110;padding:5px;box-shadow:0 24px 40px -22px rgba(16,24,20,.5)}
+.before .rs-phone{left:50%;right:auto;margin-left:-59px;filter:saturate(.4)}
+.rs-scr{height:100%;border-radius:17px;overflow:hidden;background:#fff}
+.rs-scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rs-search{padding:24px 10px 10px;display:flex;flex-direction:column;gap:7px}
+.rs-sb{display:flex;align-items:center;gap:6px;font-size:.66rem;color:var(--ink-2);border:1px solid #E2E5E1;border-radius:999px;padding:6px 8px}
+.rs-sb svg{width:11px;height:11px}
+.rs-search i{height:16px;border-radius:5px;background:#EEF0ED}
+.rs-search i.s{width:70%}
+.rs-stand{position:absolute;left:6%;bottom:10px;height:170px;width:auto;filter:drop-shadow(0 20px 22px rgba(16,24,20,.3))}
+.rs-f figcaption{font-size:.86rem;line-height:1.45;color:#4A514C;margin-top:8px}
+@media (max-width:860px){.rs{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .rs{border-radius:26px;padding:22px 16px}
+  .rs-n{padding:12px 14px}
+  .rs-n b{font-size:1.9rem}
+  .rs-ba{gap:8px}
+  .rs-f{padding:10px 10px 12px;border-radius:18px}
+  .rs-scene{height:200px}
+  .rs-phone{width:90px;height:172px;border-radius:17px;padding:4px;top:30px}
+  .before .rs-phone{margin-left:-45px}
+  .rs-scr{border-radius:13px}
+  .rs-stand{height:118px}
+  .rs-f figcaption{font-size:.76rem}
+}
 /* ===== type scale: web standard, matches the dashboard ===== */
 h1,.hero-copy h1{font-size:clamp(1.875rem,1.1rem + 2.6vw,3rem);line-height:1.08;letter-spacing:-.03em}
 h2,.sec-head h2,.shop-head h2,#how h2,#dashboard h2,.places h2,.faq-grid h2{font-size:clamp(1.625rem,1.1rem + 1.5vw,2.25rem);line-height:1.12;letter-spacing:-.025em}
@@ -924,6 +1019,95 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       </div>
     </div>
   </div>
+</section>
+
+<!-- PRODUCT BANDS -->
+<section class="band band-rev" data-band="rev">
+  <div class="wrap"><div class="band-in">
+    <div class="band-copy">
+      <span class="band-tag"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>Google review stands</span>
+      <h2>Get more reviews<br>where customers pay.</h2>
+      <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
+      <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
+    </div>
+    <div class="band-art" aria-hidden="true">
+      <div class="band-glow"></div>
+      <div class="band-floor"></div>
+      <div class="band-rings"><i></i><i></i><i></i></div>
+      <img class="band-prod" src="/assets/stand-black.webp" width="607" height="900" alt="NGOODIEZ black Google review stand" loading="lazy" decoding="async">
+      <div class="band-phone"><div class="band-scr"><img src="/assets/screen-review.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <span class="band-chip"><i></i>Review form opens</span>
+    </div>
+  </div></div>
+</section>
+<section class="band band-soc flip" data-band="soc">
+  <div class="wrap"><div class="band-in">
+    <div class="band-copy">
+      <span class="band-tag"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/></svg></i>Social media cards</span>
+      <h2>Turn visits<br>into followers.</h2>
+      <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
+      <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
+    </div>
+    <div class="band-art" aria-hidden="true">
+      <div class="band-glow"></div>
+      <div class="band-floor"></div>
+      <div class="band-rings"><i></i><i></i><i></i></div>
+      <img class="band-prod" src="/assets/social-set.webp" width="590" height="900" alt="NGOODIEZ social media tap card set" loading="lazy" decoding="async">
+      <div class="band-phone"><div class="band-scr"><img src="/assets/screen-social.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <span class="band-chip"><i></i>Profile opens</span>
+    </div>
+  </div></div>
+</section>
+<section class="band band-men" data-band="men">
+  <div class="wrap"><div class="band-in">
+    <div class="band-copy">
+      <span class="band-tag"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg></i>Menu cards</span>
+      <h2>Your menu<br>on every table.</h2>
+      <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
+      <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
+    </div>
+    <div class="band-art" aria-hidden="true">
+      <div class="band-glow"></div>
+      <div class="band-floor"></div>
+      <div class="band-rings"><i></i><i></i><i></i></div>
+      <img class="band-prod" src="/assets/menu-black.webp" width="894" height="900" alt="NGOODIEZ black NFC menu card" loading="lazy" decoding="async">
+      <div class="band-phone"><div class="band-scr"><img src="/assets/screen-menu.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <span class="band-chip"><i></i>Menu opens</span>
+    </div>
+  </div></div>
+</section>
+
+<!-- REAL RESULTS (test copy: numbers are placeholders) -->
+<section class="results" id="results">
+  <div class="wrap"><div class="rs">
+    <div class="rs-copy">
+      <span class="band-tag"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i>Real results</span>
+      <h2>Real results from a real café.</h2>
+      <p>The same counter, before and after the review stand.</p>
+      <div class="rs-nums">
+        <div class="rs-n"><small>Google reviews before the stand</small><b class="ph">??</b></div>
+        <div class="rs-n now"><small>Google reviews now</small><b class="ph">??</b></div>
+      </div>
+      <p class="rs-flag">Test copy: waiting on the real review counts. Nothing goes live until they're in.</p>
+    </div>
+    <div class="rs-ba" aria-hidden="true">
+      <figure class="rs-f before">
+        <span class="rs-lab">Before</span>
+        <div class="rs-scene">
+          <div class="rs-phone"><div class="rs-scr rs-search"><div class="rs-sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>café near me</div><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div>
+        </div>
+        <figcaption>Customers had to search for you, then find the review button.</figcaption>
+      </figure>
+      <figure class="rs-f after">
+        <span class="rs-lab">After</span>
+        <div class="rs-scene">
+          <img class="rs-stand" src="/assets/r/stand-black-300.webp" width="300" height="445" alt="" loading="lazy" decoding="async">
+          <div class="rs-phone"><div class="rs-scr"><img src="/assets/screen-review.webp" alt="" loading="lazy" decoding="async"></div></div>
+        </div>
+        <figcaption>One tap on the stand opens the review form.</figcaption>
+      </figure>
+    </div>
+  </div></div>
 </section>
 
 <section class="shop" id="products">
@@ -1694,6 +1878,29 @@ if (hasGsap && !reduce) {
     document.querySelectorAll('[data-need]').forEach(x => x.setAttribute('aria-pressed', x === b));
     set(b.dataset.need); rec.classList.remove('swap'); void rec.offsetWidth; rec.classList.add('swap');
   }));
+})();
+
+/* ===== product bands: buy links and scroll motion ===== */
+(function(){
+  const C = window.NG_CATALOG, bands = document.querySelectorAll('[data-band]'); if (!bands.length) return;
+  const ASIN = C ? { rev: C.AMAZON.stands.black[1], soc: C.AMAZON.social[6], men: C.AMAZON.menu.black[3] } : {};
+  bands.forEach(b => { const a = b.querySelector('[data-bandbuy]'); if (C && a) a.href = C.placed ? C.placed(ASIN[b.dataset.band], 'home') : C.url(ASIN[b.dataset.band]); });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .25 });
+    bands.forEach(b => io.observe(b));
+  } else bands.forEach(b => b.classList.add('in'));
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  bands.forEach(b => {
+    const prod = b.querySelector('.band-prod'), ph = b.querySelector('.band-phone'), chip = b.querySelector('.band-chip');
+    gsap.fromTo(prod, { y: 60, rotate: -4 }, { y: -20, rotate: 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    gsap.fromTo(ph, { y: 90, rotate: 12 }, { y: -30, rotate: 4, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    gsap.from(b.querySelectorAll('.band-tag, .band-copy h2, .band-copy p, .band-row'), { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: b, start: 'top 78%', once: true } });
+    gsap.from(chip, { scale: .6, opacity: 0, duration: .6, ease: 'back.out(2.4)', delay: .5, scrollTrigger: { trigger: b, start: 'top 70%', once: true } });
+  });
+  const rs = document.querySelector('.rs');
+  if (rs) gsap.from(rs.querySelectorAll('.rs-f'), { y: 40, opacity: 0, duration: .9, stagger: .15, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: rs, start: 'top 75%', once: true } });
 })();
 </script>
 </body>
