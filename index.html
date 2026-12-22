@@ -1075,6 +1075,19 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
   .facts .ico svg{width:22px;height:22px}
 }
 .band-men .ba-b{filter:saturate(.85)}
+
+/* ===== one system: icon tiles, badge, radii ===== */
+.fd-chips .ico,.tri-tabs .ico{border-radius:10px}
+.rf-i{border-radius:9px;background:linear-gradient(150deg,#FFD36E,#D38A06);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 12px -6px rgba(227,160,30,.7)}
+.rf-i svg{width:18px;height:18px}
+.rf-i svg path:first-child{fill:currentColor;stroke:none}
+.rf{background:linear-gradient(180deg,#FFFCF4,#FFF5DF);border-color:#F1D38A;font-family:inherit}
+.rf b{font-weight:700}
+.proof-i svg,.tc-h .ico svg{width:18px;height:18px}
+.facts .ico svg{stroke-width:2}
+.gi svg{width:16px;height:16px}
+.prof-av svg{width:56%;height:56%}
+summary .pm svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -1152,10 +1165,10 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
 
     <div class="facts">
       <ul>
-        <li><span class="ico i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="13" height="15" rx="2.5"/><rect x="5.5" y="7.5" width="3" height="3" rx=".6"/><rect x="5.5" y="13.5" width="3" height="3" rx=".6"/><rect x="10" y="7.5" width="3" height="3" rx=".6"/><path d="M10.5 14h2v2.5"/><path d="M18 9.2a4 4 0 0 1 0 5.6"/><path d="M20.6 6.8a7.5 7.5 0 0 1 0 10.4"/></svg></span><div><strong>NFC chip and QR code</strong><span>Tap or scan, every card</span></div></li>
-        <li><span class="ico i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v6.5"/><path d="m9.4 11 2.6 2.6 2.6-2.6"/><path d="M10.5 18.5h3"/><path d="M3.5 3.5 20.5 20.5"/></svg></span><div><strong>No app to download</strong><span>Works on iPhone and Android</span></div></li>
-        <li><span class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15.5" rx="2.6"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/><path d="M2.5 2.5 21.5 21.5"/></svg></span><div><strong>No subscription</strong><span>Dashboard included</span></div></li>
-        <li><span class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.5 3.5v4h-4"/><path d="m9.5 15 .5-2.4 3.8-3.8a1.3 1.3 0 0 1 1.9 1.9l-3.8 3.8z"/></svg></span><div><strong>Change it anytime</strong><span>Same card, new page</span></div></li>
+        <li><span class="ico i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20a3 3 0 0 1 -3 -3v-11l5 5" /> <path d="M13 4a3 3 0 0 1 3 3v11l-5 -5" /> <path d="M4 7a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3l0 -10" /></svg></span><div><strong>NFC chip and QR code</strong><span>Tap or scan, every card</span></div></li>
+        <li><span class="ico i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 1.83 -1.19" /> <path d="M7 11l5 5l2 -2m2 -2l1 -1" /> <path d="M12 4v4m0 4v4" /> <path d="M3 3l18 18" /></svg></span><div><strong>No app to download</strong><span>Works on iPhone and Android</span></div></li>
+        <li><span class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18" /> <path d="M9 5h9a3 3 0 0 1 3 3v8a3 3 0 0 1 -.128 .87" /> <path d="M18.87 18.872a3 3 0 0 1 -.87 .128h-12a3 3 0 0 1 -3 -3v-8c0 -1.352 .894 -2.495 2.124 -2.87" /> <path d="M3 11l8 0" /> <path d="M15 11l6 0" /> <path d="M7 15l.01 0" /> <path d="M11 15l2 0" /></svg></span><div><strong>No subscription</strong><span>Dashboard included</span></div></li>
+        <li><span class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg></span><div><strong>Change it anytime</strong><span>Same card, new page</span></div></li>
       </ul>
     </div>
   </div>
@@ -1169,14 +1182,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <h2>What do you need most?</h2>
       <p>Pick one and see the difference.</p>
       <div class="fd-chips tri-tabs" role="tablist" aria-label="What do you need most?">
-        <button type="button" role="tab" data-tab="rev" aria-selected="true"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8A2.5 2.5 0 0 1 19 17.5h-8.5L6 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path fill="currentColor" stroke="none" d="m12 7.6 1.15 2.35 2.6.38-1.88 1.83.44 2.58L12 13.52l-2.31 1.22.44-2.58-1.88-1.83 2.6-.38z"/></svg></i>More reviews</button>
-        <button type="button" role="tab" data-tab="soc" aria-selected="false"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20a6.5 6.5 0 0 1 13 0"/><path d="M19 7.5v6M16 10.5h6"/></svg></i>More followers</button>
-        <button type="button" role="tab" data-tab="men" aria-selected="false"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h3.5"/><rect x="13.5" y="15" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/></svg></i>A menu on every table</button>
+        <button type="button" role="tab" data-tab="rev" aria-selected="true"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8" /> <path d="M8 13h4.5" /> <path d="M10.325 19.605l-2.325 1.395v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5" /> <path d="M17.8 20.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /></svg></i>More reviews</button>
+        <button type="button" role="tab" data-tab="soc" aria-selected="false"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M16 19h6" /> <path d="M19 16v6" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4" /></svg></i>More followers</button>
+        <button type="button" role="tab" data-tab="men" aria-selected="false"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></svg></i>A menu on every table</button>
       </div>
     </div>
     <div class="tri" id="tri">
     <article class="tc band band-rev" data-band="rev" id="tc-rev" role="tabpanel" aria-label="More reviews">
-      <div class="tc-h"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8A2.5 2.5 0 0 1 19 17.5h-8.5L6 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path fill="currentColor" stroke="none" d="m12 7.6 1.15 2.35 2.6.38-1.88 1.83.44 2.58L12 13.52l-2.31 1.22.44-2.58-1.88-1.83 2.6-.38z"/></svg></i><span>More reviews</span></div>
+      <div class="tc-h"><i class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8" /> <path d="M8 13h4.5" /> <path d="M10.325 19.605l-2.325 1.395v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5" /> <path d="M17.8 20.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /></svg></i><span>More reviews</span></div>
       <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
         <div class="ba-stage"><div class="lst"><b>Maple &amp; Bean Café</b><div class="lst-r"><em>4.6</em><span class="lst-st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span></div><small><span>40</span> reviews</small></div></div>
@@ -1190,29 +1203,29 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
         <h3>Get more reviews where customers pay.</h3>
         <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
         <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
-        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
       </div>
     </article>
     <article class="tc band band-soc" data-band="soc" id="tc-soc" role="tabpanel" aria-label="More followers">
-      <div class="tc-h"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20a6.5 6.5 0 0 1 13 0"/><path d="M19 7.5v6M16 10.5h6"/></svg></i><span>More followers</span></div>
+      <div class="tc-h"><i class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M16 19h6" /> <path d="M19 16v6" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4" /></svg></i><span>More followers</span></div>
       <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
-        <div class="ba-stage"><div class="prof"><i class="prof-av"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.6.8-.6 1.7 0 2.5M12.5 3.5c-.6.8-.6 1.7 0 2.5"/></svg></span></i><b>@mapleandbean</b><div class="prof-n"><span>312</span><small>followers</small></div><span class="prof-btn">Follow</span></div></div>
+        <div class="ba-stage"><div class="prof"><i class="prof-av"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1" /> <path d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /> <path d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /> <path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5" /> <path d="M16.746 16.726a3 3 0 1 0 .252 -5.555" /></svg></span></i><b>@mapleandbean</b><div class="prof-n"><span>312</span><small>followers</small></div><span class="prof-btn">Follow</span></div></div>
         <figcaption>Your profile is hard to find in a busy room.</figcaption></figure>
       <figure class="ba-p ba-a"><span class="ba-lab">After</span>
         <div class="ba-stage"><div class="band-rings"><i></i><i></i><i></i></div><img class="band-prod" src="/assets/social-set.webp" width="590" height="900" alt="" loading="lazy" decoding="async">
-        <div class="prof live"><i class="prof-av"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.6.8-.6 1.7 0 2.5M12.5 3.5c-.6.8-.6 1.7 0 2.5"/></svg></span></i><b>@mapleandbean</b><div class="prof-n"><span class="ba-count" data-from="312" data-to="2400">2,400</span><small>followers</small></div><span class="prof-btn on">Following</span><i class="ba-new">+1 follower</i></div></div>
+        <div class="prof live"><i class="prof-av"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1" /> <path d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /> <path d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /> <path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5" /> <path d="M16.746 16.726a3 3 0 1 0 .252 -5.555" /></svg></span></i><b>@mapleandbean</b><div class="prof-n"><span class="ba-count" data-from="312" data-to="2400">2,400</span><small>followers</small></div><span class="prof-btn on">Following</span><i class="ba-new">+1 follower</i></div></div>
         <figcaption>One tap on the card opens your profile, ready to follow.</figcaption></figure>
     </div>
       <div class="band-copy">
         <h3>Turn visits into followers.</h3>
         <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
         <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
-        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
       </div>
     </article>
     <article class="tc band band-men" data-band="men" id="tc-men" role="tabpanel" aria-label="A menu on every table">
-      <div class="tc-h"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h3.5"/><rect x="13.5" y="15" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/></svg></i><span>A menu on every table</span></div>
+      <div class="tc-h"><i class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></svg></i><span>A menu on every table</span></div>
       <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
         <div class="ba-stage ba-photo"><img src="/assets/home/ba-menu-before.webp" width="520" height="500" alt="" loading="lazy" decoding="async"></div>
@@ -1225,7 +1238,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
         <h3>Your menu on every table.</h3>
         <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
         <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
-        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+        <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
       </div>
     </article>
     </div>
@@ -1236,14 +1249,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
   <div class="wrap">
     <div class="shop-head">
       <h2>Shop the cards</h2>
-      <div class="proof"><i class="proof-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></i><p><b><span class="proof-x">3–5x</span> more Google reviews</b><small>Seen by businesses using our stand, from week one.</small></p></div>
+      <div class="proof"><i class="proof-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" /></svg></i><p><b><span class="proof-x">3–5x</span> more Google reviews</b><small>Seen by businesses using our stand, from week one.</small></p></div>
     </div>
     <div class="shop-grid">
       <article class="tile" id="menu-black" data-product="menu" data-finish="black">
         <a class="tile-media" href="/products/menu-cards-black/" data-page aria-label="Black Menu Cards, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/menu-black-3-800.webp" srcset="/assets/t/menu-black-3-300.webp 300w, /assets/t/menu-black-3-480.webp 480w, /assets/t/menu-black-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
-          <h3><a href="/products/menu-cards-black/" data-page>Black Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/menu-cards-black/" data-page>Black Menu Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
           <div class="opts">
             <div class="seg" data-opt="pack" role="group" aria-label="Pack size">
@@ -1253,7 +1266,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1261,7 +1274,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
         <a class="tile-media" href="/products/menu-cards-white/" data-page aria-label="White Menu Cards, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/menu-white-3-800.webp" srcset="/assets/t/menu-white-3-300.webp 300w, /assets/t/menu-white-3-480.webp 480w, /assets/t/menu-white-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
-          <h3><a href="/products/menu-cards-white/" data-page>White Menu Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/menu-cards-white/" data-page>White Menu Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Peel and stick on any table. Edit the menu anytime.</p>
           <div class="opts">
             <div class="seg" data-opt="pack" role="group" aria-label="Pack size">
@@ -1271,14 +1284,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="google-black" data-product="google" data-finish="black">
         <a class="tile-media" href="/products/google-review-cards-black/" data-page aria-label="Black Google Review Cards, see details"><img data-img src="/assets/t/google-black-2-800.webp" srcset="/assets/t/google-black-2-300.webp 300w, /assets/t/google-black-2-480.webp 480w, /assets/t/google-black-2-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black and gold Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/google-review-cards-black/" data-page>Black Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/google-review-cards-black/" data-page>Black Google Review Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Opens your Google review form.</p>
           <div class="opts">
             <div class="seg" data-opt="pack" role="group" aria-label="Pack size">
@@ -1288,14 +1301,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="google-white" data-product="google" data-finish="white">
         <a class="tile-media" href="/products/google-review-cards-white/" data-page aria-label="White Google Review Cards, see details"><img data-img src="/assets/t/google-white-2-800.webp" srcset="/assets/t/google-white-2-300.webp 300w, /assets/t/google-white-2-480.webp 480w, /assets/t/google-white-2-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white Google review tap cards" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/google-review-cards-white/" data-page>White Google Review Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/google-review-cards-white/" data-page>White Google Review Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Opens your Google review form.</p>
           <div class="opts">
             <div class="seg" data-opt="pack" role="group" aria-label="Pack size">
@@ -1305,14 +1318,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="stands-black" data-product="stands" data-finish="black">
         <a class="tile-media" href="/products/google-review-stands-black/" data-page aria-label="Black Google Review Stands, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/stand-black-1-800.webp" srcset="/assets/t/stand-black-1-300.webp 300w, /assets/t/stand-black-1-480.webp 480w, /assets/t/stand-black-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black Google review stand" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/google-review-stands-black/" data-page>Black Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/google-review-stands-black/" data-page>Black Google Review Stands<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
           <div class="opts">
             <div class="seg" data-opt="pack" role="group" aria-label="Pack size">
@@ -1321,14 +1334,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="stands-white" data-product="stands" data-finish="white">
         <a class="tile-media" href="/products/google-review-stands-white/" data-page aria-label="White Google Review Stands, see details"><img data-img src="/assets/t/stand-white-1-800.webp" srcset="/assets/t/stand-white-1-300.webp 300w, /assets/t/stand-white-1-480.webp 480w, /assets/t/stand-white-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white Google review stand" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/google-review-stands-white/" data-page>White Google Review Stands<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/google-review-stands-white/" data-page>White Google Review Stands<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
           <div class="opts">
             <div class="seg" data-opt="pack" role="group" aria-label="Pack size">
@@ -1337,14 +1350,14 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="social" data-product="social">
         <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
-          <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></h3>
+          <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
           <div class="opts">
             <div class="seg" data-opt="set" role="group" aria-label="Set">
@@ -1353,7 +1366,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
             </div>
           </div>
           <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
-          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.3 7.8 10.6 4.5-1.3 7.8-5.6 7.8-10.6V5.4z"/><path d="m8.4 12.1 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
+          <p class="rf"><i class="rf-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" /></svg></i><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
@@ -1387,9 +1400,9 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       </div>
       <div class="dash-more">
         <ul class="dash-points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><strong>No subscription</strong><span>No monthly fee, no scan limit.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Every card in one place</strong><span>Review, social and menu cards side by side.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Change a page in seconds</strong><span>Press Edit on any card and pick a new link.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><strong>No subscription</strong><span>No monthly fee, no scan limit.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><strong>Every card in one place</strong><span>Review, social and menu cards side by side.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><strong>Change a page in seconds</strong><span>Press Edit on any card and pick a new link.</span></div></li>
         </ul>
         <a class="btn btn-ink" href="/dashboard.html">Open your dashboard</a>
       </div>
@@ -1411,10 +1424,10 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
         </div>
         <div class="dash-body">
           <div class="nd-stats">
-            <div class="nd-stat"><span class="nd-l"><i class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></i>Total scans</span><b data-count="798">798</b></div>
-            <div class="nd-stat"><span class="nd-l"><i class="nd-ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/></svg></i>Cards</span><b data-count="6">6</b></div>
-            <div class="nd-stat"><span class="nd-l"><i class="nd-ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></i>Scans per card</span><b data-count="133">133</b></div>
-            <div class="nd-stat"><span class="nd-l"><i class="nd-ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></i>Top country</span><b class="nd-c">United States</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" /> <path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" /> <path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" /> <path d="M4 20h14" /></svg></i>Total scans</span><b data-count="798">798</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001" /> <path d="M15 4h1a1 1 0 0 1 1 1v3.5" /> <path d="M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374" /></svg></i>Cards</span><b data-count="6">6</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /> <path d="M7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M12 15a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M10.16 10.62l2.34 2.88" /> <path d="M15.088 13.328l2.837 -4.586" /></svg></i>Scans per card</span><b data-count="133">133</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.5 3a17 17 0 0 1 0 18" /></svg></i>Top country</span><b class="nd-c">United States</b></div>
           </div>
           <div class="d-row nd-row">
             <div class="d-card">
@@ -1436,7 +1449,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
           </div>
           <div class="d-card nd-feed">
             <div class="d-card-h"><strong>Recent activity</strong></div>
-            <ul id="ndFeed"><li><span class="gi gi-review"><svg viewBox="0 0 24 24" fill="#F5B301"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span><span><b>Check presenter</b><small>iPhone · Seattle, US</small></span><em>2m ago</em></li><li><span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></span><span><b>Instagram</b><small>iPhone · Austin, US</small></span><em>5m ago</em></li><li><span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h3.5"/><rect x="13.5" y="15" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/></svg></span><span><b>Table 4</b><small>Android · Toronto, CA</small></span><em>9m ago</em></li></ul>
+            <ul id="ndFeed"><li><span class="gi gi-review"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" /></svg></span><span><b>Check presenter</b><small>iPhone · Seattle, US</small></span><em>2m ago</em></li><li><span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg></span><span><b>Instagram</b><small>iPhone · Austin, US</small></span><em>5m ago</em></li><li><span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></svg></span><span><b>Table 4</b><small>Android · Toronto, CA</small></span><em>9m ago</em></li></ul>
           </div>
         </div>
       </div>
@@ -1466,12 +1479,12 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
       <p>Something else? Email <a href="mailto:support@ngoodiez.com">support@ngoodiez.com</a> and we'll get back to you.</p>
     </aside>
     <div class="faq-list">
-      <details><summary>Do my customers need an app?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No. iPhone and most Android phones read the NFC chip with a tap. Any phone camera can scan the QR code on the card.</p></div></details>
-      <details><summary>What if a phone doesn't react to the tap?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Every card also has a QR code, so customers can scan it with the camera instead. On iPhone, tap near the top of the phone.</p></div></details>
-      <details><summary>I bought cards on Amazon. How do I start?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Tap or scan the card with your phone and follow the setup page, or open <a href="/activation.html">Activate a card</a> and enter the code printed on the card.</p></div></details>
-      <details><summary>Is there a monthly fee or a scan limit?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No. The dashboard comes with your cards, with no subscription and no limit on taps or scans.</p></div></details>
-      <details><summary>Can I change where a card goes?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. Log in to your dashboard and pick a new page. The same card opens it from then on, so there are no new cards to buy.</p></div></details>
-      <details><summary>Who is NGTAPZ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>NGTAPZ is the setup and dashboard service for NGOODIEZ cards and stands, run by NGOODIEZ LLC.</p></div></details>
+      <details><summary>Do my customers need an app?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg></span></summary><div class="ans"><p>No. iPhone and most Android phones read the NFC chip with a tap. Any phone camera can scan the QR code on the card.</p></div></details>
+      <details><summary>What if a phone doesn't react to the tap?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg></span></summary><div class="ans"><p>Every card also has a QR code, so customers can scan it with the camera instead. On iPhone, tap near the top of the phone.</p></div></details>
+      <details><summary>I bought cards on Amazon. How do I start?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg></span></summary><div class="ans"><p>Tap or scan the card with your phone and follow the setup page, or open <a href="/activation.html">Activate a card</a> and enter the code printed on the card.</p></div></details>
+      <details><summary>Is there a monthly fee or a scan limit?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg></span></summary><div class="ans"><p>No. The dashboard comes with your cards, with no subscription and no limit on taps or scans.</p></div></details>
+      <details><summary>Can I change where a card goes?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg></span></summary><div class="ans"><p>Yes. Log in to your dashboard and pick a new page. The same card opens it from then on, so there are no new cards to buy.</p></div></details>
+      <details><summary>Who is NGTAPZ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg></span></summary><div class="ans"><p>NGTAPZ is the setup and dashboard service for NGOODIEZ cards and stands, run by NGOODIEZ LLC.</p></div></details>
     </div>
   </div>
 </section>
@@ -1808,9 +1821,9 @@ if (hasGsap && !reduce) {
   const total = counts.find(c => c.closest('.nd-stat') && /Total/.test(c.closest('.nd-stat').textContent));
   const hero = counts.find(c => c.closest('.nd-hl'));
   const fmt = n => Math.round(n).toLocaleString('en-US');
-  const ICON = { review: '<span class="gi gi-review"><svg viewBox="0 0 24 24" fill="#F5B301"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg></span>',
-    social: '<span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></span>',
-    menu: '<span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h3.5"/><rect x="13.5" y="15" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/></svg></span>' };
+  const ICON = { review: '<span class="gi gi-review"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" /></svg></span>',
+    social: '<span class="gi gi-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg></span>',
+    menu: '<span class="gi gi-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></svg></span>' };
   const EVENTS = [['review','Front counter','iPhone · Chicago, US'],['social','Instagram','Android · Austin, US'],['menu','Table 4','iPhone · Toronto, CA'],['review','Check presenter','iPhone · Miami, US'],['social','TikTok','Android · Denver, US'],['review','Front counter','Android · Chicago, US']];
   const row = (e, when) => { const li = document.createElement('li'); li.innerHTML = ICON[e[0]] + '<span><b>' + e[1] + '</b><small>' + e[2] + '</small></span><em>' + when + '</em>'; return li; };
   function setP(p){
