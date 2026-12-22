@@ -3790,7 +3790,7 @@ document.addEventListener('DOMContentLoaded', function() {
               black: { img: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSTBN3FM?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' },
               white: { img: 'https://m.media-amazon.com/images/I/71FFlgM5dFL._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSSV88GJ' } } },
     social: { name: 'Social Media Cards', line: 'Turn guests into followers, on the spot.', tag: 'Get more followers', wide: 1, v: {
-              black: { img: '/preview-assets/social-cards-v2.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
+              black: { img: '/preview-assets/social-cards-v3.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
     menu:   { name: 'NFC Menu Cards', v: { black: { img: '/preview-assets/menu-card.jpg', link: 'https://www.amazon.com/dp/B0HS8QJDP1?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } }
   };
   ['stand', 'review', 'social', 'menu'].forEach(function (k) { NGR_SHOP[k].link = NGR_SHOP[k].v.black.link; NGR_SHOP[k].thumb = NGR_SHOP[k].v.black.img; });
@@ -3826,7 +3826,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var html = order.map(function (k, i) {
       var p = NGR_SHOP[k];
       var owned = has[k === 'social' ? 'social' : 'google'];
-      var tag = owned ? '<span class="tag soft">Get more</span>' : (i === 0 ? '<span class="tag">' + esc(p.tag) + '</span>' : '<span class="tag soft">' + esc(p.tag) + '</span>');
+      var tag = i === 0 ? '<span class="tag">' + esc(p.tag) + '</span>' : '<span class="tag soft">' + esc(p.tag) + '</span>';
       var cols = p.v.white ? ['black', 'white'] : ['black'];
       var im = cols.map(function (c) { return '<img src="' + p.v[c].img + '" alt="' + esc(p.name) + (cols.length > 1 ? ', ' + c : '') + '" loading="lazy">'; }).join('');
       var dl = deal && deal.on && deal.on.indexOf(k) > -1 ? '<span class="ngr-up-deal">' + esc(deal.text) + '</span>' : '';
