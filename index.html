@@ -1088,6 +1088,7 @@ h3{font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);letter-spacing:-.015em}
 .gi svg{width:16px;height:16px}
 .prof-av svg{width:56%;height:56%}
 summary .pm svg{width:16px;height:16px}
+.hero-copy{z-index:8}
 </style>
 </head>
 <body>
@@ -1686,7 +1687,8 @@ function tapTarget() {
   return { x: phone.offsetLeft + phone.offsetWidth * 0.06, y: phone.offsetTop + phone.offsetHeight * 0.16 };
 }
 function deltaTo(card, t) {
-  return { x: t.x - (card.offsetLeft + card.offsetWidth / 2), y: t.y - (card.offsetTop + card.offsetHeight / 2) };
+  const ty = Math.max(t.y, card.offsetHeight / 2 + 6); // keep the whole card inside the stage so it never reaches the headline
+  return { x: t.x - (card.offsetLeft + card.offsetWidth / 2), y: ty - (card.offsetTop + card.offsetHeight / 2) };
 }
 
 function staticScene(name) {
