@@ -555,6 +555,170 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   .steps{gap:20px}
   .faq-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(64px,6vw,120px)}
 }
+/* ===== Homepage refresh (Dec 22, test copy) ===== */
+/* hero headline */
+.hero-copy{position:relative;z-index:6;text-align:center;padding:44px 20px 0}
+.hero-copy h1{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:17em;margin:0 auto}
+.hero-copy p{margin:14px auto 0;color:var(--ink-2);font-size:1.08rem;max-width:34em}
+.hero-copy+.stage{height:600px}
+.hero-copy+.stage .phone{top:22px}
+@media (max-width:860px){.br-d{display:none}}
+@media (max-width:620px){
+  .hero-copy{padding:22px 16px 0}
+  .hero-copy h1{font-size:1.85rem;line-height:1.08}
+  .hero-copy p{font-size:.95rem;margin-top:8px}
+}
+/* feature strip: four 3D icon tiles */
+.facts{border-top:0;padding:0 24px 28px}
+.facts ul{gap:14px}
+.facts li{background:rgba(255,255,255,.82);border-radius:20px;padding:18px 18px;gap:14px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(16,24,20,.06),0 14px 28px -18px rgba(16,24,20,.3)}
+.facts li+li{border-left:0}
+.facts .ico{--g1:#62DA8C;--g2:#1E7C3F;--gs:rgba(46,157,82,.55);width:48px;height:48px;border-radius:15px;background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.18),0 10px 18px -8px var(--gs)}
+.facts .ico::after{content:'';position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));border-radius:15px 15px 40% 40%}
+.facts .ico svg{width:24px;height:24px;color:#fff;position:relative;z-index:1;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.2))}
+.facts .ico.i-blue{--g1:#6FB2FF;--g2:#1C5FC2;--gs:rgba(37,125,224,.55)}
+.facts .ico.i-gold{--g1:#FFD36E;--g2:#D38A06;--gs:rgba(227,160,30,.55)}
+.facts .ico.i-coral{--g1:#FF9A7A;--g2:#D9472A;--gs:rgba(230,90,60,.5)}
+.facts strong{font-size:1.02rem}
+.facts span{font-size:.86rem}
+@media (max-width:860px){.facts li:nth-child(n+3){border-top:0}}
+@media (max-width:620px){
+  .facts{padding:0 10px 14px}
+  .facts ul{gap:8px}
+  .facts li{flex-direction:column;align-items:flex-start;padding:14px;gap:10px;border-radius:16px}
+  .facts .ico{width:40px;height:40px;border-radius:12px}
+  .facts .ico svg{width:20px;height:20px}
+  .facts strong{font-size:.92rem}
+  .facts span{display:block;font-size:.76rem;margin-top:2px}
+}
+/* proof line under Shop the cards */
+.shop-head{align-items:center}
+.proof{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#EAF7EF,#F6FBF8);border:1px solid #CFEBD9;border-radius:16px;padding:12px 18px;margin:0;max-width:none!important}
+.proof b{font-family:var(--display);font-size:1.35rem;color:#1E7C3F;white-space:nowrap;letter-spacing:-.02em}
+.proof span{font-size:.92rem;color:#3E5146}
+@media (max-width:620px){.proof{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px}.proof b{font-size:1.15rem}.proof span{font-size:.82rem}}
+/* how it works: animated scenes */
+.step .num{margin-bottom:18px}
+.sv{position:relative;height:150px;border-radius:20px;background:linear-gradient(180deg,#fff,#F7F8F6);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(16,24,20,.06),0 12px 26px -16px rgba(16,24,20,.3);margin-bottom:22px;overflow:hidden}
+.sv b,.sv small,.sv em{font-style:normal}
+/* 1: phone meets card */
+.sv-card{position:absolute;left:22%;top:50%;width:92px;height:58px;margin:-29px 0 0 -46px;border-radius:10px;background:linear-gradient(150deg,#2B332E,#0F1512);color:#62DA8C;display:grid;place-items:center;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transform:rotate(-8deg)}
+.sv-card i{position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 50%)}
+.sv-card svg{width:26px;height:26px}
+.sv-ring{position:absolute;left:22%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid #2E9D52;opacity:0}
+.sv-phone{position:absolute;left:62%;top:14px;width:70px;height:124px;border-radius:16px;background:#0d0f0e;padding:4px;box-shadow:0 14px 24px -12px rgba(0,0,0,.5)}
+.sv-scr{height:100%;border-radius:12px;background:#fff;padding:14px 7px 6px;display:flex;flex-direction:column;gap:5px}
+.sv-scr b{font-size:.5rem;font-weight:800;color:#151716;line-height:1.1}
+.sv-scr i{height:7px;border-radius:3px;background:#EEF1ED}
+.sv-scr i.s{width:60%}
+.sv-scr em{margin-top:auto;font-size:.48rem;font-weight:700;color:#fff;background:#2E9D52;border-radius:6px;text-align:center;padding:4px 0}
+.sv-tap .sv-scr>*{opacity:0}
+.play .sv-phone{animation:svTap 3.6s var(--ease-in-out) infinite}
+.play .sv-ring{animation:svRing 3.6s ease-out infinite}
+.play .sv-ring.r2{animation-delay:.25s}
+.play .sv-tap .sv-scr>*{animation:svShow 3.6s ease infinite}
+@keyframes svTap{0%,12%{transform:translateX(0) rotate(0)}35%,55%{transform:translateX(-54%) rotate(-6deg)}80%,100%{transform:translateX(0) rotate(0)}}
+@keyframes svRing{0%,30%{opacity:0;transform:scale(.6)}38%{opacity:.9}62%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes svShow{0%,45%{opacity:0}55%,92%{opacity:1}100%{opacity:0}}
+/* 2: search and pick */
+.sv-pick{padding:16px 16px 0;display:flex;flex-direction:column;gap:8px}
+.sv-search{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid #2E9D52;box-shadow:0 0 0 4px rgba(46,157,82,.12);font-size:.8rem;font-weight:600;color:#151716}
+.sv-search svg{width:15px;height:15px;color:#5E6560;flex:none}
+.sv-type{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid #2E9D52;width:14ch;max-width:14ch}
+.sv-res{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #E6E9E5;font-size:.74rem}
+.sv-res b{display:block;font-size:.76rem;color:#151716}
+.sv-res small{color:#8A918C;font-size:.66rem}
+.sv-g{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid #E6E9E5;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#4285F4;flex:none}
+.sv-g.ig{background:linear-gradient(135deg,#FEDA75,#D62976 55%,#4F5BD5);border:0}
+.sv-ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#2E9D52;color:#fff;display:grid;place-items:center}
+.sv-ok svg{width:12px;height:12px}
+.sv-res.r2{opacity:.55}
+.play .sv-type{animation:svType 4.2s steps(14) infinite,svCaret .7s step-end infinite}
+.play .sv-pick .sv-res:not(.r2){animation:svPick 4.2s ease infinite}
+.play .sv-ok{animation:svOk 4.2s ease infinite}
+@keyframes svType{0%{width:0}35%,100%{width:14ch}}
+@keyframes svCaret{50%{border-color:transparent}}
+@keyframes svPick{0%,38%{border-color:#E6E9E5;box-shadow:none;transform:none}48%,92%{border-color:#2E9D52;box-shadow:0 8px 18px -10px rgba(46,157,82,.6);transform:translateY(-1px)}100%{border-color:#E6E9E5}}
+@keyframes svOk{0%,45%{transform:scale(0)}52%,92%{transform:scale(1)}100%{transform:scale(0)}}
+/* 3: live, counter and link change */
+.sv-live{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.sv-stat,.sv-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E6E9E5}
+.sv-stat small,.sv-link small{font-size:.66rem;color:#8A918C;width:64px;flex:none}
+.sv-roll{height:26px;overflow:hidden;display:block}
+.sv-roll b{display:block;height:26px;line-height:26px;font-size:1.25rem;font-weight:800;color:#151716;font-variant-numeric:tabular-nums}
+.sv-stat em{margin-left:auto;font-size:.62rem;font-weight:700;color:#1E7C3F;background:#E3F3E8;border-radius:999px;padding:3px 8px;display:flex;align-items:center;gap:5px}
+.sv-stat em::before{content:'';width:6px;height:6px;border-radius:50%;background:#2E9D52}
+.sv-flip{height:18px;overflow:hidden;display:block;flex:1;min-width:0}
+.sv-flip b{display:block;height:18px;line-height:18px;font-size:.74rem;font-weight:700;color:#151716;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-flip b+b{color:#1E7C3F}
+.sv-edit{font-style:normal;font-size:.64rem;font-weight:700;border:1px solid #E3E6E2;border-radius:8px;padding:3px 8px;color:#151716;flex:none}
+.play .sv-roll b{animation:svRoll 6s steps(1) infinite}
+.play .sv-flip b{animation:svFlip 6s var(--ease-in-out) infinite}
+.play .sv-edit{animation:svEdit 6s ease infinite}
+@keyframes svRoll{0%{transform:translateY(0)}25%{transform:translateY(-26px)}50%{transform:translateY(-52px)}75%,100%{transform:translateY(-78px)}}
+@keyframes svFlip{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+@keyframes svEdit{0%,30%{background:#fff;color:#151716}36%,44%{background:#151716;color:#fff}50%,100%{background:#fff;color:#151716}}
+.play .sv-stat em::before{animation:svDot 1.2s ease infinite}
+@keyframes svDot{50%{opacity:.25}}
+@media (max-width:620px){
+  .sv{height:118px;margin:8px 0 12px;border-radius:16px}
+  .sv-phone{top:8px;width:58px;height:102px}
+  .sv-pick{padding:10px 12px 0;gap:6px}
+  .sv-pick .sv-res.r2{display:none}
+  .sv-live{padding:10px 12px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sv *,.sv *::before{animation:none!important}
+  .sv-tap .sv-scr>*{opacity:1}
+  .sv-type{border-right:0}
+  .sv-roll b:last-child,.sv-flip b:last-child{position:relative}
+  .sv-roll b:not(:last-child),.sv-flip b:not(:last-child){display:none}
+}
+/* dashboard preview: same look as the live dashboard */
+.dash.nd{background:#F4F6F3;border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 50px 90px -40px rgba(16,24,20,.4)}
+.nd-top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid #E6E9E5}
+.nd-logo{display:flex;align-items:center;gap:8px;font:800 .95rem var(--body);letter-spacing:.02em}
+.nd-logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(150deg,#62DA8C,#1E7C3F);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 12px -6px rgba(46,157,82,.8)}
+.nd-logo svg{width:16px;height:16px}
+.nd-sp{flex:1}
+.nd-add{font-size:.72rem;font-weight:700;color:#fff;background:linear-gradient(180deg,#3DB466,#23843F);border-radius:999px;padding:6px 12px;box-shadow:0 6px 12px -6px rgba(46,157,82,.8)}
+.nd-av{width:26px;height:26px;border-radius:50%;background:#E3F3E8;color:#1E7C3F;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.nd-hero{padding:16px 18px 6px;background:radial-gradient(600px 220px at 88% -20%,rgba(46,157,82,.18),transparent 60%),linear-gradient(180deg,#F5FBF7,#EAF3ED);border-bottom:1px solid #E1EAE4}
+.nd-hh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.nd-hl b{display:block;font:800 1.35rem/1.1 var(--body);letter-spacing:-.02em;color:#151716}
+.nd-hl small{font-size:.72rem;color:#5E6560}
+.nd-hl em{font-style:normal;font-weight:700;color:#1E7C3F;background:#D7F0E0;border-radius:999px;padding:1px 7px;margin-right:4px}
+.nd .d-period{background:#fff;box-shadow:inset 0 0 0 1px #E1EAE4}
+.nd .d-period button[aria-pressed="true"]{background:#151716;color:#fff}
+.nd .chart{height:96px;margin-top:6px}
+.nd .dash-body{padding:14px;gap:10px}
+.nd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nd-stat,.nd .d-card{background:linear-gradient(180deg,#fff,#F9FAF8);border:0;border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(16,24,20,.06),0 10px 22px -14px rgba(16,24,20,.3)}
+.nd-stat{padding:10px 12px}
+.nd-l{display:flex;align-items:center;gap:7px;font-size:.66rem;font-weight:600;color:#5E6560;white-space:nowrap}
+.nd-ic{--g1:#62DA8C;--g2:#1E7C3F;--gs:rgba(46,157,82,.55);width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 6px 12px -6px var(--gs)}
+.nd-ic svg{width:14px;height:14px}
+.nd-ic.b{--g1:#6FB2FF;--g2:#1C5FC2;--gs:rgba(37,125,224,.55)}
+.nd-ic.g{--g1:#FFD36E;--g2:#D38A06;--gs:rgba(227,160,30,.55)}
+.nd-ic.c{--g1:#FF9A7A;--g2:#D9472A;--gs:rgba(230,90,60,.5)}
+.nd-stat>b{display:block;font:800 1.55rem/1.15 var(--body);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.nd-stat>b.nd-c{font-size:1rem;margin-top:10px}
+.nd .d-card{padding:12px 14px}
+.nd .bars li i::after{background:linear-gradient(90deg,#1E7C3F,#62DA8C)}
+.nd .donut svg{width:78px;height:78px}
+@media (max-width:620px){
+  .nd-top{padding:8px 10px}.nd-add{display:none}
+  .nd-hero{padding:10px 10px 2px}
+  .nd-hl b{font-size:1rem}
+  .nd .d-period button{padding:3px 7px;font-size:.6rem}
+  .nd .chart{height:70px}
+  .nd .dash-body{padding:8px;gap:8px}
+  .nd-stats{grid-template-columns:1fr 1fr;gap:6px}
+  .nd-stat{padding:8px 10px}
+  .nd-stat>b{font-size:1.2rem}
+  .nd .donut svg{width:56px;height:56px}
+}
+
 </style>
 </head>
 <body>
@@ -590,9 +754,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <section class="hero">
   <div class="hero-panel" id="heroPanel" data-scene="review">
     <div class="glow g-review"></div><div class="glow g-social"></div><div class="glow g-menu"></div>
-    <h1 class="sr">NFC and QR tap cards for Google reviews, social media and menus</h1>
-
     <div class="hero-top">
+    <div class="hero-copy"><h1>Tap cards for Google reviews,<br class="br-d"> social media and menus</h1><p>Tap or scan with iPhone or Android. No app, no subscription.</p></div>
     <div class="stage" id="stage" aria-label="Animation: a card taps a phone and the phone opens a page">
       <div class="phone" id="phone">
         <div class="screen">
@@ -633,10 +796,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 
     <div class="facts">
       <ul>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M12 5a10 10 0 0 1 0 14"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><div><strong>NFC chip and QR code</strong><span>Tap or scan, every card</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><strong>No app to download</strong><span>Works on iPhone and Android</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><strong>No subscription</strong><span>Dashboard included</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span><div><strong>Change it anytime</strong><span>Same card, new page</span></div></li>
+        <li><span class="ico i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.5 10a3 3 0 0 1 0 4M11.5 8.5a5.5 5.5 0 0 1 0 7"/><path d="M15 9.5h3v3h-3zM15 14.5h1"/></svg></span><div><strong>NFC chip and QR code</strong><span>Tap or scan, every card</span></div></li>
+        <li><span class="ico i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 18.5h3"/><path d="m9.5 10.5 2 2 3.5-3.5"/></svg></span><div><strong>No app to download</strong><span>Works on iPhone and Android</span></div></li>
+        <li><span class="ico i-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 15 3-3 2.5 2.5L17 10"/></svg></span><div><strong>No subscription</strong><span>Dashboard included</span></div></li>
+        <li><span class="ico i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span><div><strong>Change it anytime</strong><span>Same card, new page</span></div></li>
       </ul>
     </div>
   </div>
@@ -647,6 +810,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
   <div class="wrap">
     <div class="shop-head">
       <h2>Shop the cards</h2>
+      <p class="proof"><b>3–5x more Google reviews</b><span>Seen by businesses using our stand, from week one.</span></p>
     </div>
     <div class="shop-grid">
       <article class="tile" id="menu-black" data-product="menu" data-finish="black">
@@ -772,9 +936,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
     </div>
     <div class="steps" id="steps">
       <div class="track"><i id="trackFill"></i></div>
-      <div class="step"><div class="num">1</div><h3>Tap or scan your card</h3><p>Your phone opens the setup page. Nothing to download.</p></div>
-      <div class="step"><div class="num">2</div><h3>Choose the page</h3><p>Search your business for a review card, or add your profile or menu.</p></div>
-      <div class="step"><div class="num">3</div><h3>It's live</h3><p>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</p></div>
+      <div class="step"><div class="num">1</div><div class="sv sv-tap" aria-hidden="true"><div class="sv-card"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/></svg></div><span class="sv-ring"></span><span class="sv-ring r2"></span><div class="sv-phone"><div class="sv-scr"><b>Set up your card</b><i></i><i class="s"></i><em>Activate</em></div></div></div><h3>Tap or scan your card</h3><p>Your phone opens the setup page. Nothing to download.</p></div>
+      <div class="step"><div class="num">2</div><div class="sv sv-pick" aria-hidden="true"><div class="sv-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sv-type">Sunrise Bakery</span></div><div class="sv-res"><span class="sv-g">G</span><div><b>Sunrise Bakery</b><small>Google review page</small></div><span class="sv-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="sv-res r2"><span class="sv-g ig"></span><div><b>Instagram profile</b><small>Social card</small></div></div></div><h3>Choose the page</h3><p>Search your business for a review card, or add your profile or menu.</p></div>
+      <div class="step"><div class="num">3</div><div class="sv sv-live" aria-hidden="true"><div class="sv-stat"><small>Scans today</small><span class="sv-roll"><b>24</b><b>25</b><b>26</b><b>27</b></span><em>Live</em></div><div class="sv-link"><small>Card opens</small><span class="sv-flip"><b>sunrisebakery.com/menu</b><b>sunrisebakery.com/holiday-menu</b></span><i class="sv-edit">Edit</i></div></div><h3>It's live</h3><p>Every tap and scan shows up in your dashboard. Moved or rebranded? Point the same card somewhere new.</p></div>
     </div>
   </div>
 </section>
@@ -795,39 +959,34 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
         </ul>
         <a class="btn btn-ink" href="/dashboard.html">Open your dashboard</a>
       </div>
-      <div class="dash" id="dash" aria-label="Example of the NGTAPZ dashboard">
-        <div class="win-bar"><i></i><i></i><i></i></div>
+      <div class="dash nd" id="dash" aria-label="Example of the NGTAPZ dashboard">
+        <div class="nd-top"><span class="nd-logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M9 9a4 4 0 0 1 0 6M12.5 7a7 7 0 0 1 0 10"/><circle cx="5.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></i>NGTAPZ</span><span class="nd-sp"></span><span class="nd-add">+ Add cards</span><span class="nd-av">S</span></div>
+        <div class="nd-hero">
+          <div class="nd-hh">
+            <div class="nd-hl"><b><span data-count="312">312</span> scans in the last 30 days</b><small><em>▲ 9%</em> vs the 30 days before</small></div>
+            <div class="d-period" role="group" aria-label="Period"><button type="button" data-p="1">1 day</button><button type="button" data-p="7">7 days</button><button type="button" data-p="30" aria-pressed="true">30 days</button></div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2E9D52" stop-opacity=".28"/><stop offset="1" stop-color="#2E9D52" stop-opacity="0"/></linearGradient></defs>
+              <path id="areaP" fill="url(#g)" d="M0 130 C40 122 60 118 90 108 S150 112 180 92 S240 84 270 66 S330 52 360 34 L400 22 L400 150 L0 150 Z"/>
+              <path class="lineP" id="lineP" d="M0 130 C40 122 60 118 90 108 S150 112 180 92 S240 84 270 66 S330 52 360 34 L400 22"/>
+            </svg>
+          </div>
+        </div>
         <div class="dash-body">
-          <div class="d-head">
-            <div><strong>Analytics</strong><small>Track your card performance</small></div>
-            <span class="who"><b>S</b>sunrise@bakery.com</span>
+          <div class="nd-stats">
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></i>Total scans</span><b data-count="798">798</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/></svg></i>Cards</span><b data-count="6">6</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></i>Scans per card</span><b data-count="133">133</b></div>
+            <div class="nd-stat"><span class="nd-l"><i class="nd-ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></i>Top country</span><b class="nd-c">United States</b></div>
           </div>
-          <div class="d-stats">
-            <div class="d-stat"><span>Total cards</span><b data-count="6">6</b></div>
-            <div class="d-stat"><span>Total scans</span><b data-count="798">798</b></div>
-            <div class="d-stat"><span>Scans per card</span><b data-count="133">133</b></div>
-            <div class="d-stat"><span>Top country</span><b>US</b></div>
-          </div>
-          <div class="d-card">
-            <div class="d-card-h"><strong>Scans over time</strong>
-              <div class="d-period" role="group" aria-label="Period">
-                <button type="button" data-p="1">1 Day</button><button type="button" data-p="7">7 Days</button><button type="button" data-p="30" aria-pressed="true">30 Days</button><button type="button" data-p="c">Custom</button>
-              </div>
-            </div>
-            <div class="chart">
-              <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2E9D52" stop-opacity=".2"/><stop offset="1" stop-color="#2E9D52" stop-opacity="0"/></linearGradient></defs>
-                <path id="areaP" fill="url(#g)" d="M0 130 C40 122 60 118 90 108 S150 112 180 92 S240 84 270 66 S330 52 360 34 L400 22 L400 150 L0 150 Z"/>
-                <path class="lineP" id="lineP" d="M0 130 C40 122 60 118 90 108 S150 112 180 92 S240 84 270 66 S330 52 360 34 L400 22"/>
-              </svg>
-            </div>
-          </div>
-          <div class="d-row">
+          <div class="d-row nd-row">
             <div class="d-card">
               <div class="d-card-h"><strong>Devices</strong></div>
               <div class="donut">
-                <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#E8E8ED" stroke-width="6"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="#1D1D1F" stroke-width="6" stroke-dasharray="64 36" stroke-dashoffset="25"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="#2E9D52" stroke-width="6" stroke-dasharray="36 64" stroke-dashoffset="61"/></svg>
-                <ul><li><i style="background:#1D1D1F"></i>iPhone<b>64%</b></li><li><i style="background:#2E9D52"></i>Android<b>36%</b></li></ul>
+                <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#E8ECE9" stroke-width="6"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="#2F7FE0" stroke-width="6" stroke-dasharray="64 36" stroke-linecap="round"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="#E8643F" stroke-width="6" stroke-dasharray="34 66" stroke-dashoffset="-65" stroke-linecap="round"/><text x="21" y="22" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 21 21)" font-size="8" font-weight="800" fill="#151716">798</text></svg>
+                <ul><li><i style="background:#2F7FE0"></i>iPhone<b>64%</b></li><li><i style="background:#E8643F"></i>Android<b>36%</b></li></ul>
               </div>
             </div>
             <div class="d-card">
@@ -942,6 +1101,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:.9rem}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="/assets/catalog.js?v=7"></script>
+<script>(function(){var els=document.querySelectorAll('.sv');if(!els.length)return;
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('play')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('play',en.isIntersecting)})},{threshold:.3});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 <script>
 /* ---------- Amazon links and images live in /assets/catalog.js ---------- */
 const CAT = window.NG_CATALOG;
