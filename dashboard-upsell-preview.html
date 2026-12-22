@@ -1607,10 +1607,18 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6E2;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(16,24,20,.5);position:relative}
 .ngr-up-card .im{position:relative;height:250px;background:#fff;border-bottom:1px solid #EEF0ED}
 .ngr-up-card .im img{width:100%;height:100%;object-fit:contain;padding:40px 12px 10px}
-.ngr-up-card.wide .im img{padding:38px 4px 4px}
+.ngr-up-card.wide .im img{padding:30px 0 0;object-fit:contain;transform:scale(1.32);transform-origin:center 58%}
+.ngr-up-card .im{overflow:hidden}
+.ngr-up-card .im.duo{display:flex;align-items:center}
+.ngr-up-card .im.duo img{width:50%;padding:38px 4px 8px}
+.ngr-up-card .im.duo.review img{object-fit:cover;object-position:22% 50%;padding:40px 10px 8px}
+.ngr-up-colors{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#5E6560}
+.ngr-up-colors .dot{width:14px;height:14px;border-radius:50%;border:1px solid #9AA09A;display:inline-block}
+.ngr-up-colors .dot.black{background:#151716}.ngr-up-colors .dot.white{background:#fff;margin-right:2px}
 .ngr-up-card .tag{position:absolute;top:12px;left:12px;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#151716;color:#fff}
 .ngr-up-card .tag.soft{background:#EEF7F1;color:#237A40}
 .ngr-up-card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ngr-more{font-size:14px!important;padding:7px 14px!important}
 .ngr-up-card b{font:800 18px/1.25 'Plus Jakarta Sans',sans-serif;color:#151716}
 .ngr-up-card p{margin:0;font-size:14px;line-height:1.45;color:#5E6560}
 .ngr-up-card p.soft{font-size:13px;color:#237A40;font-weight:600}
@@ -3759,7 +3767,6 @@ document.addEventListener('DOMContentLoaded', function() {
     for (var i = 0; i < 30; i++) { var d = new Date(); d.setDate(d.getDate() - i); t += by[dkey(d)] || 0; }
     return t;
   }
-  var ngrUpColor = {};
   function upsell() {
     var box = $('ngrUpsell'), cards = window.ngtCards || [];
     if (!box) return;
@@ -3776,35 +3783,40 @@ document.addEventListener('DOMContentLoaded', function() {
     var order = ['stand', 'review', 'social'].sort(function (a, b) { return (has[a === 'social' ? 'social' : 'google'] ? 1 : 0) - (has[b === 'social' ? 'social' : 'google'] ? 1 : 0); });
     var deal = NGR_DEAL && NGR_DEAL.ends && new Date(NGR_DEAL.ends + 'T23:59:59') >= new Date() ? NGR_DEAL : null;
     var html = order.map(function (k, i) {
-      var p = NGR_SHOP[k], col = ngrUpColor[k] && p.v[ngrUpColor[k]] ? ngrUpColor[k] : 'black', v = p.v[col];
+      var p = NGR_SHOP[k];
       var owned = has[k === 'social' ? 'social' : 'google'];
       var tag = owned ? '<span class="tag soft">Get more</span>' : (i === 0 ? '<span class="tag">' + esc(p.tag) + '</span>' : '<span class="tag soft">' + esc(p.tag) + '</span>');
-      var sw = p.v.white ? '<div class="ngr-up-sw" role="group" aria-label="Color">' + ['black', 'white'].map(function (c) {
-        return '<button type="button" data-k="' + k + '" data-c="' + c + '" class="' + (c === col ? 'on' : '') + '"><i style="background:' + (c === 'black' ? '#151716' : '#fff') + '"></i>' + (c === 'black' ? 'Black' : 'White') + '</button>';
-      }).join('') + '</div>' : '';
+      var cols = p.v.white ? ['black', 'white'] : ['black'];
+      var im = cols.map(function (c) { return '<img src="' + p.v[c].img + '" alt="' + esc(p.name) + (cols.length > 1 ? ', ' + c : '') + '" loading="lazy">'; }).join('');
       var dl = deal && deal.on && deal.on.indexOf(k) > -1 ? '<span class="ngr-up-deal">' + esc(deal.text) + '</span>' : '';
-      return '<div class="ngr-up-card' + (p.wide ? ' wide' : '') + '"><div class="im">' + tag + '<img src="' + v.img + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
-        '<div class="tx"><b>' + esc(p.name) + '</b><p>' + esc(p.line) + '</p>' + (p.soft ? '<p class="soft">' + esc(p.soft) + '</p>' : '') + sw + dl +
-        '<div class="cta">' + amzBtn(v.link, true) + '</div></div></div>';
+      // One Amazon listing holds every color, so one button per product
+      var cta = '<div class="cta">' + amzBtn(p.link, true) + '</div>';
+      return '<div class="ngr-up-card' + (p.wide ? ' wide' : '') + '"><div class="im' + (cols.length > 1 ? ' duo ' + k : '') + '">' + tag + im + '</div>' +
+        '<div class="tx"><b>' + esc(p.name) + '</b><p>' + esc(p.line) + '</p>' + (cols.length > 1 ? '<span class="ngr-up-colors"><i class="dot black"></i><i class="dot white"></i>Black or white</span>' : '') + dl + cta + '</div></div>';
     }).join('');
     box.innerHTML =
-      '<div class="ngr-up-head"><div><h2>Recommended for you</h2><p>Turn today\'s guests into reviews and followers.</p>' +
+      '<div class="ngr-up-head"><div><h2>Recommended for you</h2>' +
             '</div><span class="sp"></span><button type="button" class="ngr-up-hide" id="ngrUpHide">Hide</button></div>' +
       '<div class="ngr-up-proof"><strong>3\u20135x more Google reviews</strong><span>Seen by businesses we set up, from week one.</span></div>' +
       '<div class="ngr-up-row">' + html + '</div>';
     $('ngrUpHide').onclick = function () { store('ngr_upsell_hidden', 1); upsell(); };
-    box.querySelectorAll('.ngr-up-sw button').forEach(function (b) { b.onclick = function () { ngrUpColor[b.getAttribute('data-k')] = b.getAttribute('data-c'); upsell(); }; });
   }
   // "Reorder on Amazon" on the busiest card of each type
+  // On the busiest card of each type: push what they don't have yet (reviews first, then followers), else a reorder link
   function reorderLinks() {
-    var cards = window.ngtCards || [], best = {};
-    cards.forEach(function (c) { if (!c.destinationUrl) return; var k = kindOf(c), n = scans30(c); if (n >= 10 && (!best[k] || n > best[k].n)) best[k] = { id: c.cardId, n: n }; });
-    var map = { menu: 'menu', google: 'review', social: 'social' };
+    var cards = window.ngtCards || [], best = {}, has = { menu: 0, google: 0, social: 0 };
+    cards.forEach(function (c) { if (!c.destinationUrl) return; var k = kindOf(c), n = scans30(c); has[k]++; if (n >= 10 && (!best[k] || n > best[k].n)) best[k] = { id: c.cardId, n: n }; });
+    var deal = NGR_DEAL && NGR_DEAL.ends && new Date(NGR_DEAL.ends + 'T23:59:59') >= new Date() ? NGR_DEAL : null;
     Object.keys(best).forEach(function (k) {
       var it = document.querySelector('.ngr-main .card-list-item[data-card="' + best[k].id + '"]');
       if (!it || it.querySelector('.ngr-more')) return;
-      var a = document.createElement('a'); a.className = 'ngr-more'; a.href = NGR_SHOP[map[k]].link; a.target = '_blank'; a.rel = 'noopener sponsored';
-      a.innerHTML = 'Your busiest card \u00b7 Get more on <img src="' + AMZ_LOGO + '" alt="Amazon">';
+      var key, text;
+      if (!has.google) { key = 'stand'; text = 'Turn these scans into Google reviews'; }
+      else if (!has.social) { key = 'social'; text = 'Turn these guests into followers'; }
+      else { key = { menu: 'menu', google: 'review', social: 'social' }[k]; text = 'Your busiest card. Reorder'; }
+      var off = deal && deal.on && deal.on.indexOf(key) > -1 ? ' \u00b7 5% off' : '';
+      var a = document.createElement('a'); a.className = 'ngr-more'; a.href = NGR_SHOP[key].link; a.target = '_blank'; a.rel = 'noopener sponsored';
+      a.innerHTML = esc(text) + off + ' \u2192';
       var acts = it.querySelector('.card-list-actions'); if (acts) it.insertBefore(a, acts); else it.appendChild(a);
     });
   }
