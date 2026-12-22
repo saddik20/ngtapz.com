@@ -1519,6 +1519,22 @@ body.ngt-selecting .ngr-main .card-list-item.ngt-picked{border-color:#2E9D52!imp
   .ngr-main .activity-list:not(.ngr-all) .activity-item:nth-child(n+7){display:none!important}
   .ngr-showall.ngr-need{display:block}
 }
+/* Phone only (Dec 22): Recent activity shows the last 3, Show more opens the last 10 */
+@media (max-width:640px){
+  .ngr-main .activity-list:not(.ngr-all) .activity-item:nth-child(n+4){display:none!important}
+  .ngr-main .activity-list.ngr-all .activity-item:nth-child(n+11){display:none!important}
+}
+/* Phone only (Dec 22): Devices and Locations share one box with a two-way switch. Desktop unchanged. */
+.ngr-dl-tabs{display:none}
+@media (max-width:640px){
+  .ngr-dl-tabs{display:flex;gap:4px;padding:4px;margin:0 0 10px;border-radius:12px;background:#EEF1ED}
+  .ngr-dl-tabs button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font:700 16px 'Plus Jakarta Sans',sans-serif;color:#5B635E;cursor:pointer}
+  .ngr-row3:not(.ngr-show-loc) .ngr-devcard .ngr-dl-tabs button[data-dl="dev"],
+  .ngr-row3.ngr-show-loc .ngr-loccard .ngr-dl-tabs button[data-dl="loc"]{background:#fff;color:#151716;box-shadow:0 1px 3px rgba(16,24,20,.14)}
+  .ngr-devcard h2,.ngr-loccard h2{display:none}
+  .ngr-row3:not(.ngr-show-loc) .ngr-loccard{display:none}
+  .ngr-row3.ngr-show-loc .ngr-devcard{display:none}
+}
 html.ngr-signed{overscroll-behavior-y:contain}
 html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);z-index:9500;transform:translate(-50%,-80px);background:#151716;color:#fff;border-radius:999px;padding:9px 16px;font:700 14px 'Plus Jakarta Sans',sans-serif;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);pointer-events:none;transition:transform .15s,opacity .15s;opacity:0;display:flex;align-items:center;gap:8px}
@@ -1803,11 +1819,13 @@ html.ngr-signed body{overscroll-behavior-y:contain}
       </div>
 
       <div class="ngr-row3">
-        <div class="chart-card ngr-pan">
+        <div class="chart-card ngr-pan ngr-devcard">
+          <div class="ngr-dl-tabs" role="tablist" aria-label="Devices or locations"><button type="button" role="tab" data-dl="dev">Devices</button><button type="button" role="tab" data-dl="loc">Locations</button></div>
           <h2>Devices</h2><p class="ngr-p">What people scanned with</p>
           <div class="chart-container ngr-donut"><canvas id="devicesChart"></canvas></div>
         </div>
-        <div class="chart-card ngr-pan">
+        <div class="chart-card ngr-pan ngr-loccard">
+          <div class="ngr-dl-tabs" role="tablist" aria-label="Devices or locations"><button type="button" role="tab" data-dl="dev">Devices</button><button type="button" role="tab" data-dl="loc">Locations</button></div>
           <h2>Locations</h2><p class="ngr-p">Where scans came from</p>
           <div class="chart-container ngr-bars"><canvas id="locationsChart"></canvas></div>
         </div>
@@ -3907,12 +3925,27 @@ document.addEventListener('DOMContentLoaded', function() {
     list.parentNode.insertBefore(more, list.nextSibling);
     var sync = function () {
       var n = list.querySelectorAll('.activity-item').length;
-      more.classList.toggle('ngr-need', n > 6);
+      var phone = window.matchMedia('(max-width:640px)').matches;
+      more.classList.toggle('ngr-need', n > 3);
       more.classList.toggle('ngr-need8', n > 8);
-      more.textContent = list.classList.contains('ngr-all') ? 'Show less' : 'Show all ' + n + ' scans';
+      more.textContent = list.classList.contains('ngr-all') ? 'Show less' : (phone ? 'Show last ' + Math.min(n, 10) + ' scans' : 'Show all ' + n + ' scans');
     };
     more.addEventListener('click', function () { list.classList.toggle('ngr-all'); sync(); });
     new MutationObserver(sync).observe(list, { childList: true });
+    var pmq = window.matchMedia('(max-width:640px)');
+    if (pmq.addEventListener) pmq.addEventListener('change', sync); else if (pmq.addListener) pmq.addListener(sync);
+  }
+
+  // Phone only: Devices / Locations switch in one box
+  var row3 = document.querySelector('.ngr-row3');
+  if (row3) {
+    row3.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.ngr-dl-tabs button');
+      if (!b) return;
+      row3.classList.toggle('ngr-show-loc', b.getAttribute('data-dl') === 'loc');
+      var c = document.getElementById(b.getAttribute('data-dl') === 'loc' ? 'locationsChart' : 'devicesChart');
+      try { var ch = c && window.Chart && Chart.getChart && Chart.getChart(c); if (ch) setTimeout(function () { ch.resize(); }, 0); } catch (err) {}
+    });
   }
 
   // Pull to refresh (phone, signed in, top of the page)
