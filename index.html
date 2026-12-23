@@ -1071,7 +1071,7 @@ summary .pm svg{width:16px;height:16px}
 
 /* ===== bento finder ===== */
 .bento-sec{padding:clamp(28px,4vw,56px) 0 8px}
-.bento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pick main main" "pick sm1 sm2";gap:14px}
+.bento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pick main main";gap:14px}
 .bn-pick{grid-area:pick;border-radius:28px;padding:clamp(22px,2.4vw,32px);background:linear-gradient(160deg,#ECF8F1 0%,#D6F0E2 100%);display:flex;flex-direction:column}
 .bn-pick h2{font-size:clamp(1.625rem,1.1rem + 1.5vw,2.25rem);line-height:1.1;letter-spacing:-.025em}
 .bento em{font-style:normal;color:#1E7C3F}
@@ -1122,7 +1122,7 @@ summary .pm svg{width:16px;height:16px}
 .bn-sm:hover .bn-go{transform:translateX(4px)}
 .bn-sm img{position:absolute;right:-6%;bottom:-14%;height:92%;width:auto;z-index:1;filter:drop-shadow(0 18px 22px rgba(16,24,20,.28));transform:rotate(-8deg);transition:transform .4s var(--ease-out)}
 .bn-sm:hover img{transform:rotate(-4deg) translateY(-4px)}
-@media (max-width:980px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"pick pick" "main main" "sm1 sm2"}}
+@media (max-width:980px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"pick pick" "main main"}}
 @media (max-width:620px){
   .bento-sec{padding:24px 0 4px}
   .bento{gap:10px}
@@ -1147,6 +1147,43 @@ summary .pm svg{width:16px;height:16px}
 .proof small,.shop-head .proof small{color:#3E5146}
 .bs-tag{color:#fff;background:#1E7C3F;box-shadow:0 6px 12px -6px rgba(30,124,63,.6)}
 
+.bs-tag.tp{color:#1E7C3F;background:#EAF6EE;box-shadow:inset 0 0 0 1px #BFE3CB}
+/* best seller and customer favorite, above Shop the cards */
+.spot-sec{padding:14px 0 0}
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.spot-t{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center;gap:16px;border-radius:28px;background:linear-gradient(160deg,#F5F7F4,#EBEFEA);padding:28px 24px 28px 32px;min-height:236px;color:var(--ink);text-decoration:none;transition:box-shadow .25s var(--ease-out)}
+.spot-t:hover{box-shadow:0 18px 40px -24px rgba(16,24,20,.35)}
+.spot-k{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.03em;color:#fff;background:#1E7C3F;border-radius:999px;padding:5px 11px}
+.spot-copy h3{font-size:clamp(1.25rem,1.05rem + .7vw,1.6rem);line-height:1.15;margin:12px 0 6px}
+.spot-copy p{font-size:.92rem;line-height:1.5;color:#4A514C;margin:0 0 18px;max-width:30ch}
+.spot-go{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:.86rem;font-weight:600}
+.spot-go svg{width:16px;height:16px;transition:transform .2s var(--ease-out)}
+.spot-t:hover .spot-go svg{transform:translateX(3px)}
+.spot-img{position:relative;display:grid;place-items:center;height:100%;min-height:180px}
+.spot-img::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.7) 45%,rgba(255,255,255,0) 72%)}
+.spot-img img{position:relative;max-height:190px;max-width:100%;width:auto;height:auto;filter:drop-shadow(0 18px 20px rgba(16,24,20,.26));transition:transform .4s var(--ease-out)}
+.spot-t:hover .spot-img img{transform:translateY(-5px)}
+@media (max-width:860px){.spot{grid-template-columns:1fr}}
+@media (max-width:620px){.spot-sec{padding:10px 0 0}.spot{gap:10px}.spot-t{border-radius:22px;padding:18px 12px 18px 18px;min-height:0;grid-template-columns:minmax(0,1fr) 38%;gap:10px}.spot-copy p{font-size:.86rem;margin-bottom:14px}.spot-img{min-height:130px}.spot-img img{max-height:130px}.spot-go{height:36px;padding:0 14px;font-size:.8rem}}
+/* Buy on Amazon: the button with the Amazon logo, as on the dashboard */
+.btn-amz{background:#FFD814;border:1px solid #FCD200;color:#0F1111;font-weight:700;gap:7px;box-shadow:0 2px 5px rgba(213,217,217,.3)}
+.btn-amz:hover{background:#F7CA00}
+.btn-amz img{height:20px;width:auto;margin-top:6px}
+.tile .btn-amz img,.bn-panel .btn-amz img{height:17px;margin-top:5px}
+@media (max-width:620px){.tile .btn-amz img{height:15px;margin-top:4px}}
+
+
+/* hero card switcher: one segmented control with a sliding highlight */
+.scene-tabs{display:flex;width:max-content;max-width:calc(100% - 32px);margin:-8px auto 0;padding:5px;gap:2px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(16,24,20,.08);box-shadow:0 10px 30px -18px rgba(16,24,20,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.scene-tabs .st-ind{position:absolute;top:5px;left:0;height:calc(100% - 10px);width:0;border-radius:999px;background:var(--ink);box-shadow:0 6px 14px -8px rgba(16,24,20,.7);transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1);z-index:0}
+.scene-tabs button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink-2);font-size:.9rem;font-weight:600;border-radius:999px;transition:color .3s ease}
+.scene-tabs button svg{width:18px;height:18px;flex:none}
+.scene-tabs button:hover{color:var(--ink);border-color:transparent}
+.scene-tabs button[aria-pressed="true"]{color:#fff;background:transparent;border-color:transparent}
+.scene-tabs:not(.st-ready) button[aria-pressed="true"]{background:var(--ink)}
+@media (max-width:620px){.scene-tabs{margin-top:18px;padding:4px}.scene-tabs .st-ind{top:4px;height:calc(100% - 8px)}.scene-tabs button{height:40px;padding:0 12px;gap:6px;font-size:.8rem}.scene-tabs button svg{width:16px;height:16px}}
+@media (max-width:380px){.scene-tabs button svg{display:none}}
+@media (prefers-reduced-motion:reduce){.scene-tabs .st-ind{transition:none}}
 /* ===== followers scene: a real-looking Instagram profile ===== */
 .ig-stage{background:#fff}
 .ig{position:absolute;inset:6px;display:flex;flex-direction:column;gap:6px;font-size:.62rem;color:#262626}
@@ -1244,9 +1281,10 @@ summary .pm svg{width:16px;height:16px}
     </div>
 
     <div class="scene-tabs" role="group" aria-label="Choose a card">
-      <button type="button" data-go="review" aria-pressed="true">Google reviews</button>
-      <button type="button" data-go="social" aria-pressed="false">Social</button>
-      <button type="button" data-go="menu" aria-pressed="false">Menus</button>
+      <span class="st-ind" aria-hidden="true"></span>
+      <button type="button" data-go="review" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" /></svg><span>Google reviews</span></button>
+      <button type="button" data-go="social" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg><span>Social media</span></button>
+      <button type="button" data-go="menu" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></svg><span>Menus</span></button>
     </div>
 
     <div class="hero-cta">
@@ -1275,7 +1313,7 @@ summary .pm svg{width:16px;height:16px}
     <div class="bento">
       <div class="bn-pick">
         <h2>What do you <em>need</em> most?</h2>
-        <p>Pick one and we'll show you where to start.</p>
+        <p>Pick your goal. We'll match you with the right card.</p>
         <div class="bn-rows" role="group" aria-label="What do you need most?">
           <button type="button" class="bn-row" data-pick="rev" aria-pressed="true"><img src="/assets/r/stand-black-200.webp" alt="" width="200" height="300" loading="lazy" decoding="async"><span class="bn-rt"><b>More reviews</b><span class="bn-pills"><span class="bp">Review stand</span></span></span></button>
           <button type="button" class="bn-row" data-pick="soc" aria-pressed="false"><img src="/assets/r/card-instagram-200.webp" alt="" width="200" height="300" loading="lazy" decoding="async"><span class="bn-rt"><b>More followers</b><span class="bn-pills"><span class="bp">Social cards</span></span></span></button>
@@ -1296,7 +1334,7 @@ summary .pm svg{width:16px;height:16px}
           <div class="band-copy">
             <h3>Get more reviews where customers pay.</h3>
             <p>Put the stand by the register. Customers tap it or scan it, and your Google review form opens. No app needed.</p>
-            <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
+            <div class="band-row"><a class="btn btn-amz" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
             <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
           </div>
         </div>
@@ -1312,14 +1350,14 @@ summary .pm svg{width:16px;height:16px}
           <div class="band-copy">
             <h3>Turn visits into followers.</h3>
             <p>Instagram, Facebook, TikTok and Snapchat cards. One tap opens your profile, ready to follow.</p>
-            <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
+            <div class="band-row"><a class="btn btn-amz" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a><a class="btn btn-ghost" href="/products/social-media-cards/?set=6">See social cards</a></div>
             <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
           </div>
         </div>
         <div class="bn-panel band band-men" data-band="men" id="bp-men" hidden>
           <div class="band-art ba" aria-hidden="true">
       <figure class="ba-p ba-b"><span class="ba-lab">Before</span>
-        <div class="ba-stage ba-photo"><img src="/assets/home/ba-menu-before.webp" width="520" height="500" alt="" loading="lazy" decoding="async"></div>
+        <div class="ba-stage ba-photo"><img src="/assets/home/ba-menu-before.webp" width="680" height="640" alt="" loading="lazy" decoding="async"></div>
         <figcaption>Paper QR codes stain, tear and need reprinting.</figcaption></figure>
       <figure class="ba-p ba-a"><span class="ba-lab">After</span>
         <div class="ba-stage ba-photo"><img src="/assets/home/ba-menu-after.webp" width="680" height="640" alt="" loading="lazy" decoding="async"></div>
@@ -1328,22 +1366,25 @@ summary .pm svg{width:16px;height:16px}
           <div class="band-copy">
             <h3>Your menu on every table.</h3>
             <p>Glossy NFC and QR menu cards with a 3M adhesive back. Change the menu anytime, same card.</p>
-            <div class="band-row"><a class="btn btn-ink" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
+            <div class="band-row"><a class="btn btn-amz" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a><a class="btn btn-ghost" href="/products/menu-cards-black/?pack=3">See menu cards</a></div>
             <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
           </div>
         </div>
       </div>
-      <a class="bn-sm" href="/products/menu-cards-black/?pack=3">
-        <h3>Our best seller:<br><em>Menu cards</em></h3>
-        <span class="bn-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></span>
-        <img src="/assets/home/menu-black-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
-      </a>
-      <a class="bn-sm" href="/products/google-review-stands-black/?pack=1">
-        <h3>Customer favorite:<br><em>Review stand</em></h3>
-        <span class="bn-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></span>
-        <img src="/assets/r/stand-black-300.webp" alt="" width="300" height="445" loading="lazy" decoding="async">
-      </a>
     </div>
+  </div>
+</section>
+
+<section class="spot-sec" aria-label="Most loved products">
+  <div class="wrap spot">
+    <a class="spot-t" href="/products/menu-cards-black/?pack=3">
+      <div class="spot-copy"><span class="spot-k">Our best seller</span><h3>Menu cards</h3><p>Glossy NFC and QR menu cards for every table.</p><span class="spot-go">Shop menu cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></span></div>
+      <div class="spot-img"><img src="/assets/home/menu-black-360.webp" alt="" width="358" height="360" loading="lazy" decoding="async"></div>
+    </a>
+    <a class="spot-t" href="/products/google-review-stands-black/?pack=1">
+      <div class="spot-copy"><span class="spot-k">Customer favorite</span><h3>Review stand</h3><p>Sits by the register. One tap opens your Google review form.</p><span class="spot-go">Shop review stands <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></span></div>
+      <div class="spot-img"><img src="/assets/r/stand-black-300.webp" alt="" width="300" height="445" loading="lazy" decoding="async"></div>
+    </a>
   </div>
 </section>
 
@@ -1355,7 +1396,7 @@ summary .pm svg{width:16px;height:16px}
     </div>
     <div class="shop-grid">
       <article class="tile" id="menu-black" data-product="menu" data-finish="black">
-        <a class="tile-media" href="/products/menu-cards-black/" data-page aria-label="Black Menu Cards, see details"><span class="bs-tag">Best seller</span><img data-img src="/assets/t/menu-black-3-800.webp" srcset="/assets/t/menu-black-3-300.webp 300w, /assets/t/menu-black-3-480.webp 480w, /assets/t/menu-black-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black NFC menu card" loading="lazy">
+        <a class="tile-media" href="/products/menu-cards-black/" data-page aria-label="Black Menu Cards, see details"><span class="bs-tag tp">Top pick</span><img data-img src="/assets/t/menu-black-3-800.webp" srcset="/assets/t/menu-black-3-300.webp 300w, /assets/t/menu-black-3-480.webp 480w, /assets/t/menu-black-3-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ black NFC menu card" loading="lazy">
           <span class="inset"><img src="/assets/r/menu-3m-96.webp" alt="" width="96" height="96" loading="lazy">3M adhesive back</span></a>
         <div class="tile-body">
           <h3><a href="/products/menu-cards-black/" data-page>Black Menu Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
@@ -1367,7 +1408,7 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
@@ -1385,7 +1426,7 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
@@ -1402,7 +1443,7 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
@@ -1419,7 +1460,7 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
@@ -1435,13 +1476,13 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="3" aria-pressed="false">3</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="stands-white" data-product="stands" data-finish="white">
-        <a class="tile-media" href="/products/google-review-stands-white/" data-page aria-label="White Google Review Stands, see details"><img data-img src="/assets/t/stand-white-1-800.webp" srcset="/assets/t/stand-white-1-300.webp 300w, /assets/t/stand-white-1-480.webp 480w, /assets/t/stand-white-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white Google review stand" loading="lazy"></a>
+        <a class="tile-media" href="/products/google-review-stands-white/" data-page aria-label="White Google Review Stands, see details"><span class="bs-tag tp">Top pick</span><img data-img src="/assets/t/stand-white-1-800.webp" srcset="/assets/t/stand-white-1-300.webp 300w, /assets/t/stand-white-1-480.webp 480w, /assets/t/stand-white-1-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ white Google review stand" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/google-review-stands-white/" data-page>White Google Review Stands<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Stands on the counter where every customer pays.</p>
@@ -1451,13 +1492,13 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="3" aria-pressed="false">3</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
 
       <article class="tile" id="social" data-product="social">
-        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
+        <a class="tile-media" href="/products/social-media-cards/" data-page aria-label="Social Media Cards, see details"><span class="bs-tag tp">Popular</span><img data-img src="/assets/t/social-6-800.webp" srcset="/assets/t/social-6-300.webp 300w, /assets/t/social-6-480.webp 480w, /assets/t/social-6-800.webp 800w" sizes="(max-width:700px) 38vw, (min-width:1300px) 340px, 300px" width="800" height="800" alt="NGOODIEZ social media tap cards" loading="lazy"></a>
         <div class="tile-body">
           <h3><a href="/products/social-media-cards/" data-page>Social Media Cards<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="go"><path d="M9 6l6 6l-6 6" /></svg></a></h3>
           <p>Instagram, Facebook, TikTok and Snapchat.</p>
@@ -1467,7 +1508,7 @@ summary .pm svg{width:16px;height:16px}
               <button type="button" data-val="6" aria-pressed="true">6 with Google</button>
             </div>
           </div>
-          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-ink" data-buy href="#" target="_blank" rel="noopener">Buy on Amazon</a></div>
+          <div class="buy-row"><span class="pick" data-price></span><a class="btn btn-amz" data-buy href="#" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a></div>
           <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
         </div>
       </article>
@@ -2008,6 +2049,16 @@ if (hasGsap && !reduce) {
     } else { clearInterval(el.__t); el.__t = setInterval(tick, 3200); }
   }), { threshold: .5 });
   els.forEach(el => io.observe(el));
+})();
+
+/* hero card switcher: slide the highlight to the chosen button */
+(() => {
+  const g = document.querySelector('.scene-tabs'); if (!g) return;
+  const ind = g.querySelector('.st-ind');
+  const place = () => { const b = g.querySelector('[aria-pressed="true"]'); if (!b) return; ind.style.width = b.offsetWidth + 'px'; ind.style.transform = 'translateX(' + b.offsetLeft + 'px)'; };
+  place(); g.classList.add('st-ready');
+  new MutationObserver(place).observe(g, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+  addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
 })();
 </script>
 </body>
