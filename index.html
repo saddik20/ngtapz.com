@@ -1281,6 +1281,8 @@ summary .pm svg{width:16px;height:16px}
 /* logo mark: clean geometric tap waves (Phosphor), polished green tile */
 .brand .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(155deg,#34C06C 0%,#1E7C3F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(30,124,63,.55)}
 .brand .mark svg{width:19px;height:19px;color:#fff}
+/* phone: After first in each scene */
+@media (max-width:620px){.bn-panel .ba .ba-a{order:-1}}
 /* ===== followers scene: a real-looking Instagram profile ===== */
 .ig-stage{background:#fff}
 .ig{position:absolute;inset:6px;display:flex;flex-direction:column;gap:6px;font-size:.62rem;color:#262626}
@@ -1875,7 +1877,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = typeof window.gsap !== 'undefined';
 
 if (!reduce && window.Lenis) {
-  const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  const lenis = new Lenis({ duration: 1.1, smoothWheel: true }); window.__lenis = lenis;
   (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
   if (hasGsap && window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -2106,7 +2108,13 @@ if (hasGsap && !reduce) {
   const rows = [...document.querySelectorAll('[data-pick]')]; if (!rows.length) return;
   rows.forEach(r => r.addEventListener('click', () => {
     rows.forEach(x => x.setAttribute('aria-pressed', x === r));
-    document.querySelectorAll('.bn-panel').forEach(p => { const on = p.dataset.band === r.dataset.pick; p.hidden = !on; if (on) { p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); } });
+    let shown = null;
+    document.querySelectorAll('.bn-panel').forEach(p => { const on = p.dataset.band === r.dataset.pick; p.hidden = !on; if (on) { shown = p; p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); } });
+    /* phone: bring the chosen scene into view, under the header */
+    if (shown && matchMedia('(max-width:620px)').matches) {
+      const head = document.querySelector('.site-head'), off = (head ? head.offsetHeight : 0) + 12;
+      requestAnimationFrame(() => { if (window.__lenis) window.__lenis.scrollTo(shown, { offset: -off }); else window.scrollTo({ top: shown.getBoundingClientRect().top + scrollY - off, behavior: 'smooth' }); });
+    }
   }));
 })();
 
