@@ -1148,6 +1148,15 @@ summary .pm svg{width:16px;height:16px}
 .bs-tag{color:#fff;background:#1E7C3F;box-shadow:0 6px 12px -6px rgba(30,124,63,.6)}
 
 .bs-tag.tp{color:#1E7C3F;background:#EAF6EE;box-shadow:inset 0 0 0 1px #BFE3CB}
+/* one row now: the scenes sit on top, the copy under them, so the big tile fills its height */
+@media (min-width:621px){
+  .bn-main{display:flex;align-items:center;padding:18px}
+  .bn-panel{grid-template-columns:1fr;gap:14px;width:100%}
+  .bn-panel .ba-stage,.bn-panel .ba-b .ba-stage{height:270px}
+  .bn-panel .ba .band-prod{height:140px;bottom:96px}
+  .bn-panel .band-copy{padding:2px 8px 4px}
+  .bn-panel .band-copy>p{max-width:60ch}
+}
 /* best seller and customer favorite, above Shop the cards */
 .spot-sec{padding:14px 0 0}
 .spot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
