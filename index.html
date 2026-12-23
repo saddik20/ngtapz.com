@@ -1281,6 +1281,7 @@ summary .pm svg{width:16px;height:16px}
 /* logo mark: clean geometric tap waves (Phosphor), polished green tile */
 .brand .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(155deg,#34C06C 0%,#1E7C3F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(30,124,63,.55)}
 .brand .mark svg{width:19px;height:19px;color:#fff}
+@media (max-width:620px){.bn-rows{grid-auto-rows:auto}.bn-rows .bn-main{margin:2px 0 6px}}
 /* phone: After first in each scene */
 @media (max-width:620px){.bn-panel .ba .ba-a{order:-1}}
 /* ===== followers scene: a real-looking Instagram profile ===== */
@@ -2110,12 +2111,19 @@ if (hasGsap && !reduce) {
     rows.forEach(x => x.setAttribute('aria-pressed', x === r));
     let shown = null;
     document.querySelectorAll('.bn-panel').forEach(p => { const on = p.dataset.band === r.dataset.pick; p.hidden = !on; if (on) { shown = p; p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); } });
-    /* phone: bring the chosen scene into view, under the header */
-    if (shown && matchMedia('(max-width:620px)').matches) {
-      const head = document.querySelector('.site-head'), off = (head ? head.offsetHeight : 0) + 12;
-      requestAnimationFrame(() => { if (window.__lenis) window.__lenis.scrollTo(shown, { offset: -off }); else window.scrollTo({ top: shown.getBoundingClientRect().top + scrollY - off, behavior: 'smooth' }); });
+    /* phone: the chosen scene opens right under the tapped choice */
+    if (phone.matches) {
+      placeMain(r);
+      const head = document.querySelector('.site-head'), off = (head ? head.offsetHeight : 0) + 10;
+      requestAnimationFrame(() => { if (window.__lenis) window.__lenis.scrollTo(r, { offset: -off }); else window.scrollTo({ top: r.getBoundingClientRect().top + scrollY - off, behavior: 'smooth' }); });
     }
   }));
+  /* accordion on phone, side by side on desktop */
+  const main = document.querySelector('.bn-main'), home = main && main.parentNode, phone = matchMedia('(max-width:620px)');
+  function placeMain(row) { if (!main) return; if (phone.matches) row.after(main); else if (main.parentNode !== home) home.appendChild(main); }
+  const cur = () => rows.find(x => x.getAttribute('aria-pressed') === 'true') || rows[0];
+  placeMain(cur());
+  phone.addEventListener ? phone.addEventListener('change', () => placeMain(cur())) : phone.addListener(() => placeMain(cur()));
 })();
 
 /* ===== product bands: buy links and scroll motion ===== */
