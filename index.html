@@ -1273,6 +1273,12 @@ summary .pm svg{width:16px;height:16px}
 .bn-rt b{font-size:1.15rem;margin-bottom:8px}
 @media (max-width:620px){.bn-row{grid-template-columns:64px 1fr;gap:14px;padding:12px 14px 12px 10px}.bn-row img{width:64px;height:64px}.bn-rt b{font-size:1rem}
  .ba-a .gbp{right:30%}}
+.trd{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;padding:0}
+.trd li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(30,124,63,.14),0 6px 14px -10px rgba(16,24,20,.35);font-weight:700;font-size:1rem;color:var(--ink)}
+.trd li i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#EAF6EE,#D9F0E2);color:#1E7C3F}
+.trd li:last-child i{background:#1E7C3F;color:#fff}
+.trd svg{width:17px;height:17px}
+@media (max-width:620px){.trd{gap:6px}.trd li{font-size:.92rem;padding:6px 12px 6px 6px}.trd li i{width:26px;height:26px}.trd svg{width:15px;height:15px}}
 /* ===== followers scene: a real-looking Instagram profile ===== */
 .ig-stage{background:#fff}
 .ig{position:absolute;inset:6px;display:flex;flex-direction:column;gap:6px;font-size:.62rem;color:#262626}
@@ -1418,7 +1424,7 @@ summary .pm svg{width:16px;height:16px}
     </div>
           <div class="band-copy">
             <h3>Get more reviews where customers pay.</h3>
-            <p>Set it by the register. One tap or scan opens your Google review page.</p>
+            <ol class="trd" aria-label="Tap. Review. Done."><li><i><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M64,64a48,48,0,0,1,96,0,8,8,0,0,1-16,0,32,32,0,0,0-64,0,8,8,0,0,1-16,0Zm143.23,56c-8.61.4-15.23,7.82-15.23,16.43v7.28a8.17,8.17,0,0,1-7.47,8.25,8,8,0,0,1-8.53-8V120.45c0-8.61-6.62-16-15.23-16.43A16,16,0,0,0,144,120v15.73a8.17,8.17,0,0,1-7.47,8.25,8,8,0,0,1-8.53-8V64.45c0-8.61-6.62-16-15.23-16.43A16,16,0,0,0,96,64V183.74a8.19,8.19,0,0,1-6.72,8.16l-.12,0a6.09,6.09,0,0,1-6-3.09l-21-36.44c-4.3-7.46-13.74-10.57-21.4-6.62A16,16,0,0,0,34.15,168L65.1,228.05A8,8,0,0,0,72,232H208a8,8,0,0,0,7.16-4.42c.36-.72,8.84-15.06,8.84-40.65V136A16,16,0,0,0,207.23,120Z"/></svg></i>Tap.</li><li><i><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></i>Review.</li><li><i><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg></i>Done.</li></ol>
             <div class="band-row"><a class="btn btn-amz" data-bandbuy href="https://www.amazon.com/" target="_blank" rel="noopener sponsored">Buy on <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" width="64" height="19"></a><a class="btn btn-ghost" href="/products/google-review-stands-black/">See review stands</a></div>
             <p class="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></svg><span><b>Try risk-free · Money-back guarantee</b><small>30-day returns</small></span></p>
           </div>
@@ -1463,7 +1469,7 @@ summary .pm svg{width:16px;height:16px}
 <section class="spot-sec" aria-label="Most loved products">
   <div class="wrap spot">
     <a class="spot-t" href="/products/menu-cards-black/?pack=3">
-      <div class="spot-copy"><span class="spot-k">Our best seller</span><h3>Menu cards</h3><p>Glossy NFC and QR menu cards for every table.</p><span class="spot-go">Shop menu cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></span></div>
+      <div class="spot-copy"><span class="spot-k">Our best seller</span><h3>Menu cards</h3><p>Change your menu anytime. No reprinting.</p><span class="spot-go">Shop menu cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></span></div>
       <div class="spot-img"><img src="/assets/home/menu-black-360.webp" alt="" width="358" height="360" loading="lazy" decoding="async"></div>
     </a>
     <a class="spot-t" href="/products/google-review-stands-white/?pack=1">
