@@ -1609,7 +1609,8 @@ html.ngr-signed body{overscroll-behavior-y:contain}
 .ngr-up-card .im{overflow:hidden}
 .ngr-up-card .im.duo{display:flex;align-items:center}
 .ngr-up-card .im.duo img{width:50%;padding:38px 4px 8px}
-.ngr-up-card .im.duo.review img{object-fit:cover;object-position:22% 50%;padding:40px 10px 8px}
+.ngr-up-card .im.duo.review{background:linear-gradient(180deg,#F4F6F3,#ECEFEB);gap:6px;padding:0 6px}
+.ngr-up-card .im.duo.review img{object-fit:contain;object-position:50% 60%;padding:42px 2px 10px;filter:drop-shadow(0 6px 10px rgba(16,24,20,.16))}
 .ngr-up-colors{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#5E6560}
 .ngr-up-colors .dot{width:14px;height:14px;border-radius:50%;border:1px solid #9AA09A;display:inline-block}
 .ngr-up-colors .dot.black{background:#151716}.ngr-up-colors .dot.white{background:#fff;margin-right:2px}
@@ -3770,7 +3771,7 @@ document.addEventListener('DOMContentLoaded', function() {
               white: { img: 'https://m.media-amazon.com/images/I/71SXeTv0AAL._AC_SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSF6NRH2' } } },
     review: { name: 'Google Review Cards', line: 'Ask every happy table for a review.', tag: 'Pairs with the stand', v: {
               black: { img: 'https://m.media-amazon.com/images/I/71HgyHE3A2L._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSTBN3FM?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' },
-              white: { img: 'https://m.media-amazon.com/images/I/71FFlgM5dFL._SL1500_.jpg', link: 'https://www.amazon.com/dp/B0HSSV88GJ' } } },
+              white: { img: '/assets/upsell/review-cards-white.webp', link: 'https://www.amazon.com/dp/B0HSSV88GJ' } } },
     social: { name: 'Social Media Cards', line: 'Turn guests into followers, on the spot.', tag: 'Get more followers', wide: 1, v: {
               black: { img: '/assets/upsell/social-cards-v3.jpg', link: 'https://www.amazon.com/dp/B0HT2QV2NT?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } },
     menu:   { name: 'NFC Menu Cards', v: { black: { img: '/assets/upsell/menu-card.jpg', link: 'https://www.amazon.com/dp/B0HS8QJDP1?maas=maas_adg_78DBC6215C1BB4BFC014230137EDB13C_afap_abs&ref_=aa_maas&tag=maas' } } }

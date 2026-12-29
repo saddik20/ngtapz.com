@@ -167,3 +167,60 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
 }
 .next-step{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 24px;color:var(--ink);font-size:.95rem;line-height:1.5}
 .next-step a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* hub: card pictures that explain each tool (Dec 29) */
+.tc-cover{position:relative;height:216px;margin:-8px -8px 26px;border-radius:20px;background:linear-gradient(160deg,#FFFFFF,#F1F7F3);box-shadow:inset 0 0 0 1px rgba(30,124,63,.08);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px}
+.tc-cover svg{flex:none}
+.cv-st{display:inline-flex;gap:2px;color:#F2B01E}.cv-st svg{width:15px;height:15px}
+.cv-st.sm svg{width:13px;height:13px}.cv-st svg.half{color:#D9DCD8}
+/* reply */
+.cv-rv{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;max-width:88%;box-shadow:0 8px 18px -14px rgba(16,24,20,.4)}
+.cv-av{flex:none;width:30px;height:30px;border-radius:50%;background:#5B7FD6;color:#fff;font:700 13px/30px var(--body);text-align:center;font-style:normal}
+.cv-rv p{font-size:.86rem;line-height:1.35;color:var(--ink);margin-top:3px}
+.cv-rp{align-self:flex-end;max-width:86%;background:linear-gradient(150deg,#34B05E,#1E7C3F);color:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;box-shadow:0 10px 20px -12px rgba(30,124,63,.7)}
+.cv-rp-h{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.cv-rp-h svg{width:14px;height:14px}
+.cv-rp p{color:#fff;font-size:.86rem;line-height:1.35;margin-top:2px}
+/* rating */
+.cv-rate{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cv-now,.cv-goal{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.cv-goal{align-items:flex-end}
+.cv-now b,.cv-goal b{font:800 2.6rem/1 var(--display);letter-spacing:-0.04em;color:var(--ink-2)}
+.cv-goal b{color:var(--green-2)}
+.cv-now small,.cv-goal small{font-size:.75rem;color:var(--ink-2)}
+.cv-arr{width:26px;height:26px;color:var(--green)}
+.cv-bar{height:8px;border-radius:99px;background:#E4EAE5;overflow:hidden}
+.cv-bar i{display:block;height:100%;width:86%;border-radius:inherit;background:linear-gradient(90deg,#9BEBBB,#2E9D52)}
+.cv-need{align-self:center;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #CDEBD6;border-radius:999px;padding:7px 14px;font-size:.9rem;color:var(--ink);box-shadow:0 6px 14px -10px rgba(30,124,63,.5)}
+.cv-need svg{width:16px;height:16px;color:#F2B01E}.cv-need b{color:var(--green-2)}
+/* audit */
+.cv-audit{flex-direction:row;align-items:center;justify-content:center;gap:clamp(18px,3vw,30px)}
+.cv-ring{position:relative;width:118px;height:118px;flex:none}
+.cv-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cv-ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.cv-ring .trk{stroke:#E4EAE5}.cv-ring .val{stroke:var(--green);stroke-dasharray:314.16;stroke-dashoffset:56.5}
+.cv-ring span{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:40px}
+.cv-ring b{font:800 2rem/1 var(--display);letter-spacing:-0.04em;color:var(--ink)}.cv-ring small{font-size:.75rem;color:var(--ink-2);margin-left:2px}
+.cv-list{list-style:none;display:grid;gap:7px}
+.cv-list li{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px}
+.cv-list svg{width:18px;height:18px}.cv-list .ok svg{color:var(--green)}.cv-list .warn svg{color:#D98A0B}
+/* motion: plays once as the card comes into view, and again on hover */
+@media (prefers-reduced-motion:no-preference){
+  .cv-rp{animation:cvUp .7s var(--ease-out) .5s both}
+  .cv-bar i{animation:cvBar 1.2s var(--ease-out) .4s both}
+  .cv-ring .val{animation:cvRing 1.3s var(--ease-out) .3s both}
+  .tool-card:hover .cv-rp{animation:cvUp .6s var(--ease-out) both}
+}
+@keyframes cvUp{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cvBar{from{width:12%}to{width:86%}}
+@keyframes cvRing{from{stroke-dashoffset:314.16}to{stroke-dashoffset:56.5}}
+@media (max-width:640px){.tc-cover{height:200px;margin:-6px -6px 22px;padding:18px}}
+/* hub on wide screens: one centered container like the home page, cards across the full width */
+@media (min-width:1081px){
+  .t-hub .wrap{max-width:calc(1536px + 2*var(--gutter))}
+  .t-hub .hero+.wrap{display:block}
+  .t-hub .hero .wrap{text-align:center}
+  .t-hub .hero h1,.t-hub .hero p{margin-left:auto;margin-right:auto}
+  .t-hub .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .t-hub .tc-cover{height:240px}
+}
