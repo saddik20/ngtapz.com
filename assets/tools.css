@@ -174,7 +174,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
 .cv-st{display:inline-flex;gap:2px;color:#F2B01E}.cv-st svg{width:15px;height:15px}
 .cv-st.sm svg{width:13px;height:13px}.cv-st svg.half{color:#D9DCD8}
 /* reply */
-.cv-rv{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;max-width:88%;box-shadow:0 8px 18px -14px rgba(16,24,20,.4)}
+.cv-rv{align-self:flex-start;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;max-width:88%;box-shadow:0 8px 18px -14px rgba(16,24,20,.4)}
 .cv-av{flex:none;width:30px;height:30px;border-radius:50%;background:#5B7FD6;color:#fff;font:700 13px/30px var(--body);text-align:center;font-style:normal}
 .cv-rv p{font-size:.86rem;line-height:1.35;color:var(--ink);margin-top:3px}
 .cv-rp{align-self:flex-end;max-width:86%;background:linear-gradient(150deg,#34B05E,#1E7C3F);color:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;box-shadow:0 10px 20px -12px rgba(30,124,63,.7)}
@@ -206,10 +206,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
 .cv-list svg{width:18px;height:18px}.cv-list .ok svg{color:var(--green)}.cv-list .warn svg{color:#D98A0B}
 /* motion: plays once as the card comes into view, and again on hover */
 @media (prefers-reduced-motion:no-preference){
-  .cv-rp{animation:cvUp .7s var(--ease-out) .5s both}
-  .cv-bar i{animation:cvBar 1.2s var(--ease-out) .4s both}
-  .cv-ring .val{animation:cvRing 1.3s var(--ease-out) .3s both}
-  .tool-card:hover .cv-rp{animation:cvUp .6s var(--ease-out) both}
+  .cv-rp{animation:cvUp .8s var(--ease-out)}
+  .cv-bar i{animation:cvBar 1.3s var(--ease-out)}
+  .cv-ring .val{animation:cvRing 1.3s var(--ease-out)}
 }
 @keyframes cvUp{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes cvBar{from{width:12%}to{width:86%}}
@@ -224,3 +223,5 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-o
   .t-hub .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .t-hub .tc-cover{height:240px}
 }
+.tools-grid .tc-cover p{margin:2px 0 0;flex:none;font-size:.86rem;line-height:1.35}
+.tools-grid .cv-rp p{color:#fff}
