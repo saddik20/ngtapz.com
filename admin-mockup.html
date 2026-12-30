@@ -63,7 +63,7 @@ h1{font:800 26px/1.15 var(--display);letter-spacing:-.03em}
 .ch-h small{color:var(--ink3);font-weight:600}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);font-weight:600}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.chart{height:220px;position:relative}
+.chart{height:280px;position:relative}
 .chart svg{width:100%;height:100%}
 .list{display:flex;flex-direction:column}
 .li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2EF}
@@ -208,7 +208,7 @@ th.num{text-align:right}
     <div class="card ch"><div class="ch-h"><h2>Latest activations</h2><a class="mut" data-go="cards" style="cursor:pointer">See all</a></div><div class="list" id="latest"></div></div>
   </div>
   <div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="homeTri">
-    <div class="card ch"><div class="ch-h"><h2>Cards by type</h2></div><div id="byType"></div></div>
+    <div class="card ch"><div class="ch-h"><h2>Phones</h2></div><div id="byDev2"></div></div>
     <div class="card ch"><div class="ch-h"><h2>Where scans happen</h2></div><div id="byCity"></div></div>
     <div class="card ch"><div class="ch-h"><h2>Top site pages</h2><small>Last 7 days</small></div><div id="topPagesMini"></div></div>
   </div>
@@ -311,13 +311,13 @@ function chart(el,series,labels,colors,kind){const W=700,H=220,P=26;const m=Math
 /* products: one group per product type, each with its colors and pack sizes */
 const IMG={stand:'https://m.media-amazon.com/images/I/71p4TbQe1IL._AC_SL300_.jpg',cards:'/assets/r/card-google-black-200.webp',menu:'/assets/home/menu-black-360.webp',social:'/assets/r/card-instagram-200.webp'};
 const PG=[
- {k:'stand',name:'Review stands',img:'/assets/r/stand-black-200.webp',items:[['Black stand','1 stand',142,61,1204],['Black stand','3 stands',38,52,1630],['White stand','1 stand',87,33,566],['White stand','3 stands',21,27,702]]},
- {k:'rcards',name:'Review cards',img:'/assets/t/google-black-2-300.webp',items:[['Black and gold cards','2 cards',64,48,410],['Black and gold cards','3 cards',22,33,301],['Black and gold cards','10 cards',9,41,388],['White cards','2 cards',41,30,212],['White cards','3 cards',12,15,96],['White cards','10 cards',4,18,140]]},
- {k:'menu',name:'Menu cards',img:'/assets/home/menu-black-360.webp',items:[['Black menu cards','1 card',58,21,233],['Black menu cards','3 cards',96,74,812],['Black menu cards','10 cards',31,118,1904],['White menu cards','1 card',40,14,121],['White menu cards','3 cards',71,52,544],['White menu cards','10 cards',18,66,930]]},
- {k:'social',name:'Social cards',img:'/assets/r/card-instagram-200.webp',items:[['Social media set','4 cards',47,63,488],['Social media set with Google','6 cards',52,88,702]]}
+ {k:'stand',name:'Review stands',img:'/assets/r/stand-black-200.webp',items:[['Black stand','1 stand',142,14,610],['Black stand','3 stands',38,9,402],['White stand','1 stand',87,8,288],['White stand','3 stands',21,3,96]]},
+ {k:'rcards',name:'Review cards',img:'/assets/t/google-black-2-300.webp',items:[['Black and gold cards','2 cards',64,7,260],['Black and gold cards','3 cards',22,4,131],['Black and gold cards','10 cards',9,3,88],['White cards','2 cards',41,4,102],['White cards','3 cards',12,2,40],['White cards','10 cards',4,1,22]]},
+ {k:'menu',name:'Menu cards',img:'/assets/home/menu-black-360.webp',items:[['Black menu cards','1 card',58,5,180],['Black menu cards','3 cards',96,12,820],['Black menu cards','10 cards',31,9,744],['White menu cards','1 card',40,3,96],['White menu cards','3 cards',71,8,512],['White menu cards','10 cards',18,4,301]]},
+ {k:'social',name:'Social cards',img:'/assets/r/card-instagram-200.webp',items:[['Social media set','4 cards',47,7,140],['Social media set with Google','6 cards',52,9,128]]}
 ];
 PG.forEach(g=>{g.sold=g.items.reduce((a,x)=>a+x[2],0);g.act=g.items.reduce((a,x)=>a+x[3],0);g.scans=g.items.reduce((a,x)=>a+x[4],0)});
-$('ptiles').innerHTML=PG.map(g=>'<button class="card pt" data-pg="'+g.k+'"><img src="'+g.img+'" alt=""><div><b>'+g.name+'</b><div class="st"><div><span>Activated</span><em>'+g.act+'</em></div><div><span>Scans</span><em>'+g.scans.toLocaleString()+'</em></div></div></div><span class="go">'+ic('chev')+'</span></button>').join('');
+$('ptiles').innerHTML=PG.map(g=>'<button class="card pt" data-pg="'+g.k+'"><img src="'+g.img+'" alt=""><div><b>'+g.name+'</b><div class="st"><div><span>Activated</span><em>'+g.act+'</em></div><div><span>Scans, all time</span><em>'+g.scans.toLocaleString()+'</em></div></div></div><span class="go">'+ic('chev')+'</span></button>').join('');
 let pg='all';
 function prodRows(){const gs=PG.filter(g=>pg==='all'||g.k===pg);
  $('pChips').innerHTML='<button class="chip'+(pg==='all'?' on':'')+'" data-p="all">All products</button>'+PG.map(g=>'<button class="chip'+(pg===g.k?' on':'')+'" data-p="'+g.k+'">'+g.name+' <em>'+g.act+'</em></button>').join('');
@@ -330,8 +330,8 @@ chart('chMain',[[142,118,176,198,221,240,291],[2,1,3,4,3,4,4].map(v=>v*12)],days
 chart('chWeb',[[322,288,371,402,455,489,577]],days,['#2E9D52']);
 chart('chHour',[[3,8,22,41,63,58,47,52,71,88,64,30]],['8a','9a','10a','11a','12p','1p','2p','3p','4p','5p','6p','7p'],['#9BEBBB'],'bars');
 /* latest activations */
-$('latest').innerHTML=allCards.filter(c=>c.owner).slice(0,6).map(c=>'<div class="li"><span class="ic '+T[c.type][1]+'">'+ic(T[c.type][2])+'</span><div><b>'+c.owner.biz+'</b><span class="s"><span class="code">'+c.id+'</span> · '+T[c.type][0]+'</span></div><span class="r">'+c.act+'</span></div>').join('');
-bars('byType',[['Google review',58],['Menu',31],['Social',23]]);
+$('latest').innerHTML=allCards.filter(c=>c.owner).slice(0,5).map(c=>'<div class="li"><span class="ic '+T[c.type][1]+'">'+ic(T[c.type][2])+'</span><div><b>'+c.owner.biz+'</b><span class="s"><span class="code">'+c.id+'</span> · '+T[c.type][0]+'</span></div><span class="r">'+c.act+'</span></div>').join('');
+bars('byDev2',[['iPhone',884],['Android',502]]);
 bars('byCity',[['Des Moines, US',412],['Tampa, US',288],['Chicago, US',171],['Toronto, CA',96],['Other',419]]);
 bars('topPagesMini',[['Home',3104],['Activate a card',1288],['Dashboard',902],['Tools',611]]);
 bars('topPages',[['Home  /',3104],['Activate a card  /activation',1288],['Dashboard  /dashboard',902],['Tools  /tools',611],['Star rating calculator',344],['Blog: Google review stand guide',298],['Review reply generator',241]]);
