@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>NGTAPZ Admin</title>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url(/assets/fonts/bricolage-latin.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;font-display:swap;src:url(/assets/fonts/jakarta-latin.woff2) format('woff2')}
+:root{--bg:#F4F5F3;--card:#fff;--line:#E5E8E4;--ink:#161917;--ink2:#5E6560;--ink3:#8A918B;--green:#2E9D52;--green2:#1E7C3F;--mint:#EAF6EE;--amber:#B86F00;--amber-bg:#FDF4E3;--red:#B42318;--red-bg:#FDECEA;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+svg{width:18px;height:18px;fill:currentColor;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{background:#FBFBFA;border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px;font:800 17px var(--display);letter-spacing:-.02em}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(155deg,#34C06C,#1E7C3F);display:grid;place-items:center;color:#fff}
+.brand small{display:block;font:600 11px var(--body);color:var(--ink3);letter-spacing:0}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:var(--ink2);font-weight:600;text-decoration:none;cursor:pointer}
+.nav a:hover{background:#F0F2EF;color:var(--ink)}
+.nav a.on{background:#E9EEEA;color:var(--ink)}
+.nav a .n{margin-left:auto;font-size:11.5px;background:var(--mint);color:var(--green2);border-radius:99px;padding:1px 8px;font-weight:700}
+.side .foot{margin-top:auto;font-size:12px;color:var(--ink3);padding:10px}
+/* main */
+.top{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line);background:rgba(244,245,243,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.search{flex:1;max-width:520px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink3)}
+.search input{border:0;outline:0;font:inherit;flex:1;color:var(--ink);background:none}
+.top .sp{flex:1}
+.ib{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink2);position:relative}
+.ib .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--green);border:2px solid #fff}
+.av{width:38px;height:38px;border-radius:50%;background:#1E7C3F;color:#fff;display:grid;place-items:center;font-weight:700}
+main{padding:24px 28px 60px;max-width:1440px}
+.view{display:none}.view.on{display:block}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{font:800 26px/1.15 var(--display);letter-spacing:-.03em}
+.ph p{color:var(--ink2);margin-top:2px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{padding:6px 12px;border-radius:8px;font-weight:600;color:var(--ink2);font-size:13px}
+.seg button.on{background:#151716;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:13px}
+.btn.pri{background:#151716;color:#fff;border-color:#151716}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(16,24,20,.04)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{padding:16px}
+.kpi .l{display:flex;align-items:center;gap:7px;color:var(--ink2);font-weight:600;font-size:12.5px}
+.kpi .l svg{width:16px;height:16px;color:var(--ink3)}
+.kpi .v{font:800 28px/1.1 var(--display);letter-spacing:-.03em;margin:8px 0 4px}
+.kpi .d{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.kpi .d svg{width:13px;height:13px}
+.up{color:var(--green2)}.dn{color:var(--red)}.mut{color:var(--ink3);font-weight:600}
+.kpi.need .v{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.ch{padding:18px}
+.ch-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ch-h h2{font:700 16px var(--display);letter-spacing:-.01em}
+.ch-h small{color:var(--ink3);font-weight:600}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);font-weight:600}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{height:280px;position:relative}
+.chart svg{width:100%;height:100%}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2EF}
+.li:first-child{border-top:0}
+.li .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.li .ic svg{width:17px;height:17px}
+.li b{display:block;font-weight:700}
+.li span.s{color:var(--ink3);font-size:12.5px}
+.li .r{margin-left:auto;text-align:right;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.t-rev{background:#FFF4DC;color:#B86F00}.t-soc{background:#FDEAF3;color:#B0306A}.t-men{background:var(--mint);color:var(--green2)}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;padding:7px 0}
+.bar-row .bl{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .bg{grid-column:1/-1;height:6px;border-radius:99px;background:#EEF1EE;overflow:hidden;margin-top:-2px}
+.bar-row .bg i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9BEBBB,#2E9D52)}
+.bar-row .bv{text-align:right;font-weight:700;color:var(--ink2)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--amber-bg);color:#6B4A00;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:12px}
+.note svg{width:16px;height:16px;margin-top:1px}
+.note.ok{background:var(--mint);color:#1B4D2C}
+/* tables */
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:12.5px;color:var(--ink2)}
+.chip.on{background:#151716;color:#fff;border-color:#151716}
+.chip em{font-style:normal;opacity:.7;margin-left:4px}
+.tbar .sp{flex:1}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--line);background:#FBFBFA;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #F0F2EF;vertical-align:middle}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#FAFBFA}
+td .who{display:flex;align-items:center;gap:10px}
+td .who i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;flex:none}
+td .who b{display:block}td .who span{color:var(--ink3);font-size:12.5px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.04em}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--mint);color:var(--green2)}.pill.wait{background:#F0F2EF;color:var(--ink2)}.pill.warn{background:var(--amber-bg);color:var(--amber)}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.dest{display:flex;align-items:center;gap:6px;color:var(--ink2);max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dest svg{width:14px;height:14px}
+.num{font-weight:700;text-align:right}
+th.num{text-align:right}
+.spark{width:84px;height:24px}
+.tfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:var(--ink3);font-size:12.5px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(16,24,20,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:transform .32s cubic-bezier(.23,1,.32,1);overflow:auto;box-shadow:-20px 0 50px -30px rgba(16,24,20,.5)}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.dh h3{font:800 19px var(--display);letter-spacing:-.02em}
+.dh span{color:var(--ink3);font-size:12.5px}
+.dh .x{margin-left:auto}
+.db{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.facts div{background:#F7F8F6;border-radius:12px;padding:10px 12px}
+.facts small{color:var(--ink3);font-weight:600;font-size:11.5px}
+.facts b{display:block;font:800 19px var(--display)}
+.sec h4{font:700 14px var(--display);margin-bottom:8px}
+.feed .li .r{font-size:12px}
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pt{padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+.pt:hover{border-color:#BFE3CB;transform:translateY(-1px)}
+.pt img{width:64px;height:64px;object-fit:contain;flex:none;border-radius:12px;background:#F7F8F6;padding:4px}
+.pt b{display:block;font:700 15px var(--display);letter-spacing:-.01em}
+.pt .st{display:flex;gap:14px;margin-top:4px}
+.pt .st span{display:block;font-size:11.5px;color:var(--ink3);font-weight:600}
+.pt .st em{display:block;font:800 21px/1.1 var(--display);font-style:normal;color:var(--ink)}
+.pt .go{margin-left:auto;color:var(--ink3)}
+.prod{display:flex;align-items:center;gap:12px}
+.prod img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#F7F8F6;padding:3px;flex:none}
+.prod b{display:block}.prod span{font-size:12.5px;color:var(--ink3)}
+.src{font-size:11px;color:var(--ink3);font-weight:600}
+.rate{display:inline-flex;align-items:center;gap:8px}.rate i{display:block;width:54px;height:6px;border-radius:99px;background:#EEF1EE;overflow:hidden}.rate i u{display:block;height:100%;background:#2E9D52}
+/* phone */
+.tabs{display:none}
+@media (max-width:1180px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:10px 14px}
+  main{padding:16px 14px 90px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:13px}.kpi .v{font-size:24px}
+  h1{font-size:22px}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--ink3);padding:4px 0;cursor:pointer}
+  .tabs a.on{color:var(--green2)}
+  .tabs svg{width:21px;height:21px}
+  /* tables become stacked rows */
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:12px 14px;border-bottom:1px solid #F0F2EF;display:grid!important;grid-template-columns:1fr auto;gap:4px 10px}
+  td{padding:0;border:0}
+  td.hide-m{display:none}
+  td.num{text-align:right}
+  .dest{max-width:100%}
+  .chart{height:180px}
+  .ptiles{grid-template-columns:1fr;gap:10px}
+  .grid2{grid-template-columns:1fr!important}
+  .top .hide-m{display:none}
+}
+
+.loading{display:flex;align-items:center;gap:10px;color:var(--ink2);padding:40px 0}
+.spin{width:18px;height:18px;border:2.5px solid #D9E4DC;border-top-color:var(--green);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.upd{font-size:12px;color:var(--ink3);white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--ink3)}
+.steps{counter-reset:s;list-style:none;display:grid;gap:10px;margin-top:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;color:var(--ink)}
+.steps li:before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--green2);font-weight:800;display:grid;place-items:center;font-size:12px}
+.ptiles{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+@media (max-width:860px){td.num.sc{grid-column:1/-1;text-align:left;font-weight:600;color:var(--ink3);padding-left:44px}td.num.sc:after{content:' scans'}}
+.tag-note{font-size:12px;color:var(--ink3);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="side">
+  <div class="brand"><i><svg viewBox="0 0 256 256" style="width:17px;height:17px;transform:rotate(90deg)"><path d="M144,204a16,16,0,1,1-16-16A16,16,0,0,1,144,204ZM239.61,83.91a176,176,0,0,0-223.22,0,12,12,0,1,0,15.23,18.55,152,152,0,0,1,192.76,0,12,12,0,1,0,15.23-18.55Zm-32.16,35.73a128,128,0,0,0-158.9,0,12,12,0,0,0,14.9,18.81,104,104,0,0,1,129.1,0,12,12,0,0,0,14.9-18.81ZM175.07,155.3a80.05,80.05,0,0,0-94.14,0,12,12,0,0,0,14.14,19.4,56,56,0,0,1,65.86,0,12,12,0,1,0,14.14-19.4Z"/></svg></i><div>NGTAPZ<small>Admin</small></div></div>
+  <nav class="nav">
+    <a data-v="home" class="on"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg>Home</a>
+    <a data-v="products"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M246.15,133.18,146.83,33.86A19.85,19.85,0,0,0,132.69,28H40A12,12,0,0,0,28,40v92.69a19.85,19.85,0,0,0,5.86,14.14l99.32,99.32a20,20,0,0,0,28.28,0l84.69-84.69A20,20,0,0,0,246.15,133.18Zm-98.83,93.17L52,131V52h79l95.32,95.32ZM104,88A16,16,0,1,1,88,72,16,16,0,0,1,104,88Z"/></svg>Products</a>
+    <a data-v="customers"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg>Customers<span class="n" id="nCust"></span></a>
+    <a data-v="cards"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M180,72H36A20,20,0,0,0,16,92V204a20,20,0,0,0,20,20H180a20,20,0,0,0,20-20V92A20,20,0,0,0,180,72Zm-4,128H40V96H176ZM240,52V176a12,12,0,0,1-24,0V56H64a12,12,0,0,1,0-24H220A20,20,0,0,1,240,52Z"/></svg>Cards<span class="n" id="nCards"></span></a>
+    <a data-v="scans"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M100,36H56A20,20,0,0,0,36,56v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,100,36ZM96,96H60V60H96Zm4,40H56a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,100,136Zm-4,60H60V160H96ZM200,36H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,60H160V60h36Zm-60,76V148a12,12,0,0,1,24,0v24a12,12,0,0,1-24,0Zm84-8a12,12,0,0,1-12,12H196v32a12,12,0,0,1-12,12H148a12,12,0,0,1,0-24h24V148a12,12,0,0,1,24,0v4h12A12,12,0,0,1,220,164Z"/></svg>Scans</a>
+    <a data-v="web"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm83.13,96H179.56a144.3,144.3,0,0,0-21.35-66.36A84.22,84.22,0,0,1,211.13,116ZM128,207c-9.36-10.81-24.46-33.13-27.45-67h54.94a119.74,119.74,0,0,1-17.11,52.77A108.61,108.61,0,0,1,128,207Zm-27.45-91a119.74,119.74,0,0,1,17.11-52.77A108.61,108.61,0,0,1,128,49c9.36,10.81,24.46,33.13,27.45,67ZM97.79,49.64A144.3,144.3,0,0,0,76.44,116H44.87A84.22,84.22,0,0,1,97.79,49.64ZM44.87,140H76.44a144.3,144.3,0,0,0,21.35,66.36A84.22,84.22,0,0,1,44.87,140Zm113.34,66.36A144.3,144.3,0,0,0,179.56,140h31.57A84.22,84.22,0,0,1,158.21,206.36Z"/></svg>Website</a>
+  </nav>
+  <div class="foot"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z"/></svg> Read only. Nothing here changes a card or an account.</div>
+</aside>
+<div>
+<header class="top">
+  <label class="search"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><input id="q" placeholder="Search emails or card codes"></label>
+  <span class="sp"></span>
+  <span class="upd hide-m" id="upd"></span>
+  <button class="btn" id="refresh"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg><span class="hide-m">Refresh</span></button>
+  <button class="btn hide-m" id="csv"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z"/></svg>Export cards</button>
+</header>
+<main>
+<div class="loading" id="loading"><span class="spin"></span><span id="loadTxt">Loading your cards…</span></div>
+
+<section class="view" id="v-home">
+  <div class="ph"><div><h1 id="hello">Overview</h1><p>Live from your card data. Refresh to see new activations.</p></div></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="l"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg>Customers</div><div class="v" id="kCust">0</div><span class="d mut" id="kCustD"></span></div>
+    <div class="card kpi"><div class="l"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>Activated cards</div><div class="v" id="kAct">0</div><span class="d mut" id="kActD"></span></div>
+    <div class="card kpi"><div class="l"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z"/></svg>Activated today</div><div class="v" id="kToday">0</div><span class="d mut" id="kTodayD"></span></div>
+    <div class="card kpi"><div class="l"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M100,36H56A20,20,0,0,0,36,56v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,100,36ZM96,96H60V60H96Zm4,40H56a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,100,136Zm-4,60H60V160H96ZM200,36H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,60H160V60h36Zm-60,76V148a12,12,0,0,1,24,0v24a12,12,0,0,1-24,0Zm84-8a12,12,0,0,1-12,12H196v32a12,12,0,0,1-12,12H148a12,12,0,0,1,0-24h24V148a12,12,0,0,1,24,0v4h12A12,12,0,0,1,220,164Z"/></svg>Scans, last 7 days</div><div class="v" id="kScan">0</div><span class="d" id="kScanD"></span></div>
+    <div class="card kpi"><div class="l"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M251,123.13c-.37-.81-9.13-20.26-28.48-39.61C196.63,57.67,164,44,128,44S59.37,57.67,33.51,83.52C14.16,102.87,5.4,122.32,5,123.13a12.08,12.08,0,0,0,0,9.75c.37.82,9.13,20.26,28.49,39.61C59.37,198.34,92,212,128,212s68.63-13.66,94.48-39.51c19.36-19.35,28.12-38.79,28.49-39.61A12.08,12.08,0,0,0,251,123.13Zm-46.06,33C183.47,177.27,157.59,188,128,188s-55.47-10.73-76.91-31.88A130.36,130.36,0,0,1,29.52,128,130.45,130.45,0,0,1,51.09,99.89C72.54,78.73,98.41,68,128,68s55.46,10.73,76.91,31.89A130.36,130.36,0,0,1,226.48,128,130.45,130.45,0,0,1,204.91,156.12ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z"/></svg>Site visitors, 7 days</div><div class="v" id="kVis">–</div><span class="d mut" id="kVisD">Google Analytics</span></div>
+    <div class="card kpi need"><div class="l"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></svg>Need a look</div><div class="v" id="kQuiet">0</div><span class="d mut">Activated, no scans in 14 days</span></div>
+  </div>
+  <div class="ch-h" style="margin:4px 2px 10px"><h2>Products at a glance</h2><a class="mut" data-go="products" style="cursor:pointer">See products</a></div>
+  <div class="ptiles" id="ptiles"></div>
+  <div class="grid2">
+    <div class="card ch"><div class="ch-h"><h2>Scans and activations, last 30 days</h2><div class="legend"><span><i style="background:#2E9D52"></i>Scans</span><span><i style="background:#9BEBBB"></i>Activations</span></div></div><div class="chart" id="chMain"></div></div>
+    <div class="card ch"><div class="ch-h"><h2>Latest activations</h2><a class="mut" data-go="cards" style="cursor:pointer">See all</a></div><div class="list" id="latest"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-products">
+  <div class="ph"><div><h1>Products</h1><p>Activations and scans for each kind of card, all time.</p></div></div>
+  <div class="card"><table><thead><tr><th>Product</th><th class="num">Codes</th><th class="num">Activated</th><th class="num">Activation rate</th><th class="num">Scans</th><th class="num">Scans per card</th></tr></thead><tbody id="prodBody"></tbody></table>
+  <div class="tfoot"><span>Each card only records its kind (Google review, social or menu), so review stands and review cards count together. Color and pack size need the code batches labeled.</span></div></div>
+</section>
+
+<section class="view" id="v-customers">
+  <div class="ph"><div><h1>Customers</h1><p>Everyone with an account, newest first.</p></div></div>
+  <div class="card"><div class="tbar" id="custChips"><button class="chip on" data-f="all">All <em id="cAll"></em></button><button class="chip" data-f="week">Joined in the last 7 days</button><button class="chip" data-f="multi">2 or more cards</button><button class="chip" data-f="none">No scans yet</button></div>
+  <table><thead><tr><th>Customer</th><th>Joined</th><th class="num">Cards</th><th class="num">Scans</th><th>Last scan</th><th>Last 14 days</th></tr></thead><tbody id="custBody"></tbody></table>
+  <div class="tfoot"><span id="custCount"></span></div></div>
+</section>
+
+<section class="view" id="v-cards">
+  <div class="ph"><div><h1>Cards</h1><p>Every card code, who owns it and where it points.</p></div></div>
+  <div class="card"><div class="tbar" id="cardChips"><button class="chip on" data-f="all">All <em id="fAll"></em></button><button class="chip" data-f="act">Activated <em id="fAct"></em></button><button class="chip" data-f="today">Activated today <em id="fToday"></em></button><button class="chip" data-f="no">Not activated <em id="fNo"></em></button><button class="chip" data-f="quiet">No scans in 14 days <em id="fQuiet"></em></button></div>
+  <table><thead><tr><th>Card</th><th>Status</th><th>Owner</th><th>Points to</th><th>Activated</th><th class="num">Scans</th><th>Last scan</th></tr></thead><tbody id="cardBody"></tbody></table>
+  <div class="tfoot"><span id="cardCount"></span><span id="cardMore"></span></div></div>
+</section>
+
+<section class="view" id="v-scans">
+  <div class="ph"><div><h1>Scans</h1><p>Every tap and QR scan across all customers.</p></div></div>
+  <div class="grid2">
+    <div class="card ch"><div class="ch-h"><h2>Latest scans</h2><small>One line per card, newest first</small></div><div class="list feed" id="feed"></div></div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card ch"><div class="ch-h"><h2>Phones</h2></div><div id="byDev"></div></div>
+      <div class="card ch"><div class="ch-h"><h2>Top cities</h2></div><div id="byCity"></div></div>
+      <div class="card ch"><div class="ch-h"><h2>Busiest hours</h2><small>Server time (UTC)</small></div><div class="chart" style="height:150px" id="chHour"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-web">
+  <div class="ph"><div><h1>Website</h1><p>Visitors and pages on ngtapz.com, from Google Analytics.</p></div><span class="upd" id="webUpd"></span></div>
+  <div id="webBody"></div>
+</section>
+</main>
+</div>
+</div>
+<nav class="tabs"><a data-v="home" class="on"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg>Home</a><a data-v="products"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M246.15,133.18,146.83,33.86A19.85,19.85,0,0,0,132.69,28H40A12,12,0,0,0,28,40v92.69a19.85,19.85,0,0,0,5.86,14.14l99.32,99.32a20,20,0,0,0,28.28,0l84.69-84.69A20,20,0,0,0,246.15,133.18Zm-98.83,93.17L52,131V52h79l95.32,95.32ZM104,88A16,16,0,1,1,88,72,16,16,0,0,1,104,88Z"/></svg>Products</a><a data-v="customers"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg>Customers</a><a data-v="cards"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M180,72H36A20,20,0,0,0,16,92V204a20,20,0,0,0,20,20H180a20,20,0,0,0,20-20V92A20,20,0,0,0,180,72Zm-4,128H40V96H176ZM240,52V176a12,12,0,0,1-24,0V56H64a12,12,0,0,1,0-24H220A20,20,0,0,1,240,52Z"/></svg>Cards</a><a data-v="web"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm83.13,96H179.56a144.3,144.3,0,0,0-21.35-66.36A84.22,84.22,0,0,1,211.13,116ZM128,207c-9.36-10.81-24.46-33.13-27.45-67h54.94a119.74,119.74,0,0,1-17.11,52.77A108.61,108.61,0,0,1,128,207Zm-27.45-91a119.74,119.74,0,0,1,17.11-52.77A108.61,108.61,0,0,1,128,49c9.36,10.81,24.46,33.13,27.45,67ZM97.79,49.64A144.3,144.3,0,0,0,76.44,116H44.87A84.22,84.22,0,0,1,97.79,49.64ZM44.87,140H76.44a144.3,144.3,0,0,0,21.35,66.36A84.22,84.22,0,0,1,44.87,140Zm113.34,66.36A144.3,144.3,0,0,0,179.56,140h31.57A84.22,84.22,0,0,1,158.21,206.36Z"/></svg>Website</a></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Details"></aside>
+<script>
+(function(){
+const IC={"home": "<path d=\"M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z\"/>", "users": "<path d=\"M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z\"/>", "cards": "<path d=\"M180,72H36A20,20,0,0,0,16,92V204a20,20,0,0,0,20,20H180a20,20,0,0,0,20-20V92A20,20,0,0,0,180,72Zm-4,128H40V96H176ZM240,52V176a12,12,0,0,1-24,0V56H64a12,12,0,0,1,0-24H220A20,20,0,0,1,240,52Z\"/>", "scan": "<path d=\"M100,36H56A20,20,0,0,0,36,56v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,100,36ZM96,96H60V60H96Zm4,40H56a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,100,136Zm-4,60H60V160H96ZM200,36H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,60H160V60h36Zm-60,76V148a12,12,0,0,1,24,0v24a12,12,0,0,1-24,0Zm84-8a12,12,0,0,1-12,12H196v32a12,12,0,0,1-12,12H148a12,12,0,0,1,0-24h24V148a12,12,0,0,1,24,0v4h12A12,12,0,0,1,220,164Z\"/>", "web": "<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm83.13,96H179.56a144.3,144.3,0,0,0-21.35-66.36A84.22,84.22,0,0,1,211.13,116ZM128,207c-9.36-10.81-24.46-33.13-27.45-67h54.94a119.74,119.74,0,0,1-17.11,52.77A108.61,108.61,0,0,1,128,207Zm-27.45-91a119.74,119.74,0,0,1,17.11-52.77A108.61,108.61,0,0,1,128,49c9.36,10.81,24.46,33.13,27.45,67ZM97.79,49.64A144.3,144.3,0,0,0,76.44,116H44.87A84.22,84.22,0,0,1,97.79,49.64ZM44.87,140H76.44a144.3,144.3,0,0,0,21.35,66.36A84.22,84.22,0,0,1,44.87,140Zm113.34,66.36A144.3,144.3,0,0,0,179.56,140h31.57A84.22,84.22,0,0,1,158.21,206.36Z\"/>", "search": "<path d=\"M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z\"/>", "gear": "<path d=\"M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm113.86-49.57A12,12,0,0,0,236,98.34L208.21,82.49l-.11-31.31a12,12,0,0,0-4.25-9.12,116,116,0,0,0-38-21.41,12,12,0,0,0-9.68.89L128,37.27,99.83,21.53a12,12,0,0,0-9.7-.9,116.06,116.06,0,0,0-38,21.47,12,12,0,0,0-4.24,9.1l-.14,31.34L20,98.35a12,12,0,0,0-5.85,8.11,110.7,110.7,0,0,0,0,43.11A12,12,0,0,0,20,157.66l27.82,15.85.11,31.31a12,12,0,0,0,4.25,9.12,116,116,0,0,0,38,21.41,12,12,0,0,0,9.68-.89L128,218.73l28.14,15.74a12,12,0,0,0,9.7.9,116.06,116.06,0,0,0,38-21.47,12,12,0,0,0,4.24-9.1l.14-31.34,27.81-15.81a12,12,0,0,0,5.85-8.11A110.7,110.7,0,0,0,241.86,106.43Zm-22.63,33.18-26.88,15.28a11.94,11.94,0,0,0-4.55,4.59c-.54,1-1.11,1.93-1.7,2.88a12,12,0,0,0-1.83,6.31L184.13,199a91.83,91.83,0,0,1-21.07,11.87l-27.15-15.19a12,12,0,0,0-5.86-1.53h-.29c-1.14,0-2.3,0-3.44,0a12.08,12.08,0,0,0-6.14,1.51L93,210.82A92.27,92.27,0,0,1,71.88,199l-.11-30.24a12,12,0,0,0-1.83-6.32c-.58-.94-1.16-1.91-1.7-2.88A11.92,11.92,0,0,0,63.7,155L36.8,139.63a86.53,86.53,0,0,1,0-23.24l26.88-15.28a12,12,0,0,0,4.55-4.58c.54-1,1.11-1.94,1.7-2.89a12,12,0,0,0,1.83-6.31L71.87,57A91.83,91.83,0,0,1,92.94,45.17l27.15,15.19a11.92,11.92,0,0,0,6.15,1.52c1.14,0,2.3,0,3.44,0a12.08,12.08,0,0,0,6.14-1.51L163,45.18A92.27,92.27,0,0,1,184.12,57l.11,30.24a12,12,0,0,0,1.83,6.32c.58.94,1.16,1.91,1.7,2.88A11.92,11.92,0,0,0,192.3,101l26.9,15.33A86.53,86.53,0,0,1,219.23,139.61Z\"/>", "bell": "<path d=\"M225.29,165.93C216.61,151,212,129.57,212,104a84,84,0,0,0-168,0c0,25.58-4.59,47-13.27,61.93A20.08,20.08,0,0,0,30.66,186,19.77,19.77,0,0,0,48,196H84.18a44,44,0,0,0,87.64,0H208a19.77,19.77,0,0,0,17.31-10A20.08,20.08,0,0,0,225.29,165.93ZM128,212a20,20,0,0,1-19.6-16h39.2A20,20,0,0,1,128,212ZM54.66,172C63.51,154,68,131.14,68,104a60,60,0,0,1,120,0c0,27.13,4.48,50,13.33,68Z\"/>", "up": "<path d=\"M244,56v64a12,12,0,0,1-24,0V85l-75.51,75.52a12,12,0,0,1-17,0L96,129,32.49,192.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0L136,135l67-67H168a12,12,0,0,1,0-24h64A12,12,0,0,1,244,56Z\"/>", "down": "<path d=\"M244,128v64a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h35l-67-67-31.51,31.52a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L96,119l31.51-31.52a12,12,0,0,1,17,0L220,163V128a12,12,0,0,1,24,0Z\"/>", "arrow": "<path d=\"M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z\"/>", "check": "<path d=\"M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z\"/>", "warn": "<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z\"/>", "clock": "<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z\"/>", "star": "<path d=\"M243,96a20.33,20.33,0,0,0-17.74-14l-56.59-4.57L146.83,24.62a20.36,20.36,0,0,0-37.66,0L87.35,77.44,30.76,82A20.45,20.45,0,0,0,19.1,117.88l43.18,37.24-13.2,55.7A20.37,20.37,0,0,0,79.57,233L128,203.19,176.43,233a20.39,20.39,0,0,0,30.49-22.15l-13.2-55.7,43.18-37.24A20.43,20.43,0,0,0,243,96ZM172.53,141.7a12,12,0,0,0-3.84,11.86L181.58,208l-47.29-29.08a12,12,0,0,0-12.58,0L74.42,208l12.89-54.4a12,12,0,0,0-3.84-11.86L41.2,105.24l55.4-4.47a12,12,0,0,0,10.13-7.38L128,41.89l21.27,51.5a12,12,0,0,0,10.13,7.38l55.4,4.47Z\"/>", "ig": "<path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM176,20H80A60.07,60.07,0,0,0,20,80v96a60.07,60.07,0,0,0,60,60h96a60.07,60.07,0,0,0,60-60V80A60.07,60.07,0,0,0,176,20Zm36,156a36,36,0,0,1-36,36H80a36,36,0,0,1-36-36V80A36,36,0,0,1,80,44h96a36,36,0,0,1,36,36ZM196,76a16,16,0,1,1-16-16A16,16,0,0,1,196,76Z\"/>", "menu": "<path d=\"M232,44H160a43.86,43.86,0,0,0-32,13.85A43.86,43.86,0,0,0,96,44H24A12,12,0,0,0,12,56V200a12,12,0,0,0,12,12H96a20,20,0,0,1,20,20,12,12,0,0,0,24,0,20,20,0,0,1,20-20h72a12,12,0,0,0,12-12V56A12,12,0,0,0,232,44ZM96,188H36V68H96a20,20,0,0,1,20,20V192.81A43.79,43.79,0,0,0,96,188Zm124,0H160a43.71,43.71,0,0,0-20,4.83V88a20,20,0,0,1,20-20h60Z\"/>", "x": "<path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/>", "link": "<path d=\"M87.5,151.52l64-64a12,12,0,0,1,17,17l-64,64a12,12,0,0,1-17-17Zm131-114a60.08,60.08,0,0,0-84.87,0L103.51,67.61a12,12,0,0,0,17,17l30.07-30.06a36,36,0,0,1,50.93,50.92L171.4,135.52a12,12,0,1,0,17,17l30.08-30.06A60.09,60.09,0,0,0,218.45,37.55ZM135.52,171.4l-30.07,30.08a36,36,0,0,1-50.92-50.93l30.06-30.07a12,12,0,0,0-17-17L37.55,133.58a60,60,0,0,0,84.88,84.87l30.06-30.07a12,12,0,0,0-17-17Z\"/>", "phone": "<path d=\"M176,12H80A28,28,0,0,0,52,40V216a28,28,0,0,0,28,28h96a28,28,0,0,0,28-28V40A28,28,0,0,0,176,12ZM76,76H180V180H76Zm4-40h96a4,4,0,0,1,4,4V52H76V40A4,4,0,0,1,80,36Zm96,184H80a4,4,0,0,1-4-4V204H180v12A4,4,0,0,1,176,220Z\"/>", "pin": "<path d=\"M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z\"/>", "export": "<path d=\"M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z\"/>", "filter": "<path d=\"M204,136a12,12,0,0,1-12,12H64a12,12,0,0,1,0-24H192A12,12,0,0,1,204,136Zm28-60H24a12,12,0,0,0,0,24H232a12,12,0,0,0,0-24Zm-80,96H104a12,12,0,0,0,0,24h48a12,12,0,0,0,0-24Z\"/>", "dots": "<path d=\"M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z\"/>", "eye": "<path d=\"M251,123.13c-.37-.81-9.13-20.26-28.48-39.61C196.63,57.67,164,44,128,44S59.37,57.67,33.51,83.52C14.16,102.87,5.4,122.32,5,123.13a12.08,12.08,0,0,0,0,9.75c.37.82,9.13,20.26,28.49,39.61C59.37,198.34,92,212,128,212s68.63-13.66,94.48-39.51c19.36-19.35,28.12-38.79,28.49-39.61A12.08,12.08,0,0,0,251,123.13Zm-46.06,33C183.47,177.27,157.59,188,128,188s-55.47-10.73-76.91-31.88A130.36,130.36,0,0,1,29.52,128,130.45,130.45,0,0,1,51.09,99.89C72.54,78.73,98.41,68,128,68s55.46,10.73,76.91,31.89A130.36,130.36,0,0,1,226.48,128,130.45,130.45,0,0,1,204.91,156.12ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z\"/>", "cursor": "<path d=\"M224.15,179.17l-46.82-46.82,37.92-13.51c.26-.09.51-.19.76-.3a20,20,0,0,0-1.76-37.27L54.16,29A20,20,0,0,0,29,54.16L81.27,214.24A20,20,0,0,0,118.54,216c.11-.25.21-.5.3-.76l13.51-37.92,46.83,46.82a20,20,0,0,0,28.28,0l16.69-16.68A20,20,0,0,0,224.15,179.17Zm-30.83,25.17-48.48-48.48A20,20,0,0,0,130.7,150a20.47,20.47,0,0,0-3.73.35A20,20,0,0,0,112.35,162c-.11.25-.2.5-.3.76L100.4,195.5,54.29,54.29,195.5,100.4l-32.71,11.65c-.25.09-.51.19-.76.3a20,20,0,0,0-6.16,32.48h0l48.48,48.48ZM84,16V12a12,12,0,0,1,24,0v4a12,12,0,0,1-24,0ZM12,108a12,12,0,0,1,0-24h4a12,12,0,0,1,0,24ZM120.62,24.21l4-12a12,12,0,0,1,22.77,7.58l-4,12a12,12,0,0,1-22.77-7.58Zm-81.23,104a12,12,0,0,1-7.59,15.17l-12,4a12,12,0,1,1-7.59-22.76l12-4A12,12,0,0,1,39.39,128.21Z\"/>", "chev": "<path d=\"M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z\"/>", "plus": "<path d=\"M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z\"/>", "tag": "<path d=\"M246.15,133.18,146.83,33.86A19.85,19.85,0,0,0,132.69,28H40A12,12,0,0,0,28,40v92.69a19.85,19.85,0,0,0,5.86,14.14l99.32,99.32a20,20,0,0,0,28.28,0l84.69-84.69A20,20,0,0,0,246.15,133.18Zm-98.83,93.17L52,131V52h79l95.32,95.32ZM104,88A16,16,0,1,1,88,72,16,16,0,0,1,104,88Z\"/>", "arrows": "<path d=\"M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z\"/>", "lock": "<path d=\"M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z\"/>"};
+const ic=k=>'<svg viewBox="0 0 256 256" aria-hidden="true">'+IC[k]+'</svg>';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API='/hq-wwrbktayrm/api/';
+const T={review:['Google review','t-rev','star'],social:['Social','t-soc','ig'],menu:['Menu','t-men','menu']};
+const tt=t=>T[t]||['Other','t-men','cards'];
+const COL=['#5B7FD6','#C2410C','#0E7490','#7C3AED','#B0306A','#1E7C3F','#A16207','#334155'];
+const colFor=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return COL[h%COL.length]};
+const day=d=>d.toISOString().slice(0,10);
+const today=day(new Date());
+const daysAgo=n=>day(new Date(Date.now()-n*864e5));
+function rel(iso){if(!iso)return 'Never';const s=(Date.now()-new Date(iso))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hr ago';if(s<172800)return 'Yesterday';if(s<604800)return Math.floor(s/86400)+' days ago';return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function dshort(iso){return iso?new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:new Date(iso).getFullYear()===new Date().getFullYear()?undefined:'numeric'}):''}
+function host(u){try{const x=new URL(u);return (x.hostname.replace(/^www\./,'')+x.pathname).replace(/\/$/,'')}catch{return u||''}}
+function sumRange(byDate,from,to){let t=0;for(const[d,n]of Object.entries(byDate||{}))if(d>=from&&d<=to)t+=n;return t}
+function spark(v){if(!v.length)return '';const m=Math.max(1,...v);return '<svg class="spark" viewBox="0 0 84 24" preserveAspectRatio="none"><polyline fill="none" stroke="#2E9D52" stroke-width="2" vector-effect="non-scaling-stroke" points="'+v.map((n,i)=>(i*84/(v.length-1)).toFixed(1)+','+(22-n/m*19).toFixed(1)).join(' ')+'"/></svg>'}
+function bars(el,rows){if(!rows.length){$(el).innerHTML='<div class="empty">No data yet</div>';return}const m=Math.max(1,...rows.map(x=>x[1]));$(el).innerHTML=rows.map(([l,v])=>'<div class="bar-row"><span class="bl">'+esc(l)+'</span><span class="bv">'+Number(v).toLocaleString()+'</span><span class="bg"><i style="width:'+(v/m*100).toFixed(0)+'%"></i></span></div>').join('')}
+function chart(el,series,labels,colors,kind){const W=700,H=220,P=26;const m=Math.max(1,...series.flat())*1.15;const n=labels.length;const x=i=>P+i*(W-P*2)/Math.max(1,n-1);const y=v=>H-P-(v/m)*(H-P*2);let s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';for(let g=0;g<4;g++){const yy=P+g*(H-P*2)/3;s+='<line x1="'+P+'" x2="'+(W-P)+'" y1="'+yy+'" y2="'+yy+'" stroke="#EEF1EE"/>'}
+ if(kind==='bars'){const bw=(W-P*2)/n*0.6;series[0].forEach((v,i)=>{const xx=P+i*(W-P*2)/n+bw*0.33;s+='<rect x="'+xx+'" y="'+y(v)+'" width="'+bw+'" height="'+(H-P-y(v))+'" rx="3" fill="'+colors[0]+'"/>'})}
+ else series.forEach((sr,k)=>{const pts=sr.map((v,i)=>x(i)+','+y(v)).join(' ');if(k===0)s+='<polygon points="'+x(0)+','+(H-P)+' '+pts+' '+x(sr.length-1)+','+(H-P)+'" fill="'+colors[k]+'" opacity=".1"/>';s+='<polyline points="'+pts+'" fill="none" stroke="'+colors[k]+'" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'});
+ const step=Math.ceil(n/7);labels.forEach((l,i)=>{if(kind==='bars'?i%2===0:(i%step===0||i===n-1))s+='<text x="'+(kind==='bars'?P+(i+.5)*(W-P*2)/n:x(i))+'" y="'+(H-6)+'" font-size="11" fill="#8A918B" text-anchor="middle" font-family="Plus Jakarta Sans">'+l+'</text>'});
+ $(el).innerHTML=s+'</svg>'}
+
+let CARDS=[],USERS=[],byEmail={},cardFilter='all',custFilter='all';
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');
+async function getJSON(u){const r=await fetch(u,{credentials:'same-origin',cache:'no-store'});if(r.status===403)throw new Error('locked');const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j}
+async function loadPrefix(p,out){const j=await getJSON(API+'cards?p='+encodeURIComponent(p));if(j.split){for(let i=0;i<CH.length;i+=6)await Promise.all(CH.slice(i,i+6).map(c=>loadPrefix(p+c,out)))}else{out.push(...j.cards);$('loadTxt').textContent='Loading your cards… '+out.length}}
+async function load(){
+ $('loading').style.display='flex';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ try{const out=[];await loadPrefix('',out);CARDS=out;const u=await getJSON(API+'customers');USERS=u.users;}
+ catch(e){$('loadTxt').textContent=e.message==='not_connected'?'Card data is not connected to this page yet. See the setup steps in the chat.':e.message==='locked'?'Please sign in again.':'Something went wrong loading the data. Try Refresh.';$('loading').querySelector('.spin').style.display='none';return}
+ $('loading').style.display='none';
+ byEmail={};CARDS.forEach(c=>{if(c.email)(byEmail[c.email]=byEmail[c.email]||[]).push(c)});
+ render();show(location.hash.slice(1)||'home');$('upd').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+ loadSite();
+}
+const act=()=>CARDS.filter(c=>c.activated);
+const quiet=c=>c.activated&&c.setupDate&&c.setupDate.slice(0,10)<=daysAgo(14)&&sumRange(c.byDate,daysAgo(13),today)===0;
+function render(){
+ const A=act(),wk=daysAgo(6),pwk0=daysAgo(13),pwk1=daysAgo(7);
+ const custWithCards=USERS.filter(u=>(byEmail[u.email]||[]).some(c=>c.activated));
+ $('kCust').textContent=custWithCards.length.toLocaleString();$('kCustD').textContent=USERS.filter(u=>u.createdAt&&u.createdAt.slice(0,10)>=wk).length+' joined in the last 7 days';
+ $('kAct').textContent=A.length.toLocaleString();$('kActD').textContent=A.filter(c=>c.setupDate&&c.setupDate.slice(0,10)>=wk).length+' in the last 7 days';
+ const tod=A.filter(c=>c.setupDate&&c.setupDate.slice(0,10)===today);$('kToday').textContent=tod.length;
+ const lastAct=A.map(c=>c.setupDate).filter(Boolean).sort().pop();$('kTodayD').textContent=lastAct?'Last one '+rel(lastAct):'';
+ const s7=A.reduce((t,c)=>t+sumRange(c.byDate,wk,today),0),sp=A.reduce((t,c)=>t+sumRange(c.byDate,pwk0,pwk1),0);
+ $('kScan').textContent=s7.toLocaleString();const ch=sp?Math.round((s7-sp)/sp*100):null;$('kScanD').innerHTML=ch===null?'<span class="mut">No scans the week before</span>':'<span class="'+(ch>=0?'up':'dn')+'">'+ic(ch>=0?'up':'down')+(ch>=0?'+':'')+ch+'% vs the week before</span>';
+ $('kQuiet').textContent=A.filter(quiet).length;
+ $('nCust').textContent=custWithCards.length;$('nCards').textContent=A.length;
+ /* products */
+ const groups={};CARDS.forEach(c=>{const k=c.type||'other';const g=groups[k]=groups[k]||{codes:0,act:0,scans:0};g.codes++;if(c.activated){g.act++;g.scans+=c.scans}});
+ const order=['review','menu','social','other'].filter(k=>groups[k]);
+ $('ptiles').innerHTML=order.map(k=>{const g=groups[k];return '<button class="card pt" data-go="products"><span class="li" style="padding:0;border:0"><span class="ic '+tt(k)[1]+'" style="width:52px;height:52px;border-radius:14px">'+ic(tt(k)[2])+'</span></span><div><b>'+tt(k)[0]+' cards</b><div class="st"><div><span>Activated</span><em>'+g.act.toLocaleString()+'</em></div><div><span>Scans</span><em>'+g.scans.toLocaleString()+'</em></div></div></div><span class="go">'+ic('chev')+'</span></button>'}).join('');
+ $('prodBody').innerHTML=order.map(k=>{const g=groups[k];const r=g.codes?Math.round(g.act/g.codes*100):0;return '<tr><td><div class="who"><span class="li" style="padding:0;border:0"><span class="ic '+tt(k)[1]+'">'+ic(tt(k)[2])+'</span></span><div><b>'+tt(k)[0]+' cards</b><span>'+(k==='review'?'Stands and cards together':'All colors and packs')+'</span></div></div></td><td class="num hide-m">'+g.codes.toLocaleString()+'</td><td class="num">'+g.act.toLocaleString()+'</td><td class="num hide-m"><span class="rate"><i><u style="width:'+r+'%"></u></i>'+r+'%</span></td><td class="num">'+g.scans.toLocaleString()+'</td><td class="num hide-m">'+(g.act?(g.scans/g.act).toFixed(1):'0')+'</td></tr>'}).join('');
+ /* chart */
+ const labels=[],sc=[],ac=[];for(let i=29;i>=0;i--){const d=daysAgo(i);labels.push(new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}));sc.push(A.reduce((t,c)=>t+((c.byDate||{})[d]||0),0));ac.push(A.filter(c=>c.setupDate&&c.setupDate.slice(0,10)===d).length)}
+ const mx=Math.max(1,...sc),ma=Math.max(1,...ac);chart('chMain',[sc,ac.map(v=>v*mx/ma*0.6)],labels,['#2E9D52','#9BEBBB']);
+ const latest=A.filter(c=>c.setupDate).sort((a,b)=>b.setupDate.localeCompare(a.setupDate)).slice(0,6);
+ $('latest').innerHTML=latest.map(c=>'<div class="li"><span class="ic '+tt(c.type)[1]+'">'+ic(tt(c.type)[2])+'</span><div><b>'+esc(c.email)+'</b><span class="s"><span class="code">'+esc(c.id)+'</span> · '+tt(c.type)[0]+'</span></div><span class="r">'+rel(c.setupDate)+'</span></div>').join('')||'<div class="empty">No activations yet</div>';
+ /* scans view */
+ const dev={},city={},hour=Array(24).fill(0);A.forEach(c=>{for(const[k,v]of Object.entries(c.byDevice||{}))dev[k]=(dev[k]||0)+v;(c.byCity||[]).forEach(([k,v])=>city[k]=(city[k]||0)+v);for(const[h,v]of Object.entries(c.byHour||{}))hour[+h]+=v});
+ bars('byDev',Object.entries(dev).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k.charAt(0).toUpperCase()+k.slice(1),v]));
+ bars('byCity',Object.entries(city).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>[k.replace(/\|/g,', '),v]));
+ chart('chHour',[hour],hour.map((_,i)=>i===0?'12a':i<12?i+'a':i===12?'12p':(i-12)+'p'),['#9BEBBB'],'bars');
+ $('feed').innerHTML=A.filter(c=>c.lastScan).sort((a,b)=>b.lastScan.localeCompare(a.lastScan)).slice(0,12).map(c=>'<div class="li"><span class="ic '+tt(c.type)[1]+'">'+ic(tt(c.type)[2])+'</span><div><b>'+esc(c.email||'')+' <span class="code" style="font-weight:600;color:#8A918B">'+esc(c.id)+'</span></b><span class="s">'+c.scans.toLocaleString()+' scans in total</span></div><span class="r">'+rel(c.lastScan)+'</span></div>').join('')||'<div class="empty">No scans yet</div>';
+ renderCards();renderCust();
+}
+function cardList(){const q=$('q').value.trim().toLowerCase();let l=CARDS.filter(c=>{if(cardFilter==='act')return c.activated;if(cardFilter==='today')return c.activated&&c.setupDate&&c.setupDate.slice(0,10)===today;if(cardFilter==='no')return !c.activated;if(cardFilter==='quiet')return quiet(c);return true});
+ if(q)l=l.filter(c=>(c.id+' '+(c.email||'')+' '+(c.to||'')).toLowerCase().includes(q));
+ return l.sort((a,b)=>(b.setupDate||'').localeCompare(a.setupDate||'')||a.id.localeCompare(b.id))}
+function renderCards(){const A=act();$('fAll').textContent=CARDS.length;$('fAct').textContent=A.length;$('fToday').textContent=A.filter(c=>c.setupDate&&c.setupDate.slice(0,10)===today).length;$('fNo').textContent=CARDS.length-A.length;$('fQuiet').textContent=A.filter(quiet).length;
+ const l=cardList(),shown=l.slice(0,300);
+ $('cardBody').innerHTML=shown.map(c=>'<tr class="cl" data-k="'+esc(c.id)+'"><td><div class="who"><span class="li" style="padding:0;border:0"><span class="ic '+tt(c.type)[1]+'">'+ic(tt(c.type)[2])+'</span></span><div><b class="code">'+esc(c.id)+'</b><span>'+tt(c.type)[0]+'</span></div></div></td><td>'+(c.activated?(c.scans?'<span class="pill ok"><i></i>Active</span>':'<span class="pill warn"><i></i>No scans yet</span>'):'<span class="pill wait"><i></i>Not activated</span>')+'</td><td class="hide-m">'+(c.email?esc(c.email):'<span class="mut">None</span>')+'</td><td class="hide-m">'+(c.to?'<span class="dest" title="'+esc(c.to)+'">'+ic('link')+esc(host(c.to))+'</span>':'<span class="mut">Not set</span>')+'</td><td class="hide-m">'+(c.setupDate?dshort(c.setupDate):'<span class="mut">Not yet</span>')+'</td><td class="num sc">'+c.scans.toLocaleString()+'</td><td class="hide-m">'+rel(c.lastScan)+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">No cards match.</td></tr>';
+ $('cardCount').textContent=l.length.toLocaleString()+' cards';$('cardMore').textContent=l.length>300?'Showing the first 300. Search to narrow it down.':''}
+function custList(){const q=$('q').value.trim().toLowerCase();const wk=daysAgo(6);
+ let l=USERS.map(u=>{const cs=byEmail[u.email]||[];const scans=cs.reduce((t,c)=>t+c.scans,0);const last=cs.map(c=>c.lastScan).filter(Boolean).sort().pop()||null;const sp=Array.from({length:14},(_,i)=>cs.reduce((t,c)=>t+((c.byDate||{})[daysAgo(13-i)]||0),0));return Object.assign({},u,{cs,scans,last,sp})});
+ l=l.filter(u=>{if(custFilter==='week')return u.createdAt&&u.createdAt.slice(0,10)>=wk;if(custFilter==='multi')return u.cs.length>1;if(custFilter==='none')return u.cs.length&&!u.scans;return true});
+ if(q)l=l.filter(u=>(u.email+' '+u.name+' '+u.cs.map(c=>c.id).join(' ')).toLowerCase().includes(q));
+ return l.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''))}
+let CL=[];
+function renderCust(){CL=custList();$('cAll').textContent=USERS.length;
+ $('custBody').innerHTML=CL.slice(0,300).map((u,i)=>'<tr class="cl" data-c="'+i+'"><td><div class="who"><i style="background:'+colFor(u.email)+'">'+esc((u.name||u.email).charAt(0).toUpperCase())+'</i><div><b>'+esc(u.name||u.email)+'</b><span>'+(u.name?esc(u.email):'')+'</span></div></div></td><td class="hide-m">'+dshort(u.createdAt)+'</td><td class="num">'+u.cs.length+(u.cs.length===1?' card':' cards')+'</td><td class="num hide-m">'+u.scans.toLocaleString()+'</td><td class="hide-m">'+rel(u.last)+'</td><td class="hide-m">'+spark(u.sp)+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">No customers match.</td></tr>';
+ $('custCount').textContent=CL.length.toLocaleString()+' customers'}
+/* drawer */
+function openDrawer(h){$('drawer').innerHTML=h;document.body.classList.add('open')}
+function close(){document.body.classList.remove('open')}
+$('scrim').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('drawer').addEventListener('click',e=>{if(e.target.closest('.x'))close()});
+function custHTML(email){const u=USERS.find(x=>x.email===email)||{email,name:'',createdAt:null};const cs=byEmail[email]||[];const scans=cs.reduce((t,c)=>t+c.scans,0);const sp=Array.from({length:30},(_,i)=>cs.reduce((t,c)=>t+((c.byDate||{})[daysAgo(29-i)]||0),0));
+ return '<div class="dh"><div style="display:flex;gap:12px;align-items:center"><i style="width:42px;height:42px;border-radius:50%;background:'+colFor(email)+';color:#fff;display:grid;place-items:center;font-weight:700;font-style:normal;flex:none">'+esc((u.name||email).charAt(0).toUpperCase())+'</i><div><h3>'+esc(u.name||email)+'</h3><span>'+esc(email)+'</span></div></div><button class="ib x" aria-label="Close">'+ic('x')+'</button></div><div class="db"><div class="facts"><div><small>Cards</small><b>'+cs.length+'</b></div><div><small>Scans</small><b>'+scans.toLocaleString()+'</b></div><div><small>Joined</small><b style="font-size:15px">'+(dshort(u.createdAt)||'–')+'</b></div></div><div class="sec"><h4>Cards</h4><div class="list">'+cs.map(k=>'<div class="li"><span class="ic '+tt(k.type)[1]+'">'+ic(tt(k.type)[2])+'</span><div style="min-width:0"><b class="code">'+esc(k.id)+'</b><span class="s" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(host(k.to))+'</span></div><span class="r">'+k.scans.toLocaleString()+' scans<br>'+rel(k.lastScan)+'</span></div>').join('')+'</div></div><div class="sec"><h4>Scans, last 30 days</h4>'+spark(sp).replace('class="spark"','style="width:100%;height:60px"')+'</div><div class="note ok">'+ic('check')+'<span>Read only. To change where a card points, the customer uses their dashboard.</span></div></div>'}
+$('custBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-c]');if(tr)openDrawer(custHTML(CL[+tr.dataset.c].email))});
+$('cardBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;const c=CARDS.find(x=>x.id===tr.dataset.k);if(c.email)openDrawer(custHTML(c.email));else openDrawer('<div class="dh"><div><h3 class="code">'+esc(c.id)+'</h3><span>'+tt(c.type)[0]+' card · not activated yet</span></div><button class="ib x" aria-label="Close">'+ic('x')+'</button></div><div class="db"><div class="note">'+ic('warn')+'<span>This code is registered but nobody has activated it yet.</span></div></div>')});
+$('cardChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;cardFilter=b.dataset.f;[...$('cardChips').querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b));renderCards()});
+$('custChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;custFilter=b.dataset.f;[...$('custChips').querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b));renderCust()});
+$('q').addEventListener('input',()=>{const v=document.querySelector('.view.on');if(!v||!/customers|cards/.test(v.id))show('cards');renderCards();renderCust()});
+$('refresh').onclick=load;
+$('csv').onclick=()=>{const rows=[['card','type','activated','owner','points_to','activated_on','scans','last_scan']].concat(cardList().map(c=>[c.id,c.type||'',c.activated?'yes':'no',c.email||'',c.to||'',c.setupDate||'',c.scans,c.lastScan||'']));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ngtapz-cards-'+today+'.csv';a.click()};
+function show(v){if(!$('v-'+v))v='home';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-v],[data-go]');if(a&&$('loading').style.display==='none')show(a.dataset.v||a.dataset.go)});
+/* website */
+async function loadSite(){let j;try{j=await getJSON(API+'site')}catch(e){$('webBody').innerHTML='<div class="note">'+ic('warn')+'<span>Google Analytics could not be read just now ('+esc(e.message)+'). Try Refresh later.</span></div>';return}
+ if(!j.configured){$('kVis').textContent='–';$('kVisD').textContent='Connect Google Analytics';$('webBody').innerHTML='<div class="card ch"><div class="ch-h"><h2>Connect Google Analytics</h2></div><p style="color:var(--ink2)">This tab fills in by itself once Google Analytics is connected. Numbers refresh twice a day.</p><ol class="steps"><li>In Google Cloud, create a service account and turn on the Google Analytics Data API.</li><li>In Google Analytics, open Admin, then Property access management, and add the service account email as a Viewer.</li><li>In Cloudflare, open the ngtapz-com Pages project, then Settings, Variables and Secrets. Add GA_PROPERTY_ID and add the service account JSON key as the secret GA_SA_KEY.</li></ol></div>';return}
+ const tot=j.totals||[];const v7=tot[0]?tot[0][0]:0,v7p=tot[1]?tot[1][0]:0,pv7=tot[0]?tot[0][1]:0;
+ $('kVis').textContent=v7.toLocaleString();const vc=v7p?Math.round((v7-v7p)/v7p*100):null;$('kVisD').innerHTML=vc===null?'Google Analytics':'<span class="'+(vc>=0?'up':'dn')+'">'+ic(vc>=0?'up':'down')+(vc>=0?'+':'')+vc+'% vs the week before</span>';
+ const ev=Object.fromEntries((j.events||[]).map(r=>[r[0],r[1]]));
+ $('webUpd').textContent='Google Analytics, updated '+rel(j.fetchedAt);
+ $('webBody').innerHTML='<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="card kpi"><div class="l">'+ic('users')+'Visitors, 7 days</div><div class="v">'+v7.toLocaleString()+'</div></div><div class="card kpi"><div class="l">'+ic('eye')+'Page views, 7 days</div><div class="v">'+pv7.toLocaleString()+'</div></div><div class="card kpi"><div class="l">'+ic('users')+'Visitors, 30 days</div><div class="v">'+(j.daily||[]).reduce((t,r)=>t+r[1],0).toLocaleString()+'</div><span class="d mut">Daily totals added up</span></div><div class="card kpi"><div class="l">'+ic('cursor')+'Link clicks, 30 days</div><div class="v">'+(ev.click||0).toLocaleString()+'</div><span class="d mut">Includes Buy on Amazon</span></div></div><div class="grid2"><div class="card ch"><div class="ch-h"><h2>Visitors per day, last 30 days</h2></div><div class="chart" id="chWeb"></div></div><div class="card ch"><div class="ch-h"><h2>Most visited pages</h2><small>30 days</small></div><div id="topPages"></div></div></div><div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card ch"><div class="ch-h"><h2>Where visitors come from</h2></div><div id="refs"></div></div><div class="card ch"><div class="ch-h"><h2>What visitors did</h2><small>Events, 30 days</small></div><div id="evs"></div></div></div>';
+ const d=j.daily||[];chart('chWeb',[d.map(r=>r[1])],d.map(r=>new Date(r[0].slice(0,4)+'-'+r[0].slice(4,6)+'-'+r[0].slice(6)+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})),['#2E9D52']);
+ bars('topPages',(j.pages||[]).map(r=>[(r[1]&&r[1]!=='(not set)'?r[1].replace(/\s*[|·-]\s*NGTAPZ.*$/i,'')+'  ':'')+r[0],r[2]]));
+ bars('refs',(j.sources||[]).map(r=>[r[0],r[1]]));
+ bars('evs',(j.events||[]).map(r=>[r[0].replace(/_/g,' '),r[1]]))}
+load();
+})();
+</script>
+</body>
+</html>
