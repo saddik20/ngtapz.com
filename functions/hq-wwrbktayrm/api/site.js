@@ -62,7 +62,11 @@ async function build(env) {
     report(p, t, { dateRanges: range, dimensions: [{ name: 'eventName' }], metrics: [{ name: 'eventCount' }], orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 12 }),
     report(p, t, { dateRanges: [{ startDate: '6daysAgo', endDate: 'today' }, { startDate: '13daysAgo', endDate: '7daysAgo' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }] })
   ]);
-  return { ok: true, configured: true, fetchedAt: new Date().toISOString(), daily, pages, sources, events, totals };
+  // With two date ranges Google adds a date_range_N label to each row; put this week first, last week second, numbers only
+  const byRange = {};
+  for (const row of totals) if (typeof row[0] === 'string') byRange[row[0]] = row.slice(1);
+  const tot = typeof (totals[0] || [])[0] === 'string' ? [byRange.date_range_0 || [0, 0], byRange.date_range_1 || [0, 0]] : totals;
+  return { ok: true, configured: true, fetchedAt: new Date().toISOString(), daily, pages, sources, events, totals: tot };
 }
 
 export async function onRequestGet({ request, env, waitUntil }) {
