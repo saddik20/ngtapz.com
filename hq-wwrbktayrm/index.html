@@ -216,6 +216,7 @@ th.num{text-align:right}
     <div class="card ch"><div class="ch-h"><h2>Scans and activations, last 30 days</h2><div class="legend"><span><i style="background:#2E9D52"></i>Scans</span><span><i style="background:#9BEBBB"></i>Activations</span></div></div><div class="chart" id="chMain"></div></div>
     <div class="card ch"><div class="ch-h"><h2>Latest activations</h2><a class="mut" data-go="cards" style="cursor:pointer">See all</a></div><div class="list" id="latest"></div></div>
   </div>
+  <div class="card ch" style="margin-top:16px"><div class="ch-h"><h2>Activation problems, last 90 days</h2><span class="mut" id="alN"></span></div><div class="list" id="alerts"><div class="empty">Loading…</div></div><div class="tfoot"><span>Each problem is also emailed to ngoodiezllc@gmail.com. Passwords are never saved.</span></div></div>
 </section>
 
 <section class="view" id="v-products">
@@ -297,7 +298,7 @@ async function load(){
  $('loading').style.display='none';
  byEmail={};CARDS.forEach(c=>{if(c.email)(byEmail[c.email]=byEmail[c.email]||[]).push(c)});
  render();show(location.hash.slice(1)||'home');$('upd').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
- loadSite();
+ loadSite();loadAlerts();
 }
 const act=()=>CARDS.filter(c=>c.activated);
 const quiet=c=>c.activated&&c.setupDate&&c.setupDate.slice(0,10)<=daysAgo(14)&&sumRange(c.byDate,daysAgo(13),today)===0;
@@ -364,6 +365,10 @@ function show(v){if(!$('v-'+v))v='home';document.querySelectorAll('.view').forEa
 document.addEventListener('click',e=>{const a=e.target.closest('[data-v],[data-go]');if(a&&$('loading').style.display==='none')show(a.dataset.v||a.dataset.go)});
 /* website */
 const GA_WHY={key_not_json:'The Google key saved in Cloudflare (GA_SA_KEY) is not the full key file. Make a new JSON key and paste the whole file again.',key_incomplete:'The Google key saved in Cloudflare (GA_SA_KEY) is missing parts. Make a new JSON key and paste the whole file again.',key_not_accepted:'Google did not accept the saved key. It may have been deleted in Google Cloud. Make a new JSON key and paste it again.',no_access:'The key works, but the reader account is not a Viewer on the NGTAPZ.com property yet.',wrong_property:'Google could not find the property in GA_PROPERTY_ID.',google_error:'Google did not answer just now. Try Refresh later.'};
+const AL_KIND={not_found:'Card code not found',not_found_check:'Card code not found',wrong_password:'Wrong password',other_account:'Card is on another account',no_account:'Account not found',setup_failed:'Setup failed'};
+async function loadAlerts(){let j;try{j=await getJSON(API+'alerts')}catch(e){$('alerts').innerHTML='<div class="empty">Problems could not be read just now.</div>';return}
+ const a=j.alerts||[];$('alN').textContent=a.length?a.length+(j.total>a.length?' of '+j.total:'')+' found':'';
+ $('alerts').innerHTML=a.map(x=>'<div class="li"><span class="ic">'+ic('warn')+'</span><div style="min-width:0"><b>'+esc(AL_KIND[x.kind]||'Activation problem')+' <span class="code" style="font-weight:600;color:#8A918B">'+esc(x.card||'')+'</span></b><span class="s" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.email||'No email typed yet')+' · '+esc([x.city,x.country].filter(Boolean).join(', ')||'Unknown place')+' · '+esc(x.device||'')+'</span></div><span class="r">'+rel(x.at)+'</span></div>').join('')||'<div class="empty">No activation problems. Good news.</div>'}
 async function loadSite(){let j;try{j=await getJSON(API+'site')}catch(e){const why=GA_WHY[e.message]||'Google Analytics could not be read just now. Try Refresh later.';$('webBody').innerHTML='<div class="note">'+ic('warn')+'<span>'+esc(why)+'</span></div>';return}
  if(!j.configured){$('kVis').textContent='–';$('kVisD').textContent='Connect Google Analytics';$('webBody').innerHTML='<div class="card ch"><div class="ch-h"><h2>Connect Google Analytics</h2></div><p style="color:var(--ink2)">This tab fills in by itself once Google Analytics is connected. Numbers refresh twice a day.</p><ol class="steps"><li>In Google Cloud, create a service account and turn on the Google Analytics Data API.</li><li>In Google Analytics, open Admin, then Property access management, and add the service account email as a Viewer.</li><li>In Cloudflare, open the ngtapz-com Pages project, then Settings, Variables and Secrets. Add GA_PROPERTY_ID and add the service account JSON key as the secret GA_SA_KEY.</li></ol></div>';return}
  const tot=j.totals||[];const v7=tot[0]?tot[0][0]:0,v7p=tot[1]?tot[1][0]:0,pv7=tot[0]?tot[0][1]:0;
