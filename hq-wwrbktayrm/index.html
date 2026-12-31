@@ -173,6 +173,60 @@ th.num{text-align:right}
 .ptiles{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
 @media (max-width:860px){td.num.sc{grid-column:1/-1;text-align:left;font-weight:600;color:var(--ink3);padding-left:44px}td.num.sc:after{content:' scans'}}
 .tag-note{font-size:12px;color:var(--ink3);margin-top:8px}
+
+/* ===== Depth polish (Dec 31): same look family as the customer dashboard ===== */
+body{background:radial-gradient(1100px 520px at 88% -8%,#E0F3E6 0%,rgba(224,243,230,0) 62%),linear-gradient(180deg,#F7F9F6 0%,#EDF0EB 100%);background-attachment:fixed}
+.side{background:linear-gradient(180deg,#FFFFFF 0%,#F6F8F5 100%);border-right:0;box-shadow:inset -1px 0 0 var(--line),8px 0 24px -20px rgba(16,24,20,.25)}
+.brand i{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 8px 14px -6px rgba(46,157,82,.6)}
+.nav a{transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.nav a.on{background:linear-gradient(180deg,#3AB868 0%,#23874A 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.12),0 8px 16px -8px rgba(46,157,82,.85)}
+.nav a.on .n{background:rgba(255,255,255,.22);color:#fff}
+.top{background:rgba(247,249,246,.78)}
+.card{border:1px solid rgba(22,25,23,.06);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,20,.05),0 14px 30px -16px rgba(16,24,20,.2);transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease}
+.kpi{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#FBFCFA 100%)}
+.kpi::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(46,157,82,.08),rgba(46,157,82,0) 70%);pointer-events:none}
+.kpi:hover,.ptiles>*:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,24,20,.05),0 22px 40px -18px rgba(16,24,20,.28)}
+.kpi .l{gap:9px}
+.kpi .l svg{width:30px;height:30px;padding:7px;border-radius:9px;color:#fff;background:linear-gradient(155deg,#3EC473 0%,#1E7C3F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.16),0 6px 12px -5px rgba(46,157,82,.6)}
+.kpi.need .l svg{background:linear-gradient(155deg,#F4B948 0%,#C67C08 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.16),0 6px 12px -5px rgba(227,160,30,.65)}
+.kpi .v{margin:12px 0 4px}
+.li .ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(0,0,0,.06),0 5px 10px -5px rgba(16,24,20,.22)}
+.btn,.ib,.search,.seg,.chip{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,20,.06);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover,.ib:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(16,24,20,.3)}
+.btn.pri,.seg button.on,.chip.on{background:linear-gradient(180deg,#3AB868 0%,#23874A 100%);border-color:#23874A;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -6px rgba(46,157,82,.8)}
+.av{background:linear-gradient(155deg,#3EC473,#1E7C3F);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 12px -6px rgba(46,157,82,.7)}
+.bar-row .bg{height:8px;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.bar-row .bg i{background:linear-gradient(90deg,#8FE3B0 0%,#2E9D52 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+th{background:linear-gradient(180deg,#FBFCFA,#F4F6F3)}
+.note{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.view.on{animation:hqRise .35s cubic-bezier(.2,.7,.3,1)}
+@keyframes hqRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* date picker */
+.dpw{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dpb svg{width:16px;height:16px;color:var(--green2)}
+.dp{position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:#fff;border:1px solid rgba(22,25,23,.08);border-radius:16px;box-shadow:0 24px 60px -20px rgba(16,24,20,.35),0 2px 6px rgba(16,24,20,.06);display:flex;overflow:hidden;animation:hqRise .2s ease}
+.dp[hidden]{display:none}
+.dp-pre{display:flex;flex-direction:column;gap:2px;padding:12px;border-right:1px solid var(--line);background:#FAFBF9;min-width:140px}
+.dp-pre button{text-align:left;padding:8px 10px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink2)}
+.dp-pre button:hover{background:#EEF2EE;color:var(--ink)}
+.dp-pre button.on{background:var(--mint);color:var(--green2)}
+.dp-main{padding:14px 16px}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dp-head .ib{width:32px;height:32px;border-radius:9px}
+.dp-months{display:flex;gap:22px}
+.dp-m h4{font:700 14px var(--display);text-align:center;margin-bottom:8px}
+.dp-g{display:grid;grid-template-columns:repeat(7,36px);row-gap:2px}
+.dp-g span{height:22px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink3)}
+.dp-g button{height:36px;font-size:13px;font-weight:600;border-radius:9px;color:var(--ink)}
+.dp-g button:hover:not(:disabled){background:#EEF2EE}
+.dp-g button:disabled{color:#C9CEC9;cursor:default}
+.dp-g button.in{background:var(--mint);border-radius:0;color:var(--green2)}
+.dp-g button.st,.dp-g button.en{background:linear-gradient(180deg,#3AB868,#23874A);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(46,157,82,.8)}
+.dp-g button.today:not(.st):not(.en){box-shadow:inset 0 0 0 1.5px var(--green)}
+.dp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.dp-foot b{font-size:13px}
+@media (max-width:760px){.dp{flex-direction:column;right:auto;left:0;max-width:calc(100vw - 32px)}.dp-pre{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.dp-months .dp-m+.dp-m{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -252,7 +306,7 @@ th.num{text-align:right}
 </section>
 
 <section class="view" id="v-web">
-  <div class="ph"><div><h1>Website</h1><p>Visitors and pages on ngtapz.com, from Google Analytics.</p></div><span class="upd" id="webUpd"></span></div>
+  <div class="ph"><div><h1>Website</h1><p>Visitors and pages on ngtapz.com, from Google Analytics.</p></div><div class="dpw"><span class="upd" id="webUpd"></span><button class="btn dpb" id="dpBtn" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"/></svg><span id="dpLbl">Last 30 days</span></button><div class="dp" id="dp" hidden role="dialog" aria-label="Pick dates"><div class="dp-pre" id="dpPre"></div><div class="dp-main"><div class="dp-head"><button class="ib" id="dpPrev" aria-label="Earlier month">&#8249;</button><button class="ib" id="dpNext" aria-label="Later month">&#8250;</button></div><div class="dp-months" id="dpMonths"></div><div class="dp-foot"><b id="dpSel">Pick a start day</b><span style="display:flex;gap:8px"><button class="btn" id="dpCancel">Cancel</button><button class="btn pri" id="dpApply" disabled>Apply</button></span></div></div></div></div></div>
   <div id="webBody"></div>
 </section>
 </main>
@@ -369,13 +423,38 @@ const AL_KIND={not_found:'Card code not found',not_found_check:'Card code not fo
 async function loadAlerts(){let j;try{j=await getJSON(API+'alerts')}catch(e){$('alerts').innerHTML='<div class="empty">Problems could not be read just now.</div>';return}
  const a=j.alerts||[];$('alN').textContent=a.length?a.length+(j.total>a.length?' of '+j.total:'')+' found':'';
  $('alerts').innerHTML=a.map(x=>'<div class="li"><span class="ic">'+ic('warn')+'</span><div style="min-width:0"><b>'+esc(AL_KIND[x.kind]||'Activation problem')+' <span class="code" style="font-weight:600;color:#8A918B">'+esc(x.card||'')+'</span></b><span class="s" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.email||'No email typed yet')+' · '+esc([x.city,x.country].filter(Boolean).join(', ')||'Unknown place')+' · '+esc(x.device||'')+'</span></div><span class="r">'+rel(x.at)+'</span></div>').join('')||'<div class="empty">No activation problems. Good news.</div>'}
-async function loadSite(){let j;try{j=await getJSON(API+'site')}catch(e){const why=GA_WHY[e.message]||'Google Analytics could not be read just now. Try Refresh later.';$('webBody').innerHTML='<div class="note">'+ic('warn')+'<span>'+esc(why)+'</span></div>';return}
+
+// ---- calendar date picker for the Website tab (fetches from Google only when you apply) ----
+(function(){const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const today=day0(new Date()),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),nice=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:d.getFullYear()===today.getFullYear()?undefined:'numeric'});
+ const PRE=[['Last 7 days',()=>[add(today,-6),today]],['Last 30 days',null],['Last 90 days',()=>[add(today,-89),today]],['This month',()=>[new Date(today.getFullYear(),today.getMonth(),1),today]],['Last month',()=>[new Date(today.getFullYear(),today.getMonth()-1,1),new Date(today.getFullYear(),today.getMonth(),0)]],['This year',()=>[new Date(today.getFullYear(),0,1),today]]];
+ let a=null,b=null,view=new Date(today.getFullYear(),today.getMonth()-1,1),cur='Last 30 days';
+ const dp=$('dp'),btn=$('dpBtn');
+ function open(){dp.hidden=false;btn.setAttribute('aria-expanded','true');draw()}
+ function close(){dp.hidden=true;btn.setAttribute('aria-expanded','false')}
+ function month(m){const f=new Date(m.getFullYear(),m.getMonth(),1),n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),lead=(f.getDay()+6)%7;let h='<div class="dp-m"><h4>'+f.toLocaleDateString(undefined,{month:'long',year:'numeric'})+'</h4><div class="dp-g">'+['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(lead);
+  for(let i=1;i<=n;i++){const d=new Date(f.getFullYear(),f.getMonth(),i),t=+d,c=[];if(a&&t===+a)c.push('st');if(b&&t===+b)c.push('en');if(a&&b&&t>+a&&t<+b)c.push('in');if(t===+today)c.push('today');h+='<button data-d="'+ymd(d)+'" class="'+c.join(' ')+'"'+(t>+today?' disabled':'')+'>'+i+'</button>'}
+  return h+'</div></div>'}
+ function draw(){$('dpMonths').innerHTML=month(view)+month(new Date(view.getFullYear(),view.getMonth()+1,1));$('dpNext').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>=new Date(today.getFullYear(),today.getMonth(),1);
+  $('dpPre').innerHTML=PRE.map(p=>'<button data-p="'+p[0]+'" class="'+(p[0]===cur?'on':'')+'">'+p[0]+'</button>').join('');
+  $('dpSel').textContent=a&&b?nice(a)+' – '+nice(b)+' ('+(Math.round((b-a)/864e5)+1)+' days)':a?nice(a)+' – pick an end day':'Pick a start day';$('dpApply').disabled=!(a&&b)}
+ function apply(label){close();$('dpLbl').textContent=label;loadSite(a&&b&&label!=='Last 30 days'?{start:ymd(a),end:ymd(b),label:label}:null)}
+ btn.addEventListener('click',e=>{e.stopPropagation();dp.hidden?open():close()});
+ dp.addEventListener('click',e=>{e.stopPropagation();const d=e.target.closest('button[data-d]'),p=e.target.closest('button[data-p]');
+  if(d){const x=new Date(d.dataset.d+'T00:00:00');if(!a||b||x<a){a=x;b=null}else b=x;cur='';draw()}
+  else if(p){const f=PRE.find(q=>q[0]===p.dataset.p);cur=f[0];if(f[1]){[a,b]=f[1]()}else{a=add(today,-29);b=today}apply(cur)}});
+ $('dpPrev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};$('dpNext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+ $('dpCancel').onclick=close;$('dpApply').onclick=()=>apply(nice(a)+' – '+nice(b));
+ document.addEventListener('click',()=>{if(!dp.hidden)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dp.hidden)close()})})();
+let WR=null;
+async function loadSite(r){if(r!==undefined)WR=r;r=WR;if(r)$('webBody').style.opacity='.55';let j;try{j=await getJSON(API+'site'+(r?'?start='+r.start+'&end='+r.end:''))}catch(e){$('webBody').style.opacity='';const why=e.message==='bad_dates'?'Those dates could not be used. Pick days up to today.':GA_WHY[e.message]||'Google Analytics could not be read just now. Try Refresh later.';$('webBody').innerHTML='<div class="note">'+ic('warn')+'<span>'+esc(why)+'</span></div>';return}
+ $('webBody').style.opacity='';
  if(!j.configured){$('kVis').textContent='–';$('kVisD').textContent='Connect Google Analytics';$('webBody').innerHTML='<div class="card ch"><div class="ch-h"><h2>Connect Google Analytics</h2></div><p style="color:var(--ink2)">This tab fills in by itself once Google Analytics is connected. Numbers refresh twice a day.</p><ol class="steps"><li>In Google Cloud, create a service account and turn on the Google Analytics Data API.</li><li>In Google Analytics, open Admin, then Property access management, and add the service account email as a Viewer.</li><li>In Cloudflare, open the ngtapz-com Pages project, then Settings, Variables and Secrets. Add GA_PROPERTY_ID and add the service account JSON key as the secret GA_SA_KEY.</li></ol></div>';return}
  const tot=j.totals||[];const v7=tot[0]?tot[0][0]:0,v7p=tot[1]?tot[1][0]:0,pv7=tot[0]?tot[0][1]:0;
- $('kVis').textContent=v7.toLocaleString();const vc=v7p?Math.round((v7-v7p)/v7p*100):null;$('kVisD').innerHTML=vc===null?'Google Analytics':'<span class="'+(vc>=0?'up':'dn')+'">'+ic(vc>=0?'up':'down')+(vc>=0?'+':'')+vc+'% vs the week before</span>';
+ const vc=v7p?Math.round((v7-v7p)/v7p*100):null;const vcH=vc===null?'':'<span class="d '+(vc>=0?'up':'dn')+'">'+ic(vc>=0?'up':'down')+(vc>=0?'+':'')+vc+'% vs the '+(r?'days before':'week before')+'</span>';if(!r){$('kVis').textContent=v7.toLocaleString();$('kVisD').innerHTML=vcH||'Google Analytics'}const RL=r?r.label:'';
  const ev=Object.fromEntries((j.events||[]).map(r=>[r[0],r[1]]));
  $('webUpd').textContent='Google Analytics, updated '+rel(j.fetchedAt);
- $('webBody').innerHTML='<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="card kpi"><div class="l">'+ic('users')+'Visitors, 7 days</div><div class="v">'+v7.toLocaleString()+'</div></div><div class="card kpi"><div class="l">'+ic('eye')+'Page views, 7 days</div><div class="v">'+pv7.toLocaleString()+'</div></div><div class="card kpi"><div class="l">'+ic('users')+'Visitors, 30 days</div><div class="v">'+(j.daily||[]).reduce((t,r)=>t+r[1],0).toLocaleString()+'</div><span class="d mut">Daily totals added up</span></div><div class="card kpi"><div class="l">'+ic('cursor')+'Link clicks, 30 days</div><div class="v">'+(ev.click||0).toLocaleString()+'</div><span class="d mut">Includes Buy on Amazon</span></div></div><div class="grid2"><div class="card ch"><div class="ch-h"><h2>Visitors per day, last 30 days</h2></div><div class="chart" id="chWeb"></div></div><div class="card ch"><div class="ch-h"><h2>Most visited pages</h2><small>30 days</small></div><div id="topPages"></div></div></div><div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card ch"><div class="ch-h"><h2>Where visitors come from</h2></div><div id="refs"></div></div><div class="card ch"><div class="ch-h"><h2>What visitors did</h2><small>Events, 30 days</small></div><div id="evs"></div></div></div>';
+ $('webBody').innerHTML='<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="card kpi"><div class="l">'+ic('users')+(r?'Visitors':'Visitors, 7 days')+'</div><div class="v">'+v7.toLocaleString()+'</div>'+vcH+'</div><div class="card kpi"><div class="l">'+ic('eye')+(r?'Page views':'Page views, 7 days')+'</div><div class="v">'+pv7.toLocaleString()+'</div></div><div class="card kpi"><div class="l">'+ic('users')+(r?'Visitors, day by day':'Visitors, 30 days')+'</div><div class="v">'+(j.daily||[]).reduce((t,r)=>t+r[1],0).toLocaleString()+'</div><span class="d mut">Daily totals added up</span></div><div class="card kpi"><div class="l">'+ic('cursor')+(r?'Link clicks':'Link clicks, 30 days')+'</div><div class="v">'+(ev.click||0).toLocaleString()+'</div><span class="d mut">Includes Buy on Amazon</span></div></div><div class="grid2"><div class="card ch"><div class="ch-h"><h2>Visitors per day, '+(r?esc(RL):'last 30 days')+'</h2></div><div class="chart" id="chWeb"></div></div><div class="card ch"><div class="ch-h"><h2>Most visited pages</h2><small>'+(r?esc(RL):'30 days')+'</small></div><div id="topPages"></div></div></div><div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card ch"><div class="ch-h"><h2>Where visitors come from</h2></div><div id="refs"></div></div><div class="card ch"><div class="ch-h"><h2>What visitors did</h2><small>Events, '+(r?esc(RL):'30 days')+'</small></div><div id="evs"></div></div></div>';
  const d=j.daily||[];chart('chWeb',[d.map(r=>r[1])],d.map(r=>new Date(r[0].slice(0,4)+'-'+r[0].slice(4,6)+'-'+r[0].slice(6)+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})),['#2E9D52']);
  bars('topPages',(j.pages||[]).map(r=>[(r[1]&&r[1]!=='(not set)'?r[1].replace(/\s*[|·-]\s*NGTAPZ.*$/i,'')+'  ':'')+r[0],r[2]]));
  bars('refs',(j.sources||[]).map(r=>[r[0],r[1]]));

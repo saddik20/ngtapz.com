@@ -49,37 +49,56 @@ async function report(prop, token, body) {
   return (j.rows || []).map(row => [...(row.dimensionValues || []).map(v => v.value), ...(row.metricValues || []).map(v => Number(v.value))]);
 }
 
-async function build(env) {
+async function build(env, pick) {
   const sa = readKey(env.GA_SA_KEY);
   let t;
   try { t = await googleToken(sa); } catch (e) { throw new Error(/^(key_not_accepted)$/.test(e.message) ? e.message : 'key_not_accepted'); }
   const p = env.GA_PROPERTY_ID;
-  const range = [{ startDate: '29daysAgo', endDate: 'today' }];
+  const range = pick ? [{ startDate: pick.start, endDate: pick.end }] : [{ startDate: '29daysAgo', endDate: 'today' }];
+  // Picked days: compare with the same number of days just before; default view keeps last 7 days vs the 7 before
+  const cmp = pick ? [range[0], { startDate: pick.prevStart, endDate: pick.prevEnd }] : [{ startDate: '6daysAgo', endDate: 'today' }, { startDate: '13daysAgo', endDate: '7daysAgo' }];
   const [daily, pages, sources, events, totals] = await Promise.all([
     report(p, t, { dateRanges: range, dimensions: [{ name: 'date' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }], orderBys: [{ dimension: { dimensionName: 'date' } }] }),
     report(p, t, { dateRanges: range, dimensions: [{ name: 'pagePath' }, { name: 'pageTitle' }], metrics: [{ name: 'screenPageViews' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 15 }),
     report(p, t, { dateRanges: range, dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }], orderBys: [{ metric: { metricName: 'sessions' }, desc: true }], limit: 8 }),
     report(p, t, { dateRanges: range, dimensions: [{ name: 'eventName' }], metrics: [{ name: 'eventCount' }], orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 12 }),
-    report(p, t, { dateRanges: [{ startDate: '6daysAgo', endDate: 'today' }, { startDate: '13daysAgo', endDate: '7daysAgo' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }] })
+    report(p, t, { dateRanges: cmp, metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }] })
   ]);
   // With two date ranges Google adds a date_range_N label to each row; put this week first, last week second, numbers only
   const byRange = {};
   for (const row of totals) if (typeof row[0] === 'string') byRange[row[0]] = row.slice(1);
   const tot = typeof (totals[0] || [])[0] === 'string' ? [byRange.date_range_0 || [0, 0], byRange.date_range_1 || [0, 0]] : totals;
-  return { ok: true, configured: true, fetchedAt: new Date().toISOString(), daily, pages, sources, events, totals: tot };
+  return { ok: true, configured: true, fetchedAt: new Date().toISOString(), range: pick ? { start: pick.start, end: pick.end, days: pick.days } : null, daily, pages, sources, events, totals: tot };
+}
+
+// ?start=YYYY-MM-DD&end=YYYY-MM-DD picks days (read only, fetched from Google only when asked)
+function readPick(url) {
+  const st = url.searchParams.get('start'), en = url.searchParams.get('end');
+  if (!st && !en) return null;
+  const re = /^\d{4}-\d{2}-\d{2}$/;
+  if (!re.test(st || '') || !re.test(en || '')) return 'bad';
+  const a = Date.parse(st + 'T00:00:00Z'), b = Date.parse(en + 'T00:00:00Z');
+  const today = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z') + 86400000;
+  if (!(a <= b) || b > today || a < Date.parse('2020-01-01T00:00:00Z')) return 'bad';
+  const days = Math.round((b - a) / 86400000) + 1;
+  if (days > 730) return 'bad';
+  const d = n => new Date(n).toISOString().slice(0, 10);
+  return { start: st, end: en, days, prevStart: d(a - days * 86400000), prevEnd: d(a - 86400000) };
 }
 
 export async function onRequestGet({ request, env, waitUntil }) {
   if (!env.GA_SA_KEY || !env.GA_PROPERTY_ID) return json({ ok: true, configured: false });
+  const pick = readPick(new URL(request.url));
+  if (pick === 'bad') return json({ ok: false, configured: true, error: 'bad_dates' });
   const cache = caches.default;
-  const key = new Request(new URL('/hq-wwrbktayrm/api/site-cache-v1', request.url).toString());
+  const key = new Request(new URL('/hq-wwrbktayrm/api/site-cache-v1' + (pick ? '-' + pick.start + '-' + pick.end : ''), request.url).toString());
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { 'content-type': 'application/json' } });
   let data;
   // Answered with 200 so Cloudflare doesn't swap the reason for its own error page
-  const safe = ['key_not_json', 'key_incomplete', 'key_not_accepted', 'no_access', 'wrong_property', 'google_error'];
-  try { data = await build(env); } catch (e) { const code = safe.includes(e && e.message) ? e.message : 'google_error'; return json({ ok: false, configured: true, error: code }); }
+  const safe = ['bad_dates', 'key_not_json', 'key_incomplete', 'key_not_accepted', 'no_access', 'wrong_property', 'google_error'];
+  try { data = await build(env, pick); } catch (e) { const code = safe.includes(e && e.message) ? e.message : 'google_error'; return json({ ok: false, configured: true, error: code }); }
   const body = JSON.stringify(data);
-  waitUntil(cache.put(key, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=' + TTL } })));
+  waitUntil(cache.put(key, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=' + (pick && pick.end >= new Date().toISOString().slice(0, 10) ? 3600 : TTL) } })));
   return new Response(body, { headers: { 'content-type': 'application/json' } });
 }
