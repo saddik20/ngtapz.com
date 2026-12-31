@@ -5,6 +5,7 @@
 //   ACCESS_AUD          the Application Audience (AUD) tag of the Access app
 //   ADMIN_EMAIL         the one email allowed in
 // If any is missing, the back office stays locked.
+const teamDomain = env => String(env.ACCESS_TEAM_DOMAIN || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
 let certCache = { at: 0, keys: null };
 
 const b64urlToBytes = s => {
@@ -29,7 +30,7 @@ async function verify(token, env) {
   const header = b64urlToJson(parts[0]);
   const payload = b64urlToJson(parts[1]);
   if (header.alg !== 'RS256') return null;
-  const jwk = (await getKeys(env.ACCESS_TEAM_DOMAIN)).find(k => k.kid === header.kid);
+  const jwk = (await getKeys(teamDomain(env))).find(k => k.kid === header.kid);
   if (!jwk) return null;
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64urlToBytes(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
@@ -38,8 +39,8 @@ async function verify(token, env) {
   if (payload.exp && payload.exp < now) return null;
   if (payload.nbf && payload.nbf > now + 60) return null;
   const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-  if (!aud.includes(env.ACCESS_AUD)) return null;
-  if (payload.iss && payload.iss !== `https://${env.ACCESS_TEAM_DOMAIN}`) return null;
+  if (!aud.includes(String(env.ACCESS_AUD).trim())) return null;
+  if (payload.iss && payload.iss !== `https://${teamDomain(env)}`) return null;
   if (String(payload.email || '').toLowerCase() !== String(env.ADMIN_EMAIL).toLowerCase().trim()) return null;
   return payload;
 }
