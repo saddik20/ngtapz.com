@@ -850,6 +850,14 @@ body{margin:0;background:#F5F5F7}
 document.addEventListener('DOMContentLoaded', function() {
 
   const API_URL = 'https://nfc-redirect.ngoodiezllc.workers.dev';
+  // Quietly tells the owner when a code is not found, with the email typed. Never sends the password, never blocks the page.
+  function ngzReportIssue(cardId, email) {
+    try {
+      var data = JSON.stringify({ cardId: cardId, email: email });
+      if (navigator.sendBeacon) { navigator.sendBeacon(API_URL + '/api/activation-issue', new Blob([data], { type: 'text/plain' })); }
+      else { fetch(API_URL + '/api/activation-issue', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: data, keepalive: true }).catch(function () {}); }
+    } catch (e) {}
+  }
 
   // ---- Show/hide the business search field based on selected platform ----
   var platformSelect = document.getElementById('platform');
@@ -1070,6 +1078,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (cardCodeIsValid === false) {
       errorText.textContent = 'This card code was not found. Please check the code printed on your card.';
       errorDiv.className = 'error-msg show';
+      ngzReportIssue(cardId, email);
       return;
     }
     if (!destinationUrl) {
